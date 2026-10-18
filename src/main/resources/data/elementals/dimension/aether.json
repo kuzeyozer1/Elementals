@@ -1,0 +1,16 @@
+{
+  "type": "elementals:aether",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:floating_islands",
+    "biome_source": {
+      "type": "minecraft:checkerboard",
+      "biomes": [
+        "elementals:floating_meadows",
+        "elementals:sky_forest",
+        "elementals:crystal_peaks"
+      ],
+      "scale": 3
+    }
+  }
+}

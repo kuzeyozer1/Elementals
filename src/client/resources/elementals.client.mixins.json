@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.kuzey.elementals.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MinecraftClientMixin",
+		"EntityMixin",
+		"WorldMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

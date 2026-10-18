@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "elementals:earth_helmet",
+    "elementals:earth_chestplate",
+    "elementals:earth_leggings",
+    "elementals:earth_boots"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "elementals:block/temple_core_fire",
+    "top": "elementals:block/fire_block",
+    "bottom": "elementals:block/fire_block"
+  }
+}

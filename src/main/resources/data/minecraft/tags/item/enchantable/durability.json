@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "elementals:fire_sword",
+    "elementals:wind_mace",
+    "elementals:water_trident",
+    "elementals:lightning_bow",
+    "elementals:earth_helmet",
+    "elementals:earth_chestplate",
+    "elementals:earth_leggings",
+    "elementals:earth_boots"
+  ]
+}

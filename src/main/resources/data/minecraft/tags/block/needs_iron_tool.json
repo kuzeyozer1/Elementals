@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "elementals:elemental_ore",
+    "elementals:fire_block",
+    "elementals:wind_block",
+    "elementals:water_block",
+    "elementals:lightning_block",
+    "elementals:earth_block"
+  ]
+}

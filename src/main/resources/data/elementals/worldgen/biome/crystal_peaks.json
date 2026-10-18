@@ -1,0 +1,64 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.3,
+  "effects": {
+    "sky_color": 12044543,
+    "fog_color": 15591679,
+    "water_color": 10456319,
+    "water_fog_color": 4206714,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 10412224,
+    "foliage_color": 9359536
+  },
+  "spawners": {
+    "creature": [
+      {
+        "type": "elementals:cloud_sheep",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "elementals:sky_glider",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "monster": [
+      {
+        "type": "elementals:storm_wisp",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [],
+    [],
+    [],
+    [
+      "elementals:ore_elemental_aether"
+    ],
+    [],
+    [],
+    [
+      "minecraft:patch_grass_plain"
+    ],
+    []
+  ]
+}

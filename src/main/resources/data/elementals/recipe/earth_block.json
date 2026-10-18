@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "elementals:earth_ore"
+    }
+  },
+  "result": {
+    "id": "elementals:earth_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OOO",
+    "OBO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "elementals:elemental_ore"
+    },
+    "B": {
+      "item": "elementals:earth_block"
+    }
+  },
+  "result": {
+    "id": "elementals:earth_potion",
+    "count": 1
+  }
+}

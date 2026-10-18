@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/nether_portal_ns",
+  "textures": {
+    "particle": "elementals:block/aether_portal",
+    "portal": "elementals:block/aether_portal"
+  }
+}

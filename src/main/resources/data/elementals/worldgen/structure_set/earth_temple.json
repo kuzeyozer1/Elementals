@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "elementals:earth_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 12,
+    "salt": 81273645
+  }
+}

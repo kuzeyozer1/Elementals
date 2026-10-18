@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "elementals:water_ore"
+    }
+  },
+  "result": {
+    "id": "elementals:water_block",
+    "count": 1
+  }
+}

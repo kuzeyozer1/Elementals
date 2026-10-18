@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "elementals:elemental_ore"
+    }
+  ],
+  "result": {
+    "id": "elementals:temple_compass",
+    "count": 1
+  }
+}

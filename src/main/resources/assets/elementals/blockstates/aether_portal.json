@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "elementals:block/aether_portal_ns"
+    },
+    "axis=z": {
+      "model": "elementals:block/aether_portal_ew"
+    }
+  }
+}

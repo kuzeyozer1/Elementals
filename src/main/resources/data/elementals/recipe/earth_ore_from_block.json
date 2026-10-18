@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "elementals:earth_block"
+    }
+  ],
+  "result": {
+    "id": "elementals:earth_ore",
+    "count": 9
+  }
+}

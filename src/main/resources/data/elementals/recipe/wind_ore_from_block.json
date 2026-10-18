@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "elementals:wind_block"
+    }
+  ],
+  "result": {
+    "id": "elementals:wind_ore",
+    "count": 9
+  }
+}

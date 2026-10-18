@@ -1,0 +1,10 @@
+{
+  "type": "elementals:element_temple",
+  "biomes": "#elementals:has_structure/fire_temple",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "element": "fire",
+  "placement": "fixed",
+  "y": 40
+}

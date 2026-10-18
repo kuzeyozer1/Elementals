@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "elementals",
+	"version": "${version}",
+	"name": "Elementals",
+	"description": "Five elements - Fire, Wind, Water, Lightning and Earth - with potions, weapons, abilities, temples, bosses, the Aether and the Lightning Dimension.",
+	"authors": [
+		"Kuzey"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/elementals/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.kuzey.elementals.Elementals"
+		],
+		"client": [
+			"com.kuzey.elementals.client.ElementalsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		"elementals.mixins.json",
+		{
+			"config": "elementals.client.mixins.json",
+			"environment": "client"
+		}
+	]
+}

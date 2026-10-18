@@ -1,0 +1,54 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.8,
+  "downfall": 0.9,
+  "effects": {
+    "sky_color": 2501174,
+    "fog_color": 3488328,
+    "water_color": 3821434,
+    "water_fog_color": 1054762,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 5925706,
+    "foliage_color": 4873018
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "elementals:spark",
+        "weight": 40,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "elementals:storm_golem",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "elementals:ore_elemental"
+    ],
+    [],
+    [],
+    [
+      "elementals:spire"
+    ],
+    []
+  ]
+}

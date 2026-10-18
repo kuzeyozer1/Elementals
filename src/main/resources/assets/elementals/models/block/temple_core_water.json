@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "elementals:block/temple_core_water",
+    "top": "elementals:block/water_block",
+    "bottom": "elementals:block/water_block"
+  }
+}

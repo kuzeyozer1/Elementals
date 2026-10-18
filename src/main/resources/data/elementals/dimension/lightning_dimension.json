@@ -1,0 +1,16 @@
+{
+  "type": "elementals:lightning_dimension",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "elementals:lightning_dimension",
+    "biome_source": {
+      "type": "minecraft:checkerboard",
+      "biomes": [
+        "elementals:storm_plains",
+        "elementals:charged_spires",
+        "elementals:glass_fields"
+      ],
+      "scale": 3
+    }
+  }
+}
