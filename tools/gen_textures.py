@@ -483,6 +483,202 @@ def icon():
     img.save(full)
 
 
+# ---------------------------------------------------------------- dimension blocks
+def bricks(name, mortar, brick, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            row = y // 4
+            off = 4 if row % 2 else 0
+            edge = y % 4 == 3 or (x + off) % 8 == 7
+            img.putpixel((x, y), rgba(jitter(mortar if edge else brick, rng, 8)))
+    save(img, 'block', name + '.png')
+
+
+def polished(name, border, inner, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            edge = x in (0, 15) or y in (0, 15)
+            img.putpixel((x, y), rgba(jitter(border if edge else inner, rng, 5)))
+    save(img, 'block', name + '.png')
+
+
+def grass_side(name, top, dirt, seed):
+    rng = random.Random(seed)
+    img = noise_fill(16, 16, dirt, seed, 8)
+    for x in range(16):
+        depth = 3 + rng.randint(0, 2)
+        for y in range(depth):
+            img.putpixel((x, y), rgba(jitter(top[rng.randrange(len(top))], rng, 8)))
+    save(img, 'block', name + '.png')
+
+
+def log(name, bark, ring, core, seed):
+    rng = random.Random(seed)
+    side = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            stripe = (x * 7 + rng.randint(0, 2)) % 5 == 0
+            side.putpixel((x, y), rgba(jitter(mix(bark, (0, 0, 0), 0.2) if stripe else bark, rng, 8)))
+    save(side, 'block', name + '.png')
+    top = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            r = max(abs(x - 7.5), abs(y - 7.5))
+            c = bark if r > 6.5 else (ring if int(r) % 2 else core)
+            top.putpixel((x, y), rgba(jitter(c, rng, 6)))
+    save(top, 'block', name + '_top.png')
+
+
+def planks(name, base, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            seam = y % 4 == 3 or (y // 4 % 2 == 0 and x == 7) or (y // 4 % 2 == 1 and x == 15)
+            img.putpixel((x, y), rgba(jitter(mix(base, (0, 0, 0), 0.3) if seam else base, rng, 7)))
+    save(img, 'block', name + '.png')
+
+
+def leaves(name, colors, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            if rng.random() < 0.78:
+                img.putpixel((x, y), rgba(jitter(colors[rng.randrange(len(colors))], rng, 10)))
+    save(img, 'block', name + '.png')
+
+
+def glass(name, frame, tint, alpha):
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                img.putpixel((x, y), rgba(frame, 230))
+            elif (x - y) in (3, 4) or (x - y) in (-6,):
+                img.putpixel((x, y), rgba(mix(tint, (255, 255, 255), 0.6), alpha + 60))
+            else:
+                img.putpixel((x, y), rgba(tint, alpha))
+    save(img, 'block', name + '.png')
+
+
+def crystal(name, dark, light, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            facet = ((x + y) // 4 + (x - y) // 4) % 2
+            img.putpixel((x, y), rgba(jitter(light if facet else dark, rng, 12)))
+    save(img, 'block', name + '.png')
+
+
+def charged(name, stone, vein, seed):
+    rng = random.Random(seed)
+    img = noise_fill(16, 16, [stone], seed, 10)
+    x = rng.randint(2, 13)
+    for y in range(16):
+        img.putpixel((x, y), rgba(vein))
+        if 0 < x < 15 and rng.random() < 0.3:
+            img.putpixel((x + 1, y), rgba(mix(vein, (255, 255, 255), 0.5)))
+        x = max(1, min(14, x + rng.choice((-1, 0, 1))))
+    for _ in range(6):
+        img.putpixel((rng.randrange(16), rng.randrange(16)), rgba(vein))
+    save(img, 'block', name + '.png')
+
+
+FLOWER = [
+    "................",
+    "................",
+    "......b..b......",
+    ".....bab.bab....",
+    "......bbabb.....",
+    ".....babcbab....",
+    "......bbabb.....",
+    ".....bab.bab....",
+    "......b.g.b.....",
+    "........g.......",
+    ".......gg.......",
+    "......g.g.gg....",
+    ".....gg.g.g.....",
+    "........g.......",
+    "........g.......",
+    "................",
+]
+SHRUB = [
+    "................",
+    "................",
+    "..y.........y...",
+    "...b.......b....",
+    "....b..y..b.....",
+    ".y...b.b.b...y..",
+    "..b...bbb...b...",
+    "...bb..b..bb....",
+    ".....b.b.b......",
+    "......bbb.......",
+    ".......b........",
+    ".......b........",
+    "......bb........",
+    ".......b........",
+    ".......b........",
+    "................",
+]
+FLINT_AND_COPPER = [
+    "................",
+    "................",
+    "..........oo....",
+    ".........obbo...",
+    "........obaado..",
+    "........obaado..",
+    ".........oaddo..",
+    "..........oo....",
+    "..oooo..........",
+    ".occcco.........",
+    "occeeeco........",
+    "oceo..oco.......",
+    "oco....oco......",
+    "oco.....o.......",
+    ".o..............",
+    "................",
+]
+
+
+def dimension_blocks():
+    # Aether
+    aether_green = [(140, 220, 160), (120, 205, 150), (165, 235, 180)]
+    aether_dirt = [(205, 200, 215), (190, 185, 205), (215, 212, 225)]
+    save(noise_fill(16, 16, aether_green, 101, 8), 'block', 'aether_grass_top.png')
+    grass_side('aether_grass_side', aether_green, aether_dirt, 102)
+    save(noise_fill(16, 16, aether_dirt, 103, 8), 'block', 'aether_dirt.png')
+    save(noise_fill(16, 16, [(225, 225, 232), (210, 212, 222), (236, 236, 242)], 104, 6), 'block', 'holystone.png')
+    polished('polished_holystone', (190, 192, 205), (232, 232, 240), 105)
+    bricks('holystone_bricks', (175, 178, 192), (228, 228, 236), 106)
+    log('skyroot_log', (175, 165, 120), (215, 205, 160), (235, 228, 190), 107)
+    planks('skyroot_planks', (225, 215, 165), 108)
+    leaves('skyroot_leaves', [(150, 215, 235), (120, 195, 225), (180, 230, 245)], 109)
+    crystal('sky_crystal', (110, 185, 240), (200, 240, 255), 110)
+    glass('sky_glass', (170, 215, 245), (190, 230, 255), 70)
+    save(from_grid(FLOWER, {'a': (255, 230, 120, 255), 'b': (150, 205, 255, 255), 'c': (255, 255, 255, 255), 'g': (90, 170, 110, 255)}), 'block', 'skybloom.png')
+    # Lightning Dimension
+    storm_dirt = [(70, 66, 72), (60, 57, 64), (82, 78, 84)]
+    storm_top = [(85, 92, 82), (75, 82, 72), (98, 104, 92)]
+    save(noise_fill(16, 16, storm_top, 111, 8), 'block', 'storm_soil_top.png')
+    grass_side('storm_soil_side', storm_top, storm_dirt, 112)
+    save(noise_fill(16, 16, storm_dirt, 113, 8), 'block', 'storm_dirt.png')
+    save(noise_fill(16, 16, [(58, 60, 72), (50, 52, 64), (66, 68, 80)], 114, 6), 'block', 'storm_stone.png')
+    polished('polished_storm_stone', (42, 44, 54), (70, 72, 86), 115)
+    bricks('storm_stone_bricks', (38, 40, 50), (68, 70, 84), 116)
+    charged('charged_stone', (60, 62, 74), (255, 225, 60), 117)
+    save(noise_fill(16, 16, [(120, 118, 128), (108, 106, 118), (132, 130, 140)], 118, 8), 'block', 'storm_sand.png')
+    glass('fulgurite_glass', (200, 180, 90), (240, 220, 120), 90)
+    save(from_grid(SHRUB, {'b': (90, 85, 95, 255), 'y': (255, 225, 60, 255)}), 'block', 'storm_shrub.png')
+    save(from_grid(FLINT_AND_COPPER, {'o': OUTLINE, 'a': (70, 70, 80, 255), 'b': (120, 120, 130, 255), 'd': (40, 40, 48, 255),
+                                      'c': (215, 125, 75, 255), 'e': (240, 165, 110, 255)}), 'item', 'flint_and_copper.png')
+
+
 if __name__ == '__main__':
     elemental_ore()
     for i, (e, (dark, mid, light)) in enumerate(ELEMENTS.items()):
@@ -506,4 +702,5 @@ if __name__ == '__main__':
     icons()
     entities()
     icon()
+    dimension_blocks()
     print('textures done')

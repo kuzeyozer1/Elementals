@@ -78,17 +78,16 @@ public class ElementTemplePiece extends StructurePiece {
 			case FIRE -> new Materials(Blocks.NETHER_BRICKS.getDefaultState(), Blocks.RED_NETHER_BRICKS.getDefaultState(),
 				Blocks.POLISHED_BLACKSTONE_BRICKS.getDefaultState(), Blocks.CHISELED_NETHER_BRICKS.getDefaultState(), Blocks.SHROOMLIGHT.getDefaultState(),
 				Blocks.NETHER_BRICKS.getDefaultState(), Blocks.RED_STAINED_GLASS.getDefaultState(), air, Blocks.BLACKSTONE.getDefaultState());
-			case WIND -> new Materials(Blocks.SMOOTH_QUARTZ.getDefaultState(), Blocks.LIGHT_BLUE_TERRACOTTA.getDefaultState(),
-				Blocks.QUARTZ_BRICKS.getDefaultState(), Blocks.QUARTZ_PILLAR.getDefaultState(), Blocks.PEARLESCENT_FROGLIGHT.getDefaultState(),
-				Blocks.WHITE_CONCRETE.getDefaultState(), Blocks.LIGHT_BLUE_STAINED_GLASS.getDefaultState(), air, Blocks.STONE.getDefaultState());
+			case WIND -> new Materials(ModBlocks.HOLYSTONE_BRICKS.getDefaultState(), ModBlocks.SKY_CRYSTAL.getDefaultState(),
+				ModBlocks.POLISHED_HOLYSTONE.getDefaultState(), ModBlocks.SKYROOT_LOG.getDefaultState(), ModBlocks.SKY_CRYSTAL.getDefaultState(),
+				ModBlocks.HOLYSTONE_BRICKS.getDefaultState(), ModBlocks.SKY_GLASS.getDefaultState(), air, ModBlocks.HOLYSTONE.getDefaultState());
 			case WATER -> new Materials(Blocks.PRISMARINE_BRICKS.getDefaultState(), Blocks.DARK_PRISMARINE.getDefaultState(),
 				Blocks.PRISMARINE.getDefaultState(), Blocks.DARK_PRISMARINE.getDefaultState(), Blocks.SEA_LANTERN.getDefaultState(),
 				Blocks.PRISMARINE_BRICKS.getDefaultState(), Blocks.BLUE_STAINED_GLASS.getDefaultState(), Blocks.WATER.getDefaultState(),
 				Blocks.PRISMARINE.getDefaultState());
-			case LIGHTNING -> new Materials(Blocks.WAXED_OXIDIZED_CUT_COPPER.getDefaultState(), Blocks.WAXED_COPPER_BLOCK.getDefaultState(),
-				Blocks.POLISHED_DEEPSLATE.getDefaultState(), Blocks.WAXED_EXPOSED_COPPER.getDefaultState(), Blocks.SEA_LANTERN.getDefaultState(),
-				Blocks.WAXED_OXIDIZED_CUT_COPPER.getDefaultState(), Blocks.YELLOW_STAINED_GLASS.getDefaultState(), air,
-				Blocks.COBBLED_DEEPSLATE.getDefaultState());
+			case LIGHTNING -> new Materials(ModBlocks.STORM_STONE_BRICKS.getDefaultState(), ModBlocks.CHARGED_STONE.getDefaultState(),
+				ModBlocks.POLISHED_STORM_STONE.getDefaultState(), ModBlocks.CHARGED_STONE.getDefaultState(), ModBlocks.CHARGED_STONE.getDefaultState(),
+				ModBlocks.STORM_STONE_BRICKS.getDefaultState(), ModBlocks.FULGURITE_GLASS.getDefaultState(), air, ModBlocks.STORM_STONE.getDefaultState());
 			case EARTH -> new Materials(Blocks.MOSSY_STONE_BRICKS.getDefaultState(), Blocks.STONE_BRICKS.getDefaultState(),
 				Blocks.MOSSY_COBBLESTONE.getDefaultState(), Blocks.POLISHED_ANDESITE.getDefaultState(), Blocks.VERDANT_FROGLIGHT.getDefaultState(),
 				Blocks.MOSSY_STONE_BRICKS.getDefaultState(), Blocks.GREEN_STAINED_GLASS.getDefaultState(), air, Blocks.COBBLESTONE.getDefaultState());
@@ -170,7 +169,7 @@ public class ElementTemplePiece extends StructurePiece {
 			}
 			case LIGHTNING -> {
 				for (int[] p : new int[][]{{0, 0}, {last, 0}, {0, last}, {last, last}, {12, 12}}) {
-					addBlock(world, Blocks.LIGHTNING_ROD.getDefaultState(), ox + p[0], oy + 12, ox + p[1], chunkBox);
+					addBlock(world, ModBlocks.CHARGED_STONE.getDefaultState(), ox + p[0], oy + 12, ox + p[1], chunkBox);
 				}
 			}
 			case EARTH -> {
@@ -193,7 +192,7 @@ public class ElementTemplePiece extends StructurePiece {
 		double c = (width - 1) / 2.0;
 		for (int d = 0; d <= ISLAND_DEPTH; d++) {
 			double radius = c + 0.5 - d * 1.7;
-			BlockState state = d == 0 ? Blocks.GRASS_BLOCK.getDefaultState() : d <= 2 ? Blocks.DIRT.getDefaultState() : Blocks.STONE.getDefaultState();
+			BlockState state = d == 0 ? ModBlocks.AETHER_GRASS.getDefaultState() : d <= 2 ? ModBlocks.AETHER_DIRT.getDefaultState() : ModBlocks.HOLYSTONE.getDefaultState();
 			for (int x = 0; x < width; x++) {
 				for (int z = 0; z < width; z++) {
 					double dx = x - c;

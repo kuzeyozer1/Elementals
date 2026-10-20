@@ -1,7 +1,7 @@
 package com.kuzey.elementals;
 
 import com.kuzey.elementals.ability.AbilityManager;
-import com.kuzey.elementals.command.AbilityCommand;
+import com.kuzey.elementals.command.ElementalsCommand;
 import com.kuzey.elementals.network.ModNetworking;
 import com.kuzey.elementals.portal.PortalEvents;
 import com.kuzey.elementals.registry.ModAttachments;
@@ -34,7 +34,7 @@ public class Elementals implements ModInitializer {
 		ModWorldgen.register();
 		ModNetworking.register();
 		AbilityManager.register();
-		AbilityCommand.register();
+		ElementalsCommand.register();
 		PortalEvents.register();
 		LightningDimension.register();
 	}

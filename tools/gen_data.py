@@ -1,4 +1,8 @@
-"""Generates the mod's JSON data and asset files. Run from the repository root: python3 tools/gen_data.py <vanilla compass.json>"""
+"""Generates the mod's JSON data and asset files.
+
+Run from the repository root:
+    python3 tools/gen_data.py <vanilla assets/minecraft/models/item> <vanilla data/minecraft/worldgen/noise_settings>
+"""
 import json
 import os
 import sys
@@ -143,8 +147,7 @@ write(d(M, 'worldgen', 'configured_feature', 'ore_elemental.json'), {
         'discard_chance_on_air_exposure': 0.5,
         'size': 4,
         'targets': [
-            {'state': {'Name': ORE}, 'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'minecraft:stone_ore_replaceables'}},
-            {'state': {'Name': ORE}, 'target': {'predicate_type': 'minecraft:tag_match', 'tag': 'minecraft:deepslate_ore_replaceables'}},
+            {'state': {'Name': ORE}, 'target': {'predicate_type': 'minecraft:tag_match', 'tag': f'{M}:elemental_ore_replaceables'}},
         ],
     },
 })
@@ -178,6 +181,51 @@ write(d(M, 'worldgen', 'placed_feature', 'spire.json'), {
         {'type': 'minecraft:biome'},
     ],
 })
+
+
+def simple_state(name, props=None):
+    state = {'Name': name}
+    if props:
+        state['Properties'] = props
+    return {'type': 'minecraft:simple_state_provider', 'state': state}
+
+
+write(d(M, 'worldgen', 'configured_feature', 'skyroot_tree.json'), {'type': 'minecraft:tree', 'config': {
+    'decorators': [], 'dirt_provider': simple_state(f'{M}:aether_dirt'),
+    'foliage_placer': {'type': 'minecraft:blob_foliage_placer', 'height': 3, 'offset': 0, 'radius': 2},
+    'foliage_provider': simple_state(f'{M}:skyroot_leaves', {'distance': '7', 'persistent': 'false', 'waterlogged': 'false'}),
+    'force_dirt': False, 'ignore_vines': True,
+    'minimum_size': {'type': 'minecraft:two_layers_feature_size', 'limit': 1, 'lower_size': 0, 'upper_size': 1},
+    'trunk_placer': {'type': 'minecraft:straight_trunk_placer', 'base_height': 5, 'height_rand_a': 3, 'height_rand_b': 0},
+    'trunk_provider': simple_state(f'{M}:skyroot_log', {'axis': 'y'}),
+}})
+ON_AETHER_GRASS = {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_blocks', 'offset': [0, -1, 0], 'blocks': f'{M}:aether_grass'}}
+for name, count in [('skyroot_trees_sparse', {'type': 'minecraft:weighted_list', 'distribution': [{'data': 0, 'weight': 3}, {'data': 1, 'weight': 1}]}),
+                    ('skyroot_trees_dense', 6)]:
+    write(d(M, 'worldgen', 'placed_feature', name + '.json'), {'feature': f'{M}:skyroot_tree', 'placement': [
+        {'type': 'minecraft:count', 'count': count}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'}, ON_AETHER_GRASS, {'type': 'minecraft:biome'}]})
+
+
+def patch(name, block, tries, count):
+    write(d(M, 'worldgen', 'configured_feature', name + '.json'), {'type': 'minecraft:random_patch', 'config': {
+        'tries': tries, 'xz_spread': 7, 'y_spread': 3, 'feature': {
+            'feature': {'type': 'minecraft:simple_block', 'config': {'to_place': simple_state(block)}},
+            'placement': [{'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'}}]}}})
+    write(d(M, 'worldgen', 'placed_feature', name + '.json'), {'feature': f'{M}:{name}', 'placement': [
+        {'type': 'minecraft:count', 'count': count}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'}, {'type': 'minecraft:biome'}]})
+
+
+patch('patch_skybloom', f'{M}:skybloom', 24, 3)
+patch('patch_storm_shrub', f'{M}:storm_shrub', 6, 3)
+write(d(M, 'worldgen', 'configured_feature', 'ore_sky_crystal.json'), {'type': 'minecraft:ore', 'config': {
+    'discard_chance_on_air_exposure': 0.0, 'size': 10,
+    'targets': [{'state': {'Name': f'{M}:sky_crystal'}, 'target': {'predicate_type': 'minecraft:block_match', 'block': f'{M}:holystone'}}]}})
+write(d(M, 'worldgen', 'placed_feature', 'ore_sky_crystal.json'), {'feature': f'{M}:ore_sky_crystal', 'placement': [
+    {'type': 'minecraft:count', 'count': 16}, {'type': 'minecraft:in_square'},
+    {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': 0}, 'max_inclusive': {'absolute': 255}}},
+    {'type': 'minecraft:biome'}]})
 
 # ------------------------------------------------------------------ worldgen: biomes
 def features(steps):
@@ -221,19 +269,19 @@ aether_spawns = {
 AETHER_ORE = {6: [f'{M}:ore_elemental_aether']}
 biome('floating_meadows', temperature=0.7, downfall=0.4, precipitation=False, sky=0x9CD8FF, fog=0xE6F4FF, water=0x6FD3FF, water_fog=0x2E6FA8,
       grass=0x8EE07A, foliage=0x77D06A, spawners=aether_spawns,
-      feats={**AETHER_ORE, 9: ['minecraft:flower_plains', 'minecraft:patch_grass_plain', 'minecraft:trees_plains']})
+      feats={**AETHER_ORE, 9: [f'{M}:patch_skybloom', f'{M}:skyroot_trees_sparse']})
 biome('sky_forest', temperature=0.7, downfall=0.6, precipitation=False, sky=0x8CCBFF, fog=0xDDEEFF, water=0x6FD3FF, water_fog=0x2E6FA8,
       grass=0x6FCF6A, foliage=0x5FBF5A, spawners=aether_spawns,
-      feats={**AETHER_ORE, 9: ['minecraft:flower_default', 'minecraft:patch_grass_forest', 'minecraft:trees_birch_and_oak']})
+      feats={**AETHER_ORE, 9: [f'{M}:patch_skybloom', f'{M}:skyroot_trees_dense']})
 biome('crystal_peaks', temperature=0.5, downfall=0.3, precipitation=False, sky=0xB7C8FF, fog=0xEDE8FF, water=0x9F8CFF, water_fog=0x40307A,
       grass=0x9EE0C0, foliage=0x8ED0B0, spawners=aether_spawns,
-      feats={2: ['minecraft:amethyst_geode'], **AETHER_ORE, 9: ['minecraft:patch_grass_plain']})
+      feats={6: [f'{M}:ore_elemental_aether', f'{M}:ore_sky_crystal'], 9: [f'{M}:patch_skybloom']})
 
 storm_spawns = {'monster': [spawn(f'{M}:spark', 40, 2, 4), spawn(f'{M}:storm_golem', 10, 1, 1)]}
 STORM_ORE = {6: [f'{M}:ore_elemental']}
 storm_fx = {'sky_color': 0x2B2F3A}
 biome('storm_plains', temperature=0.8, downfall=0.9, precipitation=True, sky=0x2B2F3A, fog=0x3A3F4A, water=0x3A4F7A, water_fog=0x10182A,
-      grass=0x5A6B4A, foliage=0x4A5B3A, spawners=storm_spawns, feats={**STORM_ORE, 9: ['minecraft:patch_dead_bush_2']})
+      grass=0x5A6B4A, foliage=0x4A5B3A, spawners=storm_spawns, feats={**STORM_ORE, 9: [f'{M}:patch_storm_shrub']})
 biome('charged_spires', temperature=0.8, downfall=0.9, precipitation=True, sky=0x262A36, fog=0x353A48, water=0x3A4F7A, water_fog=0x10182A,
       grass=0x5A6B4A, foliage=0x4A5B3A, spawners=storm_spawns, feats={**STORM_ORE, 9: [f'{M}:spire']})
 biome('glass_fields', temperature=0.8, downfall=0.9, precipitation=True, sky=0x30333E, fog=0x40444F, water=0x3A4F7A, water_fog=0x10182A,
@@ -257,21 +305,21 @@ def biome_is(name):
 
 
 glass_top = {'type': 'minecraft:sequence', 'sequence': [
-    cond({'type': 'minecraft:noise_threshold', 'noise': 'minecraft:surface', 'min_threshold': 0.15, 'max_threshold': 1.0e9}, block_rule('minecraft:glass')),
-    block_rule('minecraft:sand'),
+    cond({'type': 'minecraft:noise_threshold', 'noise': 'minecraft:surface', 'min_threshold': 0.15, 'max_threshold': 1.0e9}, block_rule(f'{M}:fulgurite_glass')),
+    block_rule(f'{M}:storm_sand'),
 ]}
 surface_rule = {'type': 'minecraft:sequence', 'sequence': [
     cond({'type': 'minecraft:vertical_gradient', 'random_name': 'minecraft:bedrock_floor',
           'true_at_and_below': {'above_bottom': 0}, 'false_at_and_above': {'above_bottom': 5}}, block_rule('minecraft:bedrock')),
     cond(floor(False), {'type': 'minecraft:sequence', 'sequence': [
         cond(biome_is('glass_fields'), glass_top),
-        cond(biome_is('charged_spires'), block_rule('minecraft:smooth_basalt')),
-        block_rule('minecraft:coarse_dirt'),
+        cond(biome_is('charged_spires'), block_rule(f'{M}:storm_stone')),
+        block_rule(f'{M}:storm_soil'),
     ]}),
     cond(floor(True), {'type': 'minecraft:sequence', 'sequence': [
-        cond(biome_is('glass_fields'), block_rule('minecraft:sandstone')),
-        cond(biome_is('charged_spires'), block_rule('minecraft:tuff')),
-        block_rule('minecraft:dirt'),
+        cond(biome_is('glass_fields'), block_rule(f'{M}:storm_sand')),
+        cond(biome_is('charged_spires'), block_rule(f'{M}:storm_stone')),
+        block_rule(f'{M}:storm_dirt'),
     ]}),
 ]}
 write(d(M, 'worldgen', 'noise_settings', 'lightning_dimension.json'), {
@@ -280,7 +328,7 @@ write(d(M, 'worldgen', 'noise_settings', 'lightning_dimension.json'), {
     'aquifers_enabled': False,
     'ore_veins_enabled': False,
     'legacy_random_source': False,
-    'default_block': {'Name': 'minecraft:deepslate', 'Properties': {'axis': 'y'}},
+    'default_block': {'Name': f'{M}:storm_stone'},
     'default_fluid': {'Name': 'minecraft:water', 'Properties': {'level': '0'}},
     'noise': {'min_y': -64, 'height': 384, 'size_horizontal': 1, 'size_vertical': 2},
     'noise_router': {
@@ -295,6 +343,16 @@ write(d(M, 'worldgen', 'noise_settings', 'lightning_dimension.json'), {
     'spawn_target': [],
     'surface_rule': surface_rule,
 })
+
+
+with open(os.path.join(sys.argv[2], 'floating_islands.json')) as f:
+    aether_noise = json.load(f)
+aether_noise['default_block'] = {'Name': f'{M}:holystone'}
+aether_noise['surface_rule'] = {'type': 'minecraft:sequence', 'sequence': [
+    cond(floor(False), block_rule(f'{M}:aether_grass')),
+    cond(floor(True), block_rule(f'{M}:aether_dirt')),
+]}
+write(d(M, 'worldgen', 'noise_settings', 'aether.json'), aether_noise)
 
 # ------------------------------------------------------------------ dimensions
 def dimension_type(name, *, ambient, min_y, height):
@@ -312,7 +370,7 @@ dimension_type('aether', ambient=0.1, min_y=0, height=256)
 dimension_type('lightning_dimension', ambient=0.0, min_y=-64, height=384)
 write(d(M, 'dimension', 'aether.json'), {
     'type': f'{M}:aether',
-    'generator': {'type': 'minecraft:noise', 'settings': 'minecraft:floating_islands',
+    'generator': {'type': 'minecraft:noise', 'settings': f'{M}:aether',
                   'biome_source': {'type': 'minecraft:checkerboard', 'biomes': AETHER_BIOMES, 'scale': 3}},
 })
 write(d(M, 'dimension', 'lightning_dimension.json'), {
@@ -408,6 +466,79 @@ write(a('models', 'item', 'temple_compass.json'), compass)
 for mob in ['cloud_sheep', 'sky_glider', 'storm_wisp', 'spark', 'storm_golem', 'fire_boss', 'wind_boss', 'water_boss', 'lightning_boss', 'earth_boss']:
     item_model(f'{mob}_spawn_egg', parent='minecraft:item/template_spawn_egg', texture=False)
 
+
+# ------------------------------------------------------------------ dimension blocks
+AETHER_BLOCKS = ['aether_grass', 'aether_dirt', 'holystone', 'polished_holystone', 'holystone_bricks', 'skyroot_log', 'skyroot_planks',
+                 'skyroot_leaves', 'sky_crystal', 'sky_glass', 'skybloom']
+STORM_BLOCKS = ['storm_soil', 'storm_dirt', 'storm_stone', 'polished_storm_stone', 'storm_stone_bricks', 'charged_stone', 'storm_sand',
+                'fulgurite_glass', 'storm_shrub']
+CUBES = ['aether_dirt', 'holystone', 'polished_holystone', 'holystone_bricks', 'skyroot_planks', 'sky_crystal', 'sky_glass',
+         'storm_dirt', 'storm_stone', 'polished_storm_stone', 'storm_stone_bricks', 'charged_stone', 'storm_sand', 'fulgurite_glass']
+for b in CUBES:
+    write(a('blockstates', b + '.json'), {'variants': {'': {'model': f'{M}:block/{b}'}}})
+    write(a('models', 'block', b + '.json'), {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{M}:block/{b}'}})
+    write(a('models', 'item', b + '.json'), {'parent': f'{M}:block/{b}'})
+for grass, dirt in [('aether_grass', 'aether_dirt'), ('storm_soil', 'storm_dirt')]:
+    write(a('blockstates', grass + '.json'), {'variants': {'': {'model': f'{M}:block/{grass}'}}})
+    write(a('models', 'block', grass + '.json'), {'parent': 'minecraft:block/cube_bottom_top', 'textures': {
+        'top': f'{M}:block/{grass}_top', 'side': f'{M}:block/{grass}_side', 'bottom': f'{M}:block/{dirt}'}})
+    write(a('models', 'item', grass + '.json'), {'parent': f'{M}:block/{grass}'})
+write(a('blockstates', 'skyroot_log.json'), {'variants': {
+    'axis=y': {'model': f'{M}:block/skyroot_log'},
+    'axis=z': {'model': f'{M}:block/skyroot_log', 'x': 90},
+    'axis=x': {'model': f'{M}:block/skyroot_log', 'x': 90, 'y': 90},
+}})
+write(a('models', 'block', 'skyroot_log.json'), {'parent': 'minecraft:block/cube_column', 'textures': {
+    'end': f'{M}:block/skyroot_log_top', 'side': f'{M}:block/skyroot_log'}})
+write(a('models', 'item', 'skyroot_log.json'), {'parent': f'{M}:block/skyroot_log'})
+write(a('blockstates', 'skyroot_leaves.json'), {'variants': {'': {'model': f'{M}:block/skyroot_leaves'}}})
+write(a('models', 'block', 'skyroot_leaves.json'), {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{M}:block/skyroot_leaves'}})
+write(a('models', 'item', 'skyroot_leaves.json'), {'parent': f'{M}:block/skyroot_leaves'})
+for plant in ['skybloom', 'storm_shrub']:
+    write(a('blockstates', plant + '.json'), {'variants': {'': {'model': f'{M}:block/{plant}'}}})
+    write(a('models', 'block', plant + '.json'), {'parent': 'minecraft:block/cross', 'textures': {'cross': f'{M}:block/{plant}'}})
+    item_model(plant, texture=f'{M}:block/{plant}')
+
+for b in AETHER_BLOCKS + STORM_BLOCKS:
+    if b == 'aether_grass':
+        write(d(M, 'loot_table', 'blocks', b + '.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
+            'entries': [{'type': 'minecraft:item', 'name': f'{M}:aether_dirt'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+    elif b == 'skyroot_leaves':
+        write(d(M, 'loot_table', 'blocks', b + '.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
+            'entries': [{'type': 'minecraft:item', 'name': 'minecraft:stick'}],
+            'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.05}]}]})
+    else:
+        self_drop(b)
+
+tag('minecraft/tags/block/mineable/pickaxe', blocks + [f'{M}:{b}' for b in ['holystone', 'polished_holystone', 'holystone_bricks', 'sky_crystal',
+    'storm_stone', 'polished_storm_stone', 'storm_stone_bricks', 'charged_stone']])
+tag('minecraft/tags/block/mineable/shovel', [f'{M}:{b}' for b in ['aether_grass', 'aether_dirt', 'storm_soil', 'storm_dirt', 'storm_sand']])
+tag('minecraft/tags/block/mineable/axe', [f'{M}:skyroot_log', f'{M}:skyroot_planks'])
+tag('minecraft/tags/block/mineable/hoe', [f'{M}:skyroot_leaves'])
+tag('minecraft/tags/block/dirt', [f'{M}:aether_grass', f'{M}:aether_dirt', f'{M}:storm_soil', f'{M}:storm_dirt'])
+for t in ['logs', 'logs_that_burn']:
+    tag(f'minecraft/tags/block/{t}', [f'{M}:skyroot_log'])
+    tag(f'minecraft/tags/item/{t}', [f'{M}:skyroot_log'])
+tag('minecraft/tags/block/leaves', [f'{M}:skyroot_leaves'])
+tag('minecraft/tags/item/leaves', [f'{M}:skyroot_leaves'])
+tag('minecraft/tags/block/planks', [f'{M}:skyroot_planks'])
+tag('minecraft/tags/item/planks', [f'{M}:skyroot_planks'])
+tag('minecraft/tags/block/small_flowers', [f'{M}:skybloom'])
+tag('minecraft/tags/item/small_flowers', [f'{M}:skybloom'])
+tag(f'{M}/tags/block/elemental_ore_replaceables', ['#minecraft:stone_ore_replaceables', '#minecraft:deepslate_ore_replaceables',
+    f'{M}:holystone', f'{M}:storm_stone'])
+
+shapeless('skyroot_planks', [f'{M}:skyroot_log'], f'{M}:skyroot_planks', count=4, category='building')
+shaped('polished_holystone', ['##', '##'], {'#': f'{M}:holystone'}, f'{M}:polished_holystone', count=4, category='building')
+shaped('holystone_bricks', ['##', '##'], {'#': f'{M}:polished_holystone'}, f'{M}:holystone_bricks', count=4, category='building')
+shaped('polished_storm_stone', ['##', '##'], {'#': f'{M}:storm_stone'}, f'{M}:polished_storm_stone', count=4, category='building')
+shaped('storm_stone_bricks', ['##', '##'], {'#': f'{M}:polished_storm_stone'}, f'{M}:storm_stone_bricks', count=4, category='building')
+shaped('sky_glass', ['GGG', 'GCG', 'GGG'], {'G': 'minecraft:glass', 'C': f'{M}:sky_crystal'}, f'{M}:sky_glass', count=8, category='building')
+write(d(M, 'recipe', 'fulgurite_glass.json'), {'type': 'minecraft:smelting', 'category': 'blocks', 'ingredient': {'item': f'{M}:storm_sand'},
+    'result': {'id': f'{M}:fulgurite_glass'}, 'experience': 0.1, 'cookingtime': 200})
+shapeless('flint_and_copper', ['minecraft:flint', 'minecraft:copper_ingot'], f'{M}:flint_and_copper', category='equipment')
+item_model('flint_and_copper')
+
 # ------------------------------------------------------------------ language
 lang = {
     'itemGroup.elementals': 'Elementals',
@@ -451,5 +582,15 @@ names = {'cloud_sheep': 'Cloud Sheep', 'sky_glider': 'Sky Glider', 'storm_wisp':
          'fire_boss': 'Inferno Lord', 'wind_boss': 'Tempest', 'water_boss': 'Leviathan', 'lightning_boss': 'Storm Caller', 'earth_boss': 'Behemoth'}
 for mob, title in names.items():
     lang[f'item.elementals.{mob}_spawn_egg'] = f'{title} Spawn Egg'
+lang.update({
+    'block.elementals.aether_grass': 'Aether Grass', 'block.elementals.aether_dirt': 'Aether Dirt', 'block.elementals.holystone': 'Holystone',
+    'block.elementals.polished_holystone': 'Polished Holystone', 'block.elementals.holystone_bricks': 'Holystone Bricks',
+    'block.elementals.skyroot_log': 'Skyroot Log', 'block.elementals.skyroot_planks': 'Skyroot Planks', 'block.elementals.skyroot_leaves': 'Skyroot Leaves',
+    'block.elementals.sky_crystal': 'Sky Crystal', 'block.elementals.sky_glass': 'Sky Glass', 'block.elementals.skybloom': 'Skybloom',
+    'block.elementals.storm_soil': 'Storm Soil', 'block.elementals.storm_dirt': 'Storm Dirt', 'block.elementals.storm_stone': 'Storm Stone',
+    'block.elementals.polished_storm_stone': 'Polished Storm Stone', 'block.elementals.storm_stone_bricks': 'Storm Stone Bricks',
+    'block.elementals.charged_stone': 'Charged Stone', 'block.elementals.storm_sand': 'Storm Sand', 'block.elementals.fulgurite_glass': 'Fulgurite Glass',
+    'block.elementals.storm_shrub': 'Storm Shrub', 'item.elementals.flint_and_copper': 'Flint and Copper',
+})
 write(a('lang', 'en_us.json'), dict(sorted(lang.items())))
 print('generated')

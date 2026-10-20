@@ -1,8 +1,8 @@
 package com.kuzey.elementals.world;
 
+import com.kuzey.elementals.registry.ModBlocks;
 import com.mojang.serialization.Codec;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.StructureWorldAccess;
@@ -10,7 +10,7 @@ import net.minecraft.world.gen.feature.DefaultFeatureConfig;
 import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.util.FeatureContext;
 
-/** A tall copper-and-tuff spike topped with a lightning rod, for the Charged Spires biome. */
+/** A tall storm stone spike streaked with charged stone, for the Charged Spires biome. */
 public class SpireFeature extends Feature<DefaultFeatureConfig> {
 	public SpireFeature(Codec<DefaultFeatureConfig> codec) {
 		super(codec);
@@ -34,12 +34,12 @@ public class SpireFeature extends Feature<DefaultFeatureConfig> {
 						continue;
 					}
 					BlockPos pos = origin.add(dx, y, dz);
-					BlockState state = random.nextInt(3) == 0 ? Blocks.WAXED_OXIDIZED_COPPER.getDefaultState() : Blocks.TUFF.getDefaultState();
+					BlockState state = random.nextInt(3) == 0 ? ModBlocks.CHARGED_STONE.getDefaultState() : ModBlocks.STORM_STONE.getDefaultState();
 					this.setBlockState(world, pos, state);
 				}
 			}
 		}
-		this.setBlockState(world, origin.up(height), Blocks.LIGHTNING_ROD.getDefaultState());
+		this.setBlockState(world, origin.up(height), ModBlocks.CHARGED_STONE.getDefaultState());
 		return true;
 	}
 }

@@ -48,6 +48,16 @@ public final class PortalPlacer {
 		return buildPortal(world, center, portal, axis);
 	}
 
+	/** The arrival platform is built from the destination dimension's own stone. */
+	private static BlockState platformBlock(ServerWorld world) {
+		if (world.getRegistryKey() == ModBlocks.AETHER) {
+			return ModBlocks.HOLYSTONE.getDefaultState();
+		} else if (world.getRegistryKey() == ModBlocks.LIGHTNING_DIMENSION) {
+			return ModBlocks.STORM_STONE.getDefaultState();
+		}
+		return Blocks.STONE.getDefaultState();
+	}
+
 	private static BlockPos buildPortal(ServerWorld world, BlockPos center, ElementPortalBlock portal, Direction.Axis axis) {
 		world.getChunk(center);
 		int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, center.getX(), center.getZ());
@@ -66,7 +76,7 @@ public final class PortalPlacer {
 			for (int c = -1; c <= 1; c++) {
 				BlockPos floor = base.offset(along, a).offset(across, c).down();
 				if (!world.getBlockState(floor).isSolidBlock(world, floor)) {
-					world.setBlockState(floor, Blocks.STONE.getDefaultState());
+					world.setBlockState(floor, platformBlock(world));
 				}
 				for (int h = 0; h <= 3; h++) {
 					world.setBlockState(base.offset(along, a).offset(across, c).up(h), Blocks.AIR.getDefaultState());

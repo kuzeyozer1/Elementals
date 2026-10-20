@@ -29,7 +29,10 @@ public class ElementalsClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientState.reset());
 
 		HudRenderCallback.EVENT.register(ElementHud::render);
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getTranslucent(), ModBlocks.AETHER_PORTAL, ModBlocks.LIGHTNING_PORTAL);
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getTranslucent(), ModBlocks.AETHER_PORTAL, ModBlocks.LIGHTNING_PORTAL,
+			ModBlocks.SKY_GLASS, ModBlocks.FULGURITE_GLASS);
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutoutMipped(), ModBlocks.SKYROOT_LEAVES);
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), ModBlocks.SKYBLOOM, ModBlocks.STORM_SHRUB);
 		ModEntityRenderers.register();
 
 		ModelPredicateProviderRegistry.register(ModItems.LIGHTNING_BOW, Identifier.ofVanilla("pull"), (stack, world, entity, seed) ->

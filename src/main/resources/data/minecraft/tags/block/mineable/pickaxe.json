@@ -6,6 +6,14 @@
     "elementals:wind_block",
     "elementals:water_block",
     "elementals:lightning_block",
-    "elementals:earth_block"
+    "elementals:earth_block",
+    "elementals:holystone",
+    "elementals:polished_holystone",
+    "elementals:holystone_bricks",
+    "elementals:sky_crystal",
+    "elementals:storm_stone",
+    "elementals:polished_storm_stone",
+    "elementals:storm_stone_bricks",
+    "elementals:charged_stone"
   ]
 }

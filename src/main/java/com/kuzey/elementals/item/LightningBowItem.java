@@ -68,8 +68,8 @@ public class LightningBowItem extends BowItem {
 	@Override
 	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
 		tooltip.add(Text.literal("Passive: no arrows needed, Power V +2 damage").formatted(Formatting.YELLOW));
-		tooltip.add(Text.literal("/ability weapon1: +4 damage for 5 seconds").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/ability weapon2: hits strike lightning for 10 seconds").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/ability weaponpotion: both + 5 armor damage for 7s").formatted(Formatting.YELLOW));
+		tooltip.add(Text.literal("/elementals ability weapon1: +4 damage for 5 seconds").formatted(Formatting.GRAY));
+		tooltip.add(Text.literal("/elementals ability weapon2: hits strike lightning for 10 seconds").formatted(Formatting.GRAY));
+		tooltip.add(Text.literal("/elementals ability weaponpotion: both + 5 armor damage for 7s").formatted(Formatting.YELLOW));
 	}
 }

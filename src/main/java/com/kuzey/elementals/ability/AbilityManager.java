@@ -230,6 +230,27 @@ public final class AbilityManager {
 		success(player, Element.EARTH, "Earth Armor: potion ability activated!");
 	}
 
+	/** Every cooldown key and its length, for the admin cooldown commands. */
+	private static Map<String, Integer> allCooldowns() {
+		Map<String, Integer> cooldowns = new HashMap<>();
+		for (Element element : Element.values()) {
+			cooldowns.put(element.id() + "_1", ABILITY_COOLDOWN);
+			cooldowns.put(element.id() + "_2", ABILITY_COOLDOWN);
+			cooldowns.put(element.id() + "_potion", POTION_COOLDOWN);
+		}
+		return cooldowns;
+	}
+
+	public static void resetCooldowns(ServerPlayerEntity player) {
+		data(player).cooldownEnds.clear();
+	}
+
+	public static void activateCooldowns(ServerPlayerEntity player) {
+		PlayerAbilityData data = data(player);
+		long now = now(player);
+		allCooldowns().forEach((key, ticks) -> data.startCooldown(key, now, ticks));
+	}
+
 	private static String describe(Element element, int ability) {
 		return switch (element) {
 			case FIRE -> ability == 1 ? "damage stacking active until you get hit" : "armor shredding active until you get hit";

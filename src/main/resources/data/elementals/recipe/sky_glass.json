@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "elementals:sky_crystal"
+    }
+  },
+  "result": {
+    "id": "elementals:sky_glass",
+    "count": 8
+  }
+}

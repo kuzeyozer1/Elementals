@@ -4,6 +4,7 @@ import com.kuzey.elementals.Element;
 import com.kuzey.elementals.Elementals;
 import com.kuzey.elementals.item.ElementPotionItem;
 import com.kuzey.elementals.item.FireSwordItem;
+import com.kuzey.elementals.item.FlintAndCopperItem;
 import com.kuzey.elementals.item.LightningBowItem;
 import com.kuzey.elementals.item.TempleCompassItem;
 import com.kuzey.elementals.item.WaterTridentItem;
@@ -89,6 +90,8 @@ public final class ModItems {
 	public static final Item EARTH_LEGGINGS = register("earth_leggings", earthArmor(ArmorItem.Type.LEGGINGS));
 	public static final Item EARTH_BOOTS = register("earth_boots", earthArmor(ArmorItem.Type.BOOTS));
 
+	public static final Item FLINT_AND_COPPER = register("flint_and_copper", new FlintAndCopperItem(new Item.Settings().maxDamage(64)));
+
 	public static final Item TEMPLE_COMPASS = register("temple_compass", new TempleCompassItem(new Item.Settings().maxCount(1)));
 
 	public static final Item CLOUD_SHEEP_SPAWN_EGG = spawnEgg("cloud_sheep", ModEntities.CLOUD_SHEEP, 0xF4F8FF, 0xBFD8FF);
@@ -117,6 +120,16 @@ public final class ModItems {
 			return Element.LIGHTNING;
 		}
 		return null;
+	}
+
+	public static Item potionFor(Element element) {
+		return switch (element) {
+			case FIRE -> FIRE_POTION;
+			case WIND -> WIND_POTION;
+			case WATER -> WATER_POTION;
+			case LIGHTNING -> LIGHTNING_POTION;
+			case EARTH -> EARTH_POTION;
+		};
 	}
 
 	public static String weaponName(Element element) {

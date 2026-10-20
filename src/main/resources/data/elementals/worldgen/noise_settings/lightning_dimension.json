@@ -5,10 +5,7 @@
   "ore_veins_enabled": false,
   "legacy_random_source": false,
   "default_block": {
-    "Name": "minecraft:deepslate",
-    "Properties": {
-      "axis": "y"
-    }
+    "Name": "elementals:storm_stone"
   },
   "default_fluid": {
     "Name": "minecraft:water",
@@ -113,14 +110,14 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "minecraft:glass"
+                        "Name": "elementals:fulgurite_glass"
                       }
                     }
                   },
                   {
                     "type": "minecraft:block",
                     "result_state": {
-                      "Name": "minecraft:sand"
+                      "Name": "elementals:storm_sand"
                     }
                   }
                 ]
@@ -137,14 +134,14 @@
               "then_run": {
                 "type": "minecraft:block",
                 "result_state": {
-                  "Name": "minecraft:smooth_basalt"
+                  "Name": "elementals:storm_stone"
                 }
               }
             },
             {
               "type": "minecraft:block",
               "result_state": {
-                "Name": "minecraft:coarse_dirt"
+                "Name": "elementals:storm_soil"
               }
             }
           ]
@@ -173,7 +170,7 @@
               "then_run": {
                 "type": "minecraft:block",
                 "result_state": {
-                  "Name": "minecraft:sandstone"
+                  "Name": "elementals:storm_sand"
                 }
               }
             },
@@ -188,14 +185,14 @@
               "then_run": {
                 "type": "minecraft:block",
                 "result_state": {
-                  "Name": "minecraft:tuff"
+                  "Name": "elementals:storm_stone"
                 }
               }
             },
             {
               "type": "minecraft:block",
               "result_state": {
-                "Name": "minecraft:dirt"
+                "Name": "elementals:storm_dirt"
               }
             }
           ]

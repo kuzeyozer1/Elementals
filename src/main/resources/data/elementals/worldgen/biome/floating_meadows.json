@@ -55,9 +55,8 @@
     [],
     [],
     [
-      "minecraft:flower_plains",
-      "minecraft:patch_grass_plain",
-      "minecraft:trees_plains"
+      "elementals:patch_skybloom",
+      "elementals:skyroot_trees_sparse"
     ],
     []
   ]

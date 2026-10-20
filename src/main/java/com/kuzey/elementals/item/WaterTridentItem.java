@@ -19,8 +19,8 @@ public class WaterTridentItem extends TridentItem {
 	@Override
 	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
 		tooltip.add(Text.literal("Passive: Loyalty III").formatted(Formatting.BLUE));
-		tooltip.add(Text.literal("/ability weapon1: next 3 thrown hits strike lightning").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/ability weapon2: 15 damage for 5 seconds").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/ability weaponpotion: both + lightning storm (20 blocks)").formatted(Formatting.BLUE));
+		tooltip.add(Text.literal("/elementals ability weapon1: next 3 thrown hits strike lightning").formatted(Formatting.GRAY));
+		tooltip.add(Text.literal("/elementals ability weapon2: 15 damage for 5 seconds").formatted(Formatting.GRAY));
+		tooltip.add(Text.literal("/elementals ability weaponpotion: both + lightning storm (20 blocks)").formatted(Formatting.BLUE));
 	}
 }

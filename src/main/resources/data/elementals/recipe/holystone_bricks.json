@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "elementals:polished_holystone"
+    }
+  },
+  "result": {
+    "id": "elementals:holystone_bricks",
+    "count": 4
+  }
+}

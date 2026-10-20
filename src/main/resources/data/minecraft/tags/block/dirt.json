@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "elementals:aether_grass",
+    "elementals:aether_dirt",
+    "elementals:storm_soil",
+    "elementals:storm_dirt"
+  ]
+}

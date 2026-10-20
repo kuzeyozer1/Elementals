@@ -55,9 +55,8 @@
     [],
     [],
     [
-      "minecraft:flower_default",
-      "minecraft:patch_grass_forest",
-      "minecraft:trees_birch_and_oak"
+      "elementals:patch_skybloom",
+      "elementals:skyroot_trees_dense"
     ],
     []
   ]

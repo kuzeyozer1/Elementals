@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "elementals:polished_storm_stone"
+    }
+  },
+  "result": {
+    "id": "elementals:storm_stone_bricks",
+    "count": 4
+  }
+}
