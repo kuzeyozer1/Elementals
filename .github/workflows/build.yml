@@ -24,7 +24,7 @@ jobs:
       - name: Upload the mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: elementals-mod
+          name: Elementals 2.0
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar

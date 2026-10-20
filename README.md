@@ -2,7 +2,7 @@
 
 A Fabric mod for Minecraft **1.21.1** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
 
-Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-1.0.0.jar`.
+Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-2.0.0.jar`.
 
 ## Elements and the element slot
 
