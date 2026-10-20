@@ -703,4 +703,7 @@ if __name__ == '__main__':
     entities()
     icon()
     dimension_blocks()
+    # The shaded weapons, armor icons and worn armor replace the simple versions drawn above.
+    import runpy
+    runpy.run_path(os.path.join(os.path.dirname(__file__), 'gen_gear_textures.py'), run_name='__main__')
     print('textures done')
