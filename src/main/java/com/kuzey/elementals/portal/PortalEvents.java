@@ -42,7 +42,7 @@ public final class PortalEvents {
 			if (frame.isEmpty()) {
 				return ActionResult.PASS;
 			}
-			if (!world.isClient) {
+			if (!world.isClient()) {
 				frame.get().fill(ModBlocks.AETHER_PORTAL);
 				world.playSound(null, inside, SoundEvents.ITEM_BUCKET_EMPTY, SoundCategory.BLOCKS, 1.0F, 1.0F);
 				world.playSound(null, inside, SoundEvents.BLOCK_PORTAL_TRIGGER, SoundCategory.BLOCKS, 0.5F, 1.5F);

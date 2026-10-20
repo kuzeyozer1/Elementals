@@ -7,6 +7,7 @@ import com.kuzey.elementals.registry.ModEntities;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
@@ -22,7 +23,8 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.EvokerEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -45,13 +47,13 @@ public class LightningBossEntity extends EvokerEntity implements ElementBoss {
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
 		return EvokerEntity.createEvokerAttributes()
-			.add(EntityAttributes.GENERIC_MAX_HEALTH, BossSupport.MAX_HEALTH)
-			.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 12.0)
-			.add(EntityAttributes.GENERIC_ARMOR, 12.0)
-			.add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0)
-			.add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0)
-			.add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.35)
-			.add(EntityAttributes.GENERIC_SCALE, 2.0);
+			.add(EntityAttributes.MAX_HEALTH, BossSupport.MAX_HEALTH)
+			.add(EntityAttributes.ATTACK_DAMAGE, 12.0)
+			.add(EntityAttributes.ARMOR, 12.0)
+			.add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0)
+			.add(EntityAttributes.FOLLOW_RANGE, 48.0)
+			.add(EntityAttributes.MOVEMENT_SPEED, 0.35)
+			.add(EntityAttributes.SCALE, 2.0);
 	}
 
 	@Override
@@ -68,9 +70,8 @@ public class LightningBossEntity extends EvokerEntity implements ElementBoss {
 	}
 
 	@Override
-	protected void mobTick() {
-		super.mobTick();
-		ServerWorld world = (ServerWorld) this.getWorld();
+	protected void mobTick(ServerWorld world) {
+		super.mobTick(world);
 		if (support.tick()) {
 			support.summon(ModEntities.SPARK, 3);
 			support.summon(ModEntities.STORM_GOLEM, 1);
@@ -92,7 +93,7 @@ public class LightningBossEntity extends EvokerEntity implements ElementBoss {
 				support.schedule(i * 10, () -> {
 					LivingEntity current = this.getTarget();
 					if (current != null) {
-						Vec3d spot = current.getPos();
+						Vec3d spot = current.getEntityPos();
 						world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, spot.x, spot.y + 0.1, spot.z, 30, 0.6, 0.0, 0.6, 0.0);
 						support.schedule(10, () -> strikeAt(world, spot, 10.0F, 1.5));
 					}
@@ -101,7 +102,7 @@ public class LightningBossEntity extends EvokerEntity implements ElementBoss {
 		}
 		if (support.due(200, 100)) {
 			// Lightning Ring: telegraphed for 1.5 seconds; stand close to the boss or far away.
-			Vec3d center = this.getPos();
+			Vec3d center = this.getEntityPos();
 			for (int i = 0; i < 6; i++) {
 				support.schedule(i * 5, () -> ringParticles(world, center));
 			}
@@ -131,31 +132,26 @@ public class LightningBossEntity extends EvokerEntity implements ElementBoss {
 	}
 
 	private void strike(ServerWorld world, LivingEntity target, float damage) {
-		spawnBolt(world, target.getPos());
-		target.damage(world.getDamageSources().create(DamageTypes.LIGHTNING_BOLT, this), damage);
+		spawnBolt(world, target.getEntityPos());
+		target.damage(world, world.getDamageSources().create(DamageTypes.LIGHTNING_BOLT, this), damage);
 	}
 
 	private void strikeAt(ServerWorld world, Vec3d spot, float damage, double radius) {
 		spawnBolt(world, spot);
 		for (ServerPlayerEntity player : support.playersNear(40.0)) {
 			if (player.squaredDistanceTo(spot) <= radius * radius) {
-				player.damage(world.getDamageSources().create(DamageTypes.LIGHTNING_BOLT, this), damage);
+				player.damage(world, world.getDamageSources().create(DamageTypes.LIGHTNING_BOLT, this), damage);
 			}
 		}
 	}
 
 	private static void spawnBolt(ServerWorld world, Vec3d pos) {
-		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world);
+		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world, SpawnReason.TRIGGERED);
 		if (bolt != null) {
 			bolt.refreshPositionAfterTeleport(pos);
 			bolt.setCosmetic(true);
 			world.spawnEntity(bolt);
 		}
-	}
-
-	@Override
-	public boolean isTeammate(Entity other) {
-		return other instanceof SparkEntity || other instanceof StormGolemEntity || super.isTeammate(other);
 	}
 
 	@Override
@@ -182,15 +178,15 @@ public class LightningBossEntity extends EvokerEntity implements ElementBoss {
 	}
 
 	@Override
-	public void writeCustomDataToNbt(NbtCompound nbt) {
-		super.writeCustomDataToNbt(nbt);
-		support.write(nbt);
+	protected void writeCustomData(WriteView view) {
+		super.writeCustomData(view);
+		support.write(view);
 	}
 
 	@Override
-	public void readCustomDataFromNbt(NbtCompound nbt) {
-		super.readCustomDataFromNbt(nbt);
-		support.read(nbt);
+	protected void readCustomData(ReadView view) {
+		super.readCustomData(view);
+		support.read(view);
 	}
 
 	@Override

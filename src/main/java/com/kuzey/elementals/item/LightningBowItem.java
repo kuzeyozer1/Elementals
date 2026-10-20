@@ -1,6 +1,8 @@
 package com.kuzey.elementals.item;
 
 import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -17,7 +19,7 @@ import net.minecraft.stat.Stats;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.Unit;
 import net.minecraft.world.World;
 
@@ -31,19 +33,19 @@ public class LightningBowItem extends BowItem {
 	}
 
 	@Override
-	public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+	public ActionResult use(World world, PlayerEntity user, Hand hand) {
 		user.setCurrentHand(hand);
-		return TypedActionResult.consume(user.getStackInHand(hand));
+		return ActionResult.CONSUME;
 	}
 
 	@Override
-	public void onStoppedUsing(ItemStack stack, World world, LivingEntity user, int remainingUseTicks) {
+	public boolean onStoppedUsing(ItemStack stack, World world, LivingEntity user, int remainingUseTicks) {
 		if (!(user instanceof PlayerEntity player)) {
-			return;
+			return false;
 		}
 		float pull = getPullProgress(this.getMaxUseTime(stack, user) - remainingUseTicks);
 		if (pull < 0.1F) {
-			return;
+			return false;
 		}
 		if (world instanceof ServerWorld serverWorld) {
 			ItemStack arrow = new ItemStack(Items.ARROW);
@@ -53,6 +55,7 @@ public class LightningBowItem extends BowItem {
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_ARROW_SHOOT, SoundCategory.PLAYERS, 1.0F,
 			1.0F / (world.getRandom().nextFloat() * 0.4F + 1.2F) + pull * 0.5F);
 		player.incrementStat(Stats.USED.getOrCreateStat(this));
+		return true;
 	}
 
 	@Override
@@ -66,10 +69,10 @@ public class LightningBowItem extends BowItem {
 	}
 
 	@Override
-	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-		tooltip.add(Text.literal("Passive: no arrows needed, Power V +2 damage").formatted(Formatting.YELLOW));
-		tooltip.add(Text.literal("/elementals ability weapon1: +4 damage for 5 seconds").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/elementals ability weapon2: hits strike lightning for 10 seconds").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/elementals ability weaponpotion: both + 5 armor damage for 7s").formatted(Formatting.YELLOW));
+	public void appendTooltip(ItemStack stack, TooltipContext context, TooltipDisplayComponent displayComponent, Consumer<Text> tooltip, TooltipType type) {
+		tooltip.accept(Text.literal("Passive: no arrows needed, Power V +2 damage").formatted(Formatting.YELLOW));
+		tooltip.accept(Text.literal("/elementals ability weapon1: +4 damage for 5 seconds").formatted(Formatting.GRAY));
+		tooltip.accept(Text.literal("/elementals ability weapon2: hits strike lightning for 10 seconds").formatted(Formatting.GRAY));
+		tooltip.accept(Text.literal("/elementals ability weaponpotion: both + 5 armor damage for 7s").formatted(Formatting.YELLOW));
 	}
 }

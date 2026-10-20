@@ -11,7 +11,8 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.BlazeEntity;
 import net.minecraft.entity.projectile.SmallFireballEntity;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -32,18 +33,17 @@ public class FireBossEntity extends BlazeEntity implements ElementBoss {
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
 		return BlazeEntity.createBlazeAttributes()
-			.add(EntityAttributes.GENERIC_MAX_HEALTH, BossSupport.MAX_HEALTH)
-			.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 14.0)
-			.add(EntityAttributes.GENERIC_ARMOR, 12.0)
-			.add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0)
-			.add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0)
-			.add(EntityAttributes.GENERIC_SCALE, 2.5);
+			.add(EntityAttributes.MAX_HEALTH, BossSupport.MAX_HEALTH)
+			.add(EntityAttributes.ATTACK_DAMAGE, 14.0)
+			.add(EntityAttributes.ARMOR, 12.0)
+			.add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0)
+			.add(EntityAttributes.FOLLOW_RANGE, 48.0)
+			.add(EntityAttributes.SCALE, 2.5);
 	}
 
 	@Override
-	protected void mobTick() {
-		super.mobTick();
-		ServerWorld world = (ServerWorld) this.getWorld();
+	protected void mobTick(ServerWorld world) {
+		super.mobTick(world);
 		if (support.tick()) {
 			support.summon(EntityType.BLAZE, 2);
 		}
@@ -64,7 +64,7 @@ public class FireBossEntity extends BlazeEntity implements ElementBoss {
 			world.spawnParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 1.0, this.getZ(), 250, 4.0, 1.0, 4.0, 0.1);
 			this.playSound(SoundEvents.ENTITY_BLAZE_BURN, 3.0F, 0.5F);
 			for (ServerPlayerEntity player : support.playersNear(8.0)) {
-				player.damage(this.getDamageSources().mobAttack(this), 8.0F);
+				player.damage(world, this.getDamageSources().mobAttack(this), 8.0F);
 				player.setOnFireFor(6.0F);
 			}
 		}
@@ -123,15 +123,15 @@ public class FireBossEntity extends BlazeEntity implements ElementBoss {
 	}
 
 	@Override
-	public void writeCustomDataToNbt(NbtCompound nbt) {
-		super.writeCustomDataToNbt(nbt);
-		support.write(nbt);
+	protected void writeCustomData(WriteView view) {
+		super.writeCustomData(view);
+		support.write(view);
 	}
 
 	@Override
-	public void readCustomDataFromNbt(NbtCompound nbt) {
-		super.readCustomDataFromNbt(nbt);
-		support.read(nbt);
+	protected void readCustomData(ReadView view) {
+		super.readCustomData(view);
+		support.read(view);
 	}
 
 	@Override

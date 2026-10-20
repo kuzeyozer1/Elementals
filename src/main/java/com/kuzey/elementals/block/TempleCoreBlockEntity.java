@@ -35,7 +35,7 @@ public class TempleCoreBlockEntity extends BlockEntity {
 
 		Element element = state.get(TempleCoreBlock.ELEMENT);
 		EntityType<? extends MobEntity> type = ModEntities.bossFor(element);
-		MobEntity boss = type.create(serverWorld);
+		MobEntity boss = type.create(serverWorld, SpawnReason.STRUCTURE);
 		if (boss == null) {
 			return;
 		}

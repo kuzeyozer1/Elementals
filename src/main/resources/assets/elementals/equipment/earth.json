@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "elementals:earth"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "elementals:earth"
+      }
+    ]
+  }
+}

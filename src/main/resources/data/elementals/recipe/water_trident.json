@@ -7,12 +7,8 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "item": "elementals:water_ore"
-    },
-    "B": {
-      "item": "minecraft:water_bucket"
-    }
+    "W": "elementals:water_ore",
+    "B": "minecraft:water_bucket"
   },
   "result": {
     "id": "elementals:water_trident",

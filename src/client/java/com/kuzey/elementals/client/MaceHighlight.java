@@ -8,7 +8,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.ItemStack;
 
 /**
@@ -38,8 +38,8 @@ public final class MaceHighlight {
 		}
 
 		float raw = expectedRawDamage(self);
-		float afterArmor = DamageUtil.getDamageLeft(target, raw, self.getDamageSources().playerAttack(self), target.getArmor(),
-			(float) target.getAttributeValue(EntityAttributes.GENERIC_ARMOR_TOUGHNESS));
+		float afterArmor = DamageUtil.getDamageLeft(target, raw, self.getDamageSources().playerAttack(self), (float) target.getArmor(),
+			(float) target.getAttributeValue(EntityAttributes.ARMOR_TOUGHNESS));
 		boolean kills = afterArmor >= target.getHealth() + target.getAbsorptionAmount();
 		boolean breaks = breaksAllArmor(target, raw);
 		if (kills && breaks) {
@@ -54,9 +54,9 @@ public final class MaceHighlight {
 
 	/** Mirrors the vanilla mace smash formula, plus built-in Density V and the potion ability's +3. */
 	private static float expectedRawDamage(ClientPlayerEntity self) {
-		float damage = (float) self.getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE);
-		float fall = self.fallDistance;
-		if (fall > 1.5F && !self.isFallFlying()) {
+		float damage = (float) self.getAttributeValue(EntityAttributes.ATTACK_DAMAGE);
+		float fall = (float) self.fallDistance;
+		if (fall > 1.5F && !self.isGliding()) {
 			float smash;
 			if (fall <= 3.0F) {
 				smash = 4.0F * fall;
@@ -81,7 +81,7 @@ public final class MaceHighlight {
 		boolean anyArmor = false;
 		for (EquipmentSlot slot : ARMOR_SLOTS) {
 			ItemStack stack = target.getEquippedStack(slot);
-			if (stack.isEmpty() || !(stack.getItem() instanceof ArmorItem)) {
+			if (stack.isEmpty() || !stack.contains(DataComponentTypes.EQUIPPABLE)) {
 				continue;
 			}
 			anyArmor = true;

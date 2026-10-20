@@ -48,7 +48,7 @@ public final class ElementalsCommand {
 					.then(ability("armorpotion", AbilityManager::armorPotionAbility)))
 				.then(CommandManager.literal("drain").executes(context -> drain(context.getSource().getPlayerOrThrow())))
 				.then(CommandManager.literal("function")
-					.requires(source -> source.hasPermissionLevel(2))
+					.requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
 					.then(adminTarget("resetcooldown", AbilityManager::resetCooldowns, "reset all cooldowns of", ""))
 					.then(adminTarget("activatecooldown", AbilityManager::activateCooldowns, "started all cooldowns of", ""))
 					.then(changePotion)

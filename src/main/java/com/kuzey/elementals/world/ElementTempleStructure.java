@@ -41,7 +41,7 @@ public class ElementTempleStructure extends Structure {
 			case OCEAN_FLOOR -> context.chunkGenerator().getHeightOnGround(x, z, Heightmap.Type.OCEAN_FLOOR_WG, context.world(), context.noiseConfig()) - 1;
 			case FIXED -> fixedY;
 		};
-		if (floorY <= context.world().getBottomY() + 4 || floorY + ElementTemplePiece.HEIGHT >= context.world().getTopY()) {
+		if (floorY <= context.world().getBottomY() + 4 || floorY + ElementTemplePiece.HEIGHT >= context.world().getTopYInclusive()) {
 			return Optional.empty();
 		}
 		BlockPos center = new BlockPos(x, floorY, z);

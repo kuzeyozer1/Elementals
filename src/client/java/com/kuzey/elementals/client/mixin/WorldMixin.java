@@ -13,7 +13,7 @@ public abstract class WorldMixin {
 	@Inject(method = {"getRainGradient", "getThunderGradient"}, at = @At("HEAD"), cancellable = true)
 	private void elementals$alwaysStormy(float delta, CallbackInfoReturnable<Float> cir) {
 		World self = (World) (Object) this;
-		if (self.isClient && self.getRegistryKey() == ModBlocks.LIGHTNING_DIMENSION) {
+		if (self.isClient() && self.getRegistryKey() == ModBlocks.LIGHTNING_DIMENSION) {
 			cir.setReturnValue(1.0F);
 		}
 	}

@@ -12,7 +12,7 @@ public abstract class EntityMixin {
 	@Inject(method = "getTeamColorValue", at = @At("HEAD"), cancellable = true)
 	private void elementals$maceHighlightColor(CallbackInfoReturnable<Integer> cir) {
 		Entity self = (Entity) (Object) this;
-		if (self.getWorld() == null || !self.getWorld().isClient) {
+		if (self.getEntityWorld() == null || !self.getEntityWorld().isClient()) {
 			return;
 		}
 		Integer color = MaceHighlight.colorFor(self);

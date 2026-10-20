@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "elementals:water_ore"
-    }
+    "#": "elementals:water_ore"
   },
   "result": {
     "id": "elementals:water_block",

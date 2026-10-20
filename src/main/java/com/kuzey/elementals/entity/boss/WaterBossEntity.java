@@ -9,7 +9,8 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.ElderGuardianEntity;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -29,18 +30,17 @@ public class WaterBossEntity extends ElderGuardianEntity implements ElementBoss 
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
 		return ElderGuardianEntity.createElderGuardianAttributes()
-			.add(EntityAttributes.GENERIC_MAX_HEALTH, BossSupport.MAX_HEALTH)
-			.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 12.0)
-			.add(EntityAttributes.GENERIC_ARMOR, 10.0)
-			.add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0)
-			.add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0)
-			.add(EntityAttributes.GENERIC_SCALE, 1.5);
+			.add(EntityAttributes.MAX_HEALTH, BossSupport.MAX_HEALTH)
+			.add(EntityAttributes.ATTACK_DAMAGE, 12.0)
+			.add(EntityAttributes.ARMOR, 10.0)
+			.add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0)
+			.add(EntityAttributes.FOLLOW_RANGE, 48.0)
+			.add(EntityAttributes.SCALE, 1.5);
 	}
 
 	@Override
-	protected void mobTick() {
-		super.mobTick();
-		ServerWorld world = (ServerWorld) this.getWorld();
+	protected void mobTick(ServerWorld world) {
+		super.mobTick(world);
 		if (support.tick()) {
 			support.summon(EntityType.GUARDIAN, 3);
 			this.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, -1, 1));
@@ -49,10 +49,10 @@ public class WaterBossEntity extends ElderGuardianEntity implements ElementBoss 
 			// Whirlpool: drag players in, hurt and slow them.
 			this.playSound(SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE, 2.0F, 0.7F);
 			for (ServerPlayerEntity player : support.playersNear(16.0)) {
-				Vec3d pull = this.getPos().subtract(player.getPos()).normalize().multiply(1.1);
+				Vec3d pull = this.getEntityPos().subtract(player.getEntityPos()).normalize().multiply(1.1);
 				player.setVelocity(pull.x, pull.y, pull.z);
-				player.velocityModified = true;
-				player.damage(this.getDamageSources().indirectMagic(this, this), 7.0F);
+				player.knockedBack = true;
+				player.damage(world, this.getDamageSources().indirectMagic(this, this), 7.0F);
 				player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 1));
 				world.spawnParticles(ParticleTypes.BUBBLE_COLUMN_UP, player.getX(), player.getY(), player.getZ(), 30, 0.5, 1.0, 0.5, 0.1);
 			}
@@ -62,9 +62,9 @@ public class WaterBossEntity extends ElderGuardianEntity implements ElementBoss 
 			this.playSound(SoundEvents.ENTITY_GLOW_SQUID_SQUIRT, 2.0F, 0.5F);
 			for (ServerPlayerEntity player : support.playersNear(20.0)) {
 				player.setVelocity(player.getVelocity().x, -0.9, player.getVelocity().z);
-				player.velocityModified = true;
+				player.knockedBack = true;
 				player.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 60, 0));
-				player.damage(this.getDamageSources().indirectMagic(this, this), 4.0F);
+				player.damage(world, this.getDamageSources().indirectMagic(this, this), 4.0F);
 				world.spawnParticles(ParticleTypes.SQUID_INK, player.getX(), player.getEyeY(), player.getZ(), 40, 0.6, 0.6, 0.6, 0.05);
 			}
 		}
@@ -98,15 +98,15 @@ public class WaterBossEntity extends ElderGuardianEntity implements ElementBoss 
 	}
 
 	@Override
-	public void writeCustomDataToNbt(NbtCompound nbt) {
-		super.writeCustomDataToNbt(nbt);
-		support.write(nbt);
+	protected void writeCustomData(WriteView view) {
+		super.writeCustomData(view);
+		support.write(view);
 	}
 
 	@Override
-	public void readCustomDataFromNbt(NbtCompound nbt) {
-		super.readCustomDataFromNbt(nbt);
-		support.read(nbt);
+	protected void readCustomData(ReadView view) {
+		super.readCustomData(view);
+		support.read(view);
 	}
 
 	@Override

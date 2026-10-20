@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "elementals:fire_block"
-    }
+    "elementals:fire_block"
   ],
   "result": {
     "id": "elementals:fire_ore",

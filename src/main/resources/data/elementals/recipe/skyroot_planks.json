@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "elementals:skyroot_log"
-    }
+    "elementals:skyroot_log"
   ],
   "result": {
     "id": "elementals:skyroot_planks",

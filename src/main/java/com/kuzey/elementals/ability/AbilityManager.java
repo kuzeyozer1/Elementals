@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LightningEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
@@ -74,7 +75,7 @@ public final class AbilityManager {
 	}
 
 	private static long now(ServerPlayerEntity player) {
-		return player.getServer().getTicks();
+		return player.getEntityWorld().getServer().getTicks();
 	}
 
 	// ---------------------------------------------------------------- commands
@@ -165,7 +166,7 @@ public final class AbilityManager {
 			case WATER -> {
 				data.tridentStrikes = 3;
 				data.tridentPowerUntil = now + 5 * 20;
-				ServerWorld world = player.getServerWorld();
+				ServerWorld world = player.getEntityWorld();
 				for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, player.getBoundingBox().expand(20.0),
 					e -> e != player && e.isAlive() && e.squaredDistanceTo(player) <= 20.0 * 20.0)) {
 					PENDING_STRIKES.add(new PendingStrike(target, player, 8.0F));
@@ -217,7 +218,7 @@ public final class AbilityManager {
 		}
 		PlayerAbilityData data = data(player);
 		long now = now(player);
-		EntityAttributeInstance maxHealth = player.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
+		EntityAttributeInstance maxHealth = player.getAttributeInstance(EntityAttributes.MAX_HEALTH);
 		if (maxHealth != null) {
 			maxHealth.removeModifier(EARTH_BOOST_ID);
 			maxHealth.addTemporaryModifier(new EntityAttributeModifier(EARTH_BOOST_ID, 4.0, EntityAttributeModifier.Operation.ADD_VALUE));
@@ -276,7 +277,7 @@ public final class AbilityManager {
 
 	private static void success(ServerPlayerEntity player, Element element, String message) {
 		player.sendMessage(Text.literal(message).formatted(element.formatting()), true);
-		player.getServerWorld().playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.PLAYERS, 0.6F, 1.4F);
+		player.getEntityWorld().playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.PLAYERS, 0.6F, 1.4F);
 	}
 
 	// ---------------------------------------------------------------- helpers
@@ -311,12 +312,12 @@ public final class AbilityManager {
 	private static void launch(ServerPlayerEntity player, int blocks) {
 		PlayerAbilityData data = data(player);
 		player.setVelocity(player.getVelocity().x, launchVelocity(blocks), player.getVelocity().z);
-		player.velocityModified = true;
+		player.knockedBack = true;
 		player.fallDistance = 0.0F;
 		data.noFall = true;
 		data.leftGround = false;
 		data.launchTick = now(player);
-		player.getServerWorld().playSound(null, player.getBlockPos(), SoundEvents.ENTITY_BREEZE_JUMP, SoundCategory.PLAYERS, 1.0F, 1.0F);
+		player.getEntityWorld().playSound(null, player.getBlockPos(), SoundEvents.ENTITY_BREEZE_JUMP, SoundCategory.PLAYERS, 1.0F, 1.0F);
 	}
 
 	private static double launchVelocity(int blocks) {
@@ -340,9 +341,9 @@ public final class AbilityManager {
 	}
 
 	private static void strike(ServerWorld world, LivingEntity target) {
-		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world);
+		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world, SpawnReason.TRIGGERED);
 		if (bolt != null) {
-			bolt.refreshPositionAfterTeleport(target.getPos());
+			bolt.refreshPositionAfterTeleport(target.getEntityPos());
 			bolt.setCosmetic(true);
 			world.spawnEntity(bolt);
 		}
@@ -442,10 +443,10 @@ public final class AbilityManager {
 			List<PendingStrike> strikes = new ArrayList<>(PENDING_STRIKES);
 			PENDING_STRIKES.clear();
 			for (PendingStrike strike : strikes) {
-				if (strike.target().isAlive() && strike.target().getWorld() instanceof ServerWorld world) {
+				if (strike.target().isAlive() && strike.target().getEntityWorld() instanceof ServerWorld world) {
 					strike(world, strike.target());
 					strike.target().timeUntilRegen = 0;
-					strike.target().damage(world.getDamageSources().create(DamageTypes.LIGHTNING_BOLT, strike.attacker()), strike.damage());
+					strike.target().damage(world, world.getDamageSources().create(DamageTypes.LIGHTNING_BOLT, strike.attacker()), strike.damage());
 				}
 			}
 		}
@@ -467,7 +468,7 @@ public final class AbilityManager {
 			}
 			if (data.earthBoostActive && now >= data.earthBoostUntil) {
 				data.earthBoostActive = false;
-				EntityAttributeInstance maxHealth = player.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
+				EntityAttributeInstance maxHealth = player.getAttributeInstance(EntityAttributes.MAX_HEALTH);
 				if (maxHealth != null) {
 					maxHealth.removeModifier(EARTH_BOOST_ID);
 				}

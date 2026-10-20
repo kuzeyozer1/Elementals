@@ -2,8 +2,8 @@ package com.kuzey.elementals.client;
 
 import com.kuzey.elementals.Element;
 import com.kuzey.elementals.Elementals;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.util.Identifier;
@@ -26,13 +26,11 @@ public final class ElementHud {
 		int x = context.getScaledWindowWidth() / 2 - SLOT_SIZE / 2;
 		int y = context.getScaledWindowHeight() - OFFSET_FROM_BOTTOM;
 
-		RenderSystem.enableBlend();
-		context.drawTexture(SLOT, x, y, 0, 0, SLOT_SIZE, SLOT_SIZE, SLOT_SIZE, SLOT_SIZE);
+		context.drawTexture(RenderPipelines.GUI_TEXTURED, SLOT, x, y, 0, 0, SLOT_SIZE, SLOT_SIZE, SLOT_SIZE, SLOT_SIZE);
 		Element element = ClientState.element;
 		if (element != null) {
 			Identifier icon = Elementals.id("textures/gui/element/" + element.id() + ".png");
-			context.drawTexture(icon, x + 3, y + 3, 0, 0, 16, 16, 16, 16);
+			context.drawTexture(RenderPipelines.GUI_TEXTURED, icon, x + 3, y + 3, 0, 0, 16, 16, 16, 16);
 		}
-		RenderSystem.disableBlend();
 	}
 }

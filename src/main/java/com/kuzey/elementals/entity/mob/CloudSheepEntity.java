@@ -29,6 +29,6 @@ public class CloudSheepEntity extends SheepEntity {
 	@Nullable
 	@Override
 	public SheepEntity createChild(ServerWorld world, PassiveEntity entity) {
-		return ModEntities.CLOUD_SHEEP.create(world);
+		return ModEntities.CLOUD_SHEEP.create(world, SpawnReason.BREEDING);
 	}
 }

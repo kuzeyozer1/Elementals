@@ -4,6 +4,7 @@ import com.kuzey.elementals.registry.ModBlocks;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
@@ -38,7 +39,7 @@ public final class LightningDimension {
 			return;
 		}
 		int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);
-		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world);
+		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world, SpawnReason.TRIGGERED);
 		if (bolt != null) {
 			bolt.refreshPositionAfterTeleport(x + 0.5, y, z + 0.5);
 			bolt.setCosmetic(true);

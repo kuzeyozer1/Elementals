@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "elementals:polished_holystone"
-    }
+    "#": "elementals:polished_holystone"
   },
   "result": {
     "id": "elementals:holystone_bricks",

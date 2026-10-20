@@ -27,9 +27,9 @@ public class SparkEntity extends SilverfishEntity {
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
 		return SilverfishEntity.createSilverfishAttributes()
-			.add(EntityAttributes.GENERIC_MAX_HEALTH, 10.0)
-			.add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.4)
-			.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 3.0);
+			.add(EntityAttributes.MAX_HEALTH, 10.0)
+			.add(EntityAttributes.MOVEMENT_SPEED, 0.4)
+			.add(EntityAttributes.ATTACK_DAMAGE, 3.0);
 	}
 
 	@Override
@@ -44,9 +44,9 @@ public class SparkEntity extends SilverfishEntity {
 	}
 
 	@Override
-	public boolean tryAttack(Entity target) {
-		boolean hit = super.tryAttack(target);
-		if (hit && this.getWorld() instanceof ServerWorld world) {
+	public boolean tryAttack(ServerWorld world, Entity target) {
+		boolean hit = super.tryAttack(world, target);
+		if (hit) {
 			world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getBodyY(0.5), target.getZ(), 12, 0.3, 0.4, 0.3, 0.1);
 			this.playSound(SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4F, 2.0F);
 		}
@@ -56,8 +56,8 @@ public class SparkEntity extends SilverfishEntity {
 	@Override
 	public void tick() {
 		super.tick();
-		if (this.getWorld().isClient && this.random.nextInt(4) == 0) {
-			this.getWorld().addParticle(ParticleTypes.ELECTRIC_SPARK, this.getParticleX(0.5), this.getRandomBodyY(), this.getParticleZ(0.5), 0.0, 0.0, 0.0);
+		if (this.getEntityWorld().isClient() && this.random.nextInt(4) == 0) {
+			this.getEntityWorld().addParticleClient(ParticleTypes.ELECTRIC_SPARK, this.getParticleX(0.5), this.getRandomBodyY(), this.getParticleZ(0.5), 0.0, 0.0, 0.0);
 		}
 	}
 }

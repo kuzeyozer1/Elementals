@@ -2,21 +2,20 @@ package com.kuzey.elementals.client.render;
 
 import com.kuzey.elementals.Elementals;
 import com.kuzey.elementals.registry.ModEntities;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.render.entity.BlazeEntityRenderer;
 import net.minecraft.client.render.entity.BreezeEntityRenderer;
 import net.minecraft.client.render.entity.ElderGuardianEntityRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.render.entity.EvokerEntityRenderer;
 import net.minecraft.client.render.entity.IronGolemEntityRenderer;
 import net.minecraft.client.render.entity.ParrotEntityRenderer;
 import net.minecraft.client.render.entity.RavagerEntityRenderer;
 import net.minecraft.client.render.entity.SheepEntityRenderer;
 import net.minecraft.client.render.entity.SilverfishEntityRenderer;
-import net.minecraft.entity.mob.BlazeEntity;
-import net.minecraft.entity.mob.SilverfishEntity;
-import net.minecraft.entity.passive.IronGolemEntity;
-import net.minecraft.entity.passive.ParrotEntity;
-import net.minecraft.entity.passive.SheepEntity;
+import net.minecraft.client.render.entity.state.IronGolemEntityRenderState;
+import net.minecraft.client.render.entity.state.LivingEntityRenderState;
+import net.minecraft.client.render.entity.state.ParrotEntityRenderState;
+import net.minecraft.client.render.entity.state.SheepEntityRenderState;
 import net.minecraft.util.Identifier;
 
 /** Mobs reuse vanilla models with their own textures; bosses are scaled-up vanilla mobs. */
@@ -33,31 +32,31 @@ public final class ModEntityRenderers {
 	public static void register() {
 		EntityRendererRegistry.register(ModEntities.CLOUD_SHEEP, ctx -> new SheepEntityRenderer(ctx) {
 			@Override
-			public Identifier getTexture(SheepEntity entity) {
+			public Identifier getTexture(SheepEntityRenderState state) {
 				return CLOUD_SHEEP;
 			}
 		});
 		EntityRendererRegistry.register(ModEntities.SKY_GLIDER, ctx -> new ParrotEntityRenderer(ctx) {
 			@Override
-			public Identifier getTexture(ParrotEntity entity) {
+			public Identifier getTexture(ParrotEntityRenderState state) {
 				return SKY_GLIDER;
 			}
 		});
 		EntityRendererRegistry.register(ModEntities.STORM_WISP, ctx -> new BlazeEntityRenderer(ctx) {
 			@Override
-			public Identifier getTexture(BlazeEntity entity) {
+			public Identifier getTexture(LivingEntityRenderState state) {
 				return STORM_WISP;
 			}
 		});
 		EntityRendererRegistry.register(ModEntities.SPARK, ctx -> new SilverfishEntityRenderer(ctx) {
 			@Override
-			public Identifier getTexture(SilverfishEntity entity) {
+			public Identifier getTexture(LivingEntityRenderState state) {
 				return SPARK;
 			}
 		});
 		EntityRendererRegistry.register(ModEntities.STORM_GOLEM, ctx -> new IronGolemEntityRenderer(ctx) {
 			@Override
-			public Identifier getTexture(IronGolemEntity entity) {
+			public Identifier getTexture(IronGolemEntityRenderState state) {
 				return STORM_GOLEM;
 			}
 		});

@@ -6,6 +6,8 @@ import java.util.Optional;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LodestoneTrackerComponent;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EquipmentSlot;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -24,8 +26,9 @@ public class TempleCompassItem extends Item {
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
-		if (!(world instanceof ServerWorld serverWorld) || !(entity instanceof ServerPlayerEntity player) || world.getTime() % 20 != 0) {
+	public void inventoryTick(ItemStack stack, ServerWorld serverWorld, Entity entity, @Nullable EquipmentSlot slot) {
+		World world = serverWorld;
+		if (!(entity instanceof ServerPlayerEntity player) || world.getTime() % 20 != 0) {
 			return;
 		}
 		BlockPos target = TempleLocator.nearestTemple(serverWorld, player);

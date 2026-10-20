@@ -22,10 +22,10 @@ public class StormGolemEntity extends IronGolemEntity {
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
 		return IronGolemEntity.createIronGolemAttributes()
-			.add(EntityAttributes.GENERIC_MAX_HEALTH, 60.0)
-			.add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.18)
-			.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 10.0)
-			.add(EntityAttributes.GENERIC_ARMOR, 10.0);
+			.add(EntityAttributes.MAX_HEALTH, 60.0)
+			.add(EntityAttributes.MOVEMENT_SPEED, 0.18)
+			.add(EntityAttributes.ATTACK_DAMAGE, 10.0)
+			.add(EntityAttributes.ARMOR, 10.0);
 	}
 
 	@Override
@@ -40,11 +40,6 @@ public class StormGolemEntity extends IronGolemEntity {
 
 	@Override
 	public boolean canImmediatelyDespawn(double distanceSquared) {
-		return true;
-	}
-
-	@Override
-	protected boolean isDisallowedInPeaceful() {
 		return true;
 	}
 }

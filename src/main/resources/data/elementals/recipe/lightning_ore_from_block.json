@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "elementals:lightning_block"
-    }
+    "elementals:lightning_block"
   ],
   "result": {
     "id": "elementals:lightning_ore",

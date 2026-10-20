@@ -6,12 +6,8 @@
     "S"
   ],
   "key": {
-    "B": {
-      "item": "elementals:fire_block"
-    },
-    "S": {
-      "item": "elementals:elemental_stick"
-    }
+    "B": "elementals:fire_block",
+    "S": "elementals:elemental_stick"
   },
   "result": {
     "id": "elementals:fire_sword",

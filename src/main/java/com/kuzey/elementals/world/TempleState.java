@@ -1,27 +1,35 @@
 package com.kuzey.elementals.world;
 
+import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtLongArray;
-import net.minecraft.registry.RegistryWrapper;
+import java.util.List;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.PersistentState;
+import net.minecraft.world.PersistentStateType;
 
 /** Remembers which temples (by the chunk their core is in) have had their boss defeated, per dimension. */
 public class TempleState extends PersistentState {
-	private static final String KEY = "elementals_temples";
-	private static final PersistentState.Type<TempleState> TYPE = new PersistentState.Type<>(TempleState::new, TempleState::fromNbt, null);
+	private static final Codec<TempleState> CODEC = Codec.LONG.listOf().fieldOf("cleared").codec()
+		.xmap(TempleState::new, state -> List.copyOf(state.cleared));
+	private static final PersistentStateType<TempleState> TYPE = new PersistentStateType<>("elementals_temples", TempleState::new, CODEC, null);
 
 	/** Bumped whenever a temple is cleared, so cached compass targets can be refreshed. */
 	private static int version;
 
 	private final LongSet cleared = new LongOpenHashSet();
 
+	public TempleState() {
+	}
+
+	private TempleState(List<Long> cleared) {
+		this.cleared.addAll(cleared);
+	}
+
 	public static TempleState get(ServerWorld world) {
-		return world.getPersistentStateManager().getOrCreate(TYPE, KEY);
+		return world.getPersistentStateManager().getOrCreate(TYPE);
 	}
 
 	public static int version() {
@@ -37,19 +45,5 @@ public class TempleState extends PersistentState {
 			version++;
 			markDirty();
 		}
-	}
-
-	private static TempleState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-		TempleState state = new TempleState();
-		for (long value : nbt.getLongArray("cleared")) {
-			state.cleared.add(value);
-		}
-		return state;
-	}
-
-	@Override
-	public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-		nbt.put("cleared", new NbtLongArray(cleared.toLongArray()));
-		return nbt;
 	}
 }

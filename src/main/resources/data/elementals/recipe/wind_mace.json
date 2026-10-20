@@ -6,12 +6,8 @@
     "S"
   ],
   "key": {
-    "B": {
-      "item": "elementals:wind_block"
-    },
-    "S": {
-      "item": "elementals:elemental_stick"
-    }
+    "B": "elementals:wind_block",
+    "S": "elementals:elemental_stick"
   },
   "result": {
     "id": "elementals:wind_mace",

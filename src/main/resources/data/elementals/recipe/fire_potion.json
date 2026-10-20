@@ -7,12 +7,8 @@
     "OOO"
   ],
   "key": {
-    "O": {
-      "item": "elementals:elemental_ore"
-    },
-    "B": {
-      "item": "elementals:fire_block"
-    }
+    "O": "elementals:elemental_ore",
+    "B": "elementals:fire_block"
   },
   "result": {
     "id": "elementals:fire_potion",

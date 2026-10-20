@@ -3,6 +3,8 @@ package com.kuzey.elementals.item;
 import com.kuzey.elementals.portal.PortalFrame;
 import com.kuzey.elementals.registry.ModBlocks;
 import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.component.type.TooltipDisplayComponent;
 import java.util.Optional;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -54,20 +56,20 @@ public class FlintAndCopperItem extends Item {
 		if (frame.isEmpty()) {
 			return ActionResult.PASS;
 		}
-		if (!world.isClient) {
+		if (!world.isClient()) {
 			frame.get().fill(ModBlocks.LIGHTNING_PORTAL);
 			world.playSound(null, inside, SoundEvents.ITEM_FLINTANDSTEEL_USE, SoundCategory.BLOCKS, 1.0F, 1.2F);
 			world.playSound(null, inside, SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, SoundCategory.BLOCKS, 0.6F, 1.5F);
 			PlayerEntity player = context.getPlayer();
 			if (player != null) {
-				context.getStack().damage(1, player, LivingEntity.getSlotForHand(context.getHand()));
+				context.getStack().damage(1, player, context.getHand().getEquipmentSlot());
 			}
 		}
-		return ActionResult.success(world.isClient);
+		return ActionResult.SUCCESS;
 	}
 
 	@Override
-	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-		tooltip.add(Text.literal("Use on a Nether portal frame to open the Lightning Dimension").formatted(Formatting.YELLOW));
+	public void appendTooltip(ItemStack stack, TooltipContext context, TooltipDisplayComponent displayComponent, Consumer<Text> tooltip, TooltipType type) {
+		tooltip.accept(Text.literal("Use on a Nether portal frame to open the Lightning Dimension").formatted(Formatting.YELLOW));
 	}
 }

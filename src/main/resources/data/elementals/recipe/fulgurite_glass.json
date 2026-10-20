@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "blocks",
-  "ingredient": {
-    "item": "elementals:storm_sand"
-  },
+  "ingredient": "elementals:storm_sand",
   "result": {
     "id": "elementals:fulgurite_glass"
   },

@@ -27,7 +27,8 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
+import net.minecraft.world.tick.ScheduledTickView;
+import net.minecraft.entity.EntityCollisionHandler;
 import net.minecraft.world.WorldView;
 
 /** A Nether-style portal that links the Overworld with one of this mod's dimensions. */
@@ -66,17 +67,18 @@ public class ElementPortalBlock extends Block implements Portal {
 	}
 
 	@Override
-	protected BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
+	protected BlockState getStateForNeighborUpdate(BlockState state, WorldView world, ScheduledTickView tickView, BlockPos pos, Direction direction,
+		BlockPos neighborPos, BlockState neighborState, Random random) {
 		Direction.Axis axis = direction.getAxis();
 		boolean inPlane = axis == Direction.Axis.Y || axis == state.get(AXIS);
 		if (inPlane && !neighborState.isOf(this) && !neighborState.isOf(frameBlock)) {
 			return Blocks.AIR.getDefaultState();
 		}
-		return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+		return super.getStateForNeighborUpdate(state, world, tickView, pos, direction, neighborPos, neighborState, random);
 	}
 
 	@Override
-	protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
+	protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity, EntityCollisionHandler handler, boolean bl) {
 		if (entity.canUsePortals(false)) {
 			entity.tryUsePortal(this, pos);
 		}
@@ -116,20 +118,20 @@ public class ElementPortalBlock extends Block implements Portal {
 	@Override
 	public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
 		if (random.nextInt(100) == 0) {
-			world.playSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BLOCK_PORTAL_AMBIENT, SoundCategory.BLOCKS, 0.5F,
+			world.playSoundClient(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BLOCK_PORTAL_AMBIENT, SoundCategory.BLOCKS, 0.5F,
 				random.nextFloat() * 0.4F + 0.8F, false);
 		}
 		for (int i = 0; i < 3; i++) {
 			double x = pos.getX() + random.nextDouble();
 			double y = pos.getY() + random.nextDouble();
 			double z = pos.getZ() + random.nextDouble();
-			world.addParticle(frameBlock == Blocks.OBSIDIAN ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.CLOUD, x, y, z,
+			world.addParticleClient(frameBlock == Blocks.OBSIDIAN ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.CLOUD, x, y, z,
 				(random.nextFloat() - 0.5) * 0.1, (random.nextFloat() - 0.5) * 0.1, (random.nextFloat() - 0.5) * 0.1);
 		}
 	}
 
 	@Override
-	public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
+	protected ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
 		return ItemStack.EMPTY;
 	}
 

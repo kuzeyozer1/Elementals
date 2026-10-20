@@ -29,9 +29,9 @@ public class StormWispEntity extends BlazeEntity {
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
 		return BlazeEntity.createBlazeAttributes()
-			.add(EntityAttributes.GENERIC_MAX_HEALTH, 16.0)
-			.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 3.0)
-			.add(EntityAttributes.GENERIC_FOLLOW_RANGE, 32.0);
+			.add(EntityAttributes.MAX_HEALTH, 16.0)
+			.add(EntityAttributes.ATTACK_DAMAGE, 3.0)
+			.add(EntityAttributes.FOLLOW_RANGE, 32.0);
 	}
 
 	@Override
@@ -82,14 +82,14 @@ public class StormWispEntity extends BlazeEntity {
 			}
 			if (wisp.squaredDistanceTo(target) < 16.0 * 16.0 && wisp.canSee(target)) {
 				cooldown = 40;
-				if (wisp.getWorld() instanceof ServerWorld world) {
+				if (wisp.getEntityWorld() instanceof ServerWorld world) {
 					Vec3d from = wisp.getEyePos();
 					Vec3d to = target.getEyePos();
 					for (int i = 0; i <= 10; i++) {
 						Vec3d p = from.lerp(to, i / 10.0);
 						world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
 					}
-					target.damage(wisp.getDamageSources().mobAttack(wisp), (float) wisp.getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE));
+					target.damage(world, wisp.getDamageSources().mobAttack(wisp), (float) wisp.getAttributeValue(EntityAttributes.ATTACK_DAMAGE));
 					wisp.playSound(SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, 0.5F, 2.0F);
 				}
 			} else {

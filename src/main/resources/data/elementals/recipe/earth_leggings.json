@@ -7,9 +7,7 @@
     "E E"
   ],
   "key": {
-    "E": {
-      "item": "elementals:earth_ore"
-    }
+    "E": "elementals:earth_ore"
   },
   "result": {
     "id": "elementals:earth_leggings",

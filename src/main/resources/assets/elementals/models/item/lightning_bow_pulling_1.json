@@ -1,5 +1,5 @@
 {
-  "parent": "elementals:item/lightning_bow",
+  "parent": "minecraft:item/bow",
   "textures": {
     "layer0": "elementals:item/lightning_bow_pulling_1"
   }

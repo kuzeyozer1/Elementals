@@ -322,12 +322,12 @@ def worn_armor():
     paint_box(layer1, 16, 16, 8, 12, 4, front_detail=emblem)      # chestplate body
     paint_box(layer1, 40, 16, 4, 12, 4, rows=(0, 9))              # chestplate arms (upper part)
     paint_box(layer1, 0, 16, 4, 12, 4, rows=(8, 12))              # boots
-    save(layer1, 'models', 'armor', 'earth_layer_1.png')
+    save(layer1, 'entity', 'equipment', 'humanoid', 'earth.png')
 
     layer2 = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
     paint_box(layer2, 16, 16, 8, 12, 4, rows=(7, 12))             # leggings belt
     paint_box(layer2, 0, 16, 4, 12, 4, rows=(0, 9))               # leggings legs
-    save(layer2, 'models', 'armor', 'earth_layer_2.png')
+    save(layer2, 'entity', 'equipment', 'humanoid_leggings', 'earth.png')
 
 
 if __name__ == '__main__':

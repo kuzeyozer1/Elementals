@@ -6,9 +6,7 @@
     "O"
   ],
   "key": {
-    "O": {
-      "item": "elementals:elemental_ore"
-    }
+    "O": "elementals:elemental_ore"
   },
   "result": {
     "id": "elementals:elemental_stick",

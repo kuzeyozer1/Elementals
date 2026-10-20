@@ -55,7 +55,7 @@ public final class TempleLocator {
 	}
 
 	private static BlockPos search(ServerWorld world, BlockPos from) {
-		Registry<Structure> registry = world.getRegistryManager().get(RegistryKeys.STRUCTURE);
+		Registry<Structure> registry = world.getRegistryManager().getOrThrow(RegistryKeys.STRUCTURE);
 		StructurePlacementCalculator calculator = world.getChunkManager().getStructurePlacementCalculator();
 		StructureAccessor accessor = world.getStructureAccessor();
 		TempleState state = TempleState.get(world);
@@ -63,7 +63,7 @@ public final class TempleLocator {
 
 		Map<RegistryEntry<Structure>, List<StructurePlacement>> placements = new HashMap<>();
 		for (Element element : Element.values()) {
-			Optional<RegistryEntry.Reference<Structure>> entry = registry.getEntry(ModWorldgen.templeKey(element));
+			Optional<RegistryEntry.Reference<Structure>> entry = registry.getOptional(ModWorldgen.templeKey(element));
 			entry.ifPresent(e -> {
 				List<StructurePlacement> list = calculator.getPlacements(e);
 				if (!list.isEmpty()) {

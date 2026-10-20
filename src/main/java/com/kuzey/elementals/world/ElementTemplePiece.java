@@ -40,8 +40,8 @@ public class ElementTemplePiece extends StructurePiece {
 
 	public ElementTemplePiece(NbtCompound nbt) {
 		super(ModWorldgen.ELEMENT_TEMPLE_PIECE, nbt);
-		this.element = Element.valueOf(nbt.getString("Element"));
-		this.placement = ElementTempleStructure.Placement.valueOf(nbt.getString("Placement"));
+		this.element = Element.valueOf(nbt.getString("Element", "FIRE"));
+		this.placement = ElementTempleStructure.Placement.valueOf(nbt.getString("Placement", "SURFACE"));
 		this.setOrientation(Direction.NORTH);
 	}
 

@@ -2,19 +2,15 @@
   "has_precipitation": true,
   "temperature": 0.8,
   "downfall": 0.9,
+  "attributes": {
+    "minecraft:visual/sky_color": "#262a36",
+    "minecraft:visual/fog_color": "#353a48",
+    "minecraft:visual/water_fog_color": "#10182a"
+  },
   "effects": {
-    "sky_color": 2501174,
-    "fog_color": 3488328,
-    "water_color": 3821434,
-    "water_fog_color": 1054762,
-    "mood_sound": {
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000,
-      "block_search_extent": 8,
-      "offset": 2.0
-    },
-    "grass_color": 5925706,
-    "foliage_color": 4873018
+    "water_color": "#3a4f7a",
+    "grass_color": "#5a6b4a",
+    "foliage_color": "#4a5b3a"
   },
   "spawners": {
     "monster": [
@@ -33,7 +29,7 @@
     ]
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": [],
   "features": [
     [],
     [],

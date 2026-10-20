@@ -35,7 +35,7 @@ def shaped(name, pattern, key, result, count=1, category='misc'):
         'type': 'minecraft:crafting_shaped',
         'category': category,
         'pattern': pattern,
-        'key': {k: {'item': v} for k, v in key.items()},
+        'key': dict(key),
         'result': {'id': result, 'count': count},
     })
 
@@ -44,7 +44,7 @@ def shapeless(name, ingredients, result, count=1, category='misc'):
     write(d(M, 'recipe', name + '.json'), {
         'type': 'minecraft:crafting_shapeless',
         'category': category,
-        'ingredients': [{'item': i} for i in ingredients],
+        'ingredients': list(ingredients),
         'result': {'id': result, 'count': count},
     })
 
@@ -235,25 +235,29 @@ def features(steps):
     return out
 
 
+def hex_color(value):
+    return '#%06x' % value
+
+
 def biome(name, *, temperature, downfall, precipitation, sky, fog, water, water_fog, grass=None, foliage=None, spawners, feats, extra_effects=None):
-    effects = {
-        'sky_color': sky, 'fog_color': fog, 'water_color': water, 'water_fog_color': water_fog,
-        'mood_sound': {'sound': 'minecraft:ambient.cave', 'tick_delay': 6000, 'block_search_extent': 8, 'offset': 2.0},
-    }
+    effects = {'water_color': hex_color(water)}
     if grass is not None:
-        effects['grass_color'] = grass
+        effects['grass_color'] = hex_color(grass)
     if foliage is not None:
-        effects['foliage_color'] = foliage
-    if extra_effects:
-        effects.update(extra_effects)
+        effects['foliage_color'] = hex_color(foliage)
     write(d(M, 'worldgen', 'biome', name + '.json'), {
         'has_precipitation': precipitation,
         'temperature': temperature,
         'downfall': downfall,
+        'attributes': {
+            'minecraft:visual/sky_color': hex_color(sky),
+            'minecraft:visual/fog_color': hex_color(fog),
+            'minecraft:visual/water_fog_color': hex_color(water_fog),
+        },
         'effects': effects,
         'spawners': spawners,
         'spawn_costs': {},
-        'carvers': {},
+        'carvers': [],
         'features': features(feats),
     })
 
@@ -322,6 +326,8 @@ surface_rule = {'type': 'minecraft:sequence', 'sequence': [
         block_rule(f'{M}:storm_dirt'),
     ]}),
 ]}
+with open(os.path.join(sys.argv[2], 'overworld.json')) as f:
+    overworld_router = json.load(f)['noise_router']
 write(d(M, 'worldgen', 'noise_settings', 'lightning_dimension.json'), {
     'sea_level': -64,
     'disable_mob_generation': False,
@@ -331,15 +337,7 @@ write(d(M, 'worldgen', 'noise_settings', 'lightning_dimension.json'), {
     'default_block': {'Name': f'{M}:storm_stone'},
     'default_fluid': {'Name': 'minecraft:water', 'Properties': {'level': '0'}},
     'noise': {'min_y': -64, 'height': 384, 'size_horizontal': 1, 'size_vertical': 2},
-    'noise_router': {
-        'barrier': 0, 'fluid_level_floodedness': 0, 'fluid_level_spread': 0, 'lava': 0,
-        'temperature': 0, 'vegetation': 0, 'continents': 'minecraft:overworld/continents', 'erosion': 'minecraft:overworld/erosion',
-        'depth': 'minecraft:overworld/depth', 'ridges': 'minecraft:overworld/ridges',
-        'initial_density_without_jaggedness': {'type': 'minecraft:mul', 'argument1': 4, 'argument2': 'minecraft:overworld/depth'},
-        'final_density': {'type': 'minecraft:squeeze', 'argument': {'type': 'minecraft:mul', 'argument1': 0.64, 'argument2': {
-            'type': 'minecraft:interpolated', 'argument': {'type': 'minecraft:blend_density', 'argument': 'minecraft:overworld/sloped_cheese'}}}},
-        'vein_toggle': 0, 'vein_ridged': 0, 'vein_gap': 0,
-    },
+    'noise_router': overworld_router,
     'spawn_target': [],
     'surface_rule': surface_rule,
 })
@@ -355,19 +353,32 @@ aether_noise['surface_rule'] = {'type': 'minecraft:sequence', 'sequence': [
 write(d(M, 'worldgen', 'noise_settings', 'aether.json'), aether_noise)
 
 # ------------------------------------------------------------------ dimensions
-def dimension_type(name, *, ambient, min_y, height):
+def dimension_type(name, *, ambient, min_y, height, sky, fog, clouds):
     write(d(M, 'dimension_type', name + '.json'), {
-        'ultrawarm': False, 'natural': True, 'piglin_safe': False, 'respawn_anchor_works': False, 'bed_works': True,
-        'has_raids': False, 'has_skylight': True, 'has_ceiling': False, 'coordinate_scale': 1.0, 'ambient_light': ambient,
-        'logical_height': height, 'effects': 'minecraft:overworld', 'infiniburn': '#minecraft:infiniburn_overworld',
-        'min_y': min_y, 'height': height,
-        'monster_spawn_light_level': {'type': 'minecraft:uniform', 'min_inclusive': 0, 'max_inclusive': 7},
+        'ambient_light': ambient,
+        'attributes': {
+            'minecraft:audio/ambient_sounds': {'mood': {'block_search_extent': 8, 'offset': 2.0, 'sound': 'minecraft:ambient.cave', 'tick_delay': 6000}},
+            'minecraft:gameplay/bed_rule': {'can_set_spawn': 'always', 'can_sleep': 'when_dark', 'error_message': {'translate': 'block.minecraft.bed.no_sleep'}},
+            'minecraft:gameplay/respawn_anchor_works': False,
+            'minecraft:visual/cloud_color': clouds,
+            'minecraft:visual/fog_color': fog,
+            'minecraft:visual/sky_color': sky,
+        },
+        'coordinate_scale': 1.0,
+        'has_ceiling': False,
+        'has_skylight': True,
+        'height': height,
+        'infiniburn': '#minecraft:infiniburn_overworld',
+        'logical_height': height,
+        'min_y': min_y,
         'monster_spawn_block_light_limit': 0,
+        'monster_spawn_light_level': {'type': 'minecraft:uniform', 'min_inclusive': 0, 'max_inclusive': 7},
+        'timelines': '#minecraft:in_overworld',
     })
 
 
-dimension_type('aether', ambient=0.1, min_y=0, height=256)
-dimension_type('lightning_dimension', ambient=0.0, min_y=-64, height=384)
+dimension_type('aether', ambient=0.1, min_y=0, height=256, sky='#9cd8ff', fog='#e6f4ff', clouds='#ffffffff')
+dimension_type('lightning_dimension', ambient=0.0, min_y=-64, height=384, sky='#2b2f3a', fog='#3a3f4a', clouds='#ff3a3f4a')
 write(d(M, 'dimension', 'aether.json'), {
     'type': f'{M}:aether',
     'generator': {'type': 'minecraft:noise', 'settings': f'{M}:aether',
@@ -445,26 +456,8 @@ item_model('fire_sword', parent='minecraft:item/handheld')
 item_model('wind_mace', parent='minecraft:item/handheld_mace')
 item_model('water_trident', parent='minecraft:item/handheld')
 
-with open(os.path.join(sys.argv[1], 'bow.json')) as f:
-    bow = json.load(f)
-bow['textures']['layer0'] = f'{M}:item/lightning_bow'
-bow['parent'] = 'minecraft:item/generated'
-for i, override in enumerate(bow['overrides']):
-    override['model'] = f'{M}:item/lightning_bow_pulling_{i}'
-write(a('models', 'item', 'lightning_bow.json'), bow)
-for i in range(3):
-    write(a('models', 'item', f'lightning_bow_pulling_{i}.json'), {'parent': f'{M}:item/lightning_bow', 'textures': {'layer0': f'{M}:item/lightning_bow_pulling_{i}'}})
-
-with open(os.path.join(sys.argv[1], 'compass.json')) as f:
-    compass = json.load(f)
-compass['parent'] = 'minecraft:item/generated'
-compass['textures']['layer0'] = 'minecraft:item/compass_16'
-for override in compass['overrides']:
-    override['model'] = 'minecraft:' + override['model']
-write(a('models', 'item', 'temple_compass.json'), compass)
-
-for mob in ['cloud_sheep', 'sky_glider', 'storm_wisp', 'spark', 'storm_golem', 'fire_boss', 'wind_boss', 'water_boss', 'lightning_boss', 'earth_boss']:
-    item_model(f'{mob}_spawn_egg', parent='minecraft:item/template_spawn_egg', texture=False)
+for name in ['lightning_bow'] + [f'lightning_bow_pulling_{i}' for i in range(3)]:
+    write(a('models', 'item', name + '.json'), {'parent': 'minecraft:item/bow', 'textures': {'layer0': f'{M}:item/{name}'}})
 
 
 # ------------------------------------------------------------------ dimension blocks
@@ -534,10 +527,71 @@ shaped('holystone_bricks', ['##', '##'], {'#': f'{M}:polished_holystone'}, f'{M}
 shaped('polished_storm_stone', ['##', '##'], {'#': f'{M}:storm_stone'}, f'{M}:polished_storm_stone', count=4, category='building')
 shaped('storm_stone_bricks', ['##', '##'], {'#': f'{M}:polished_storm_stone'}, f'{M}:storm_stone_bricks', count=4, category='building')
 shaped('sky_glass', ['GGG', 'GCG', 'GGG'], {'G': 'minecraft:glass', 'C': f'{M}:sky_crystal'}, f'{M}:sky_glass', count=8, category='building')
-write(d(M, 'recipe', 'fulgurite_glass.json'), {'type': 'minecraft:smelting', 'category': 'blocks', 'ingredient': {'item': f'{M}:storm_sand'},
+write(d(M, 'recipe', 'fulgurite_glass.json'), {'type': 'minecraft:smelting', 'category': 'blocks', 'ingredient': f'{M}:storm_sand',
     'result': {'id': f'{M}:fulgurite_glass'}, 'experience': 0.1, 'cookingtime': 200})
 shapeless('flint_and_copper', ['minecraft:flint', 'minecraft:copper_ingot'], f'{M}:flint_and_copper', category='equipment')
 item_model('flint_and_copper')
+
+
+# ------------------------------------------------------------------ item model definitions (assets/<ns>/items) and equipment
+def item_def(name, model):
+    write(a('items', name + '.json'), model)
+
+
+def plain(model):
+    return {'model': {'type': 'minecraft:model', 'model': model}}
+
+
+for name in [f'{e}_ore' for e in ELEMENTS] + [f'{e}_potion' for e in ELEMENTS] + ['elemental_stick', 'fire_sword', 'wind_mace', 'water_trident',
+             'earth_helmet', 'earth_chestplate', 'earth_leggings', 'earth_boots', 'flint_and_copper', 'skybloom', 'storm_shrub']:
+    item_def(name, plain(f'{M}:item/{name}'))
+for b in ['elemental_ore'] + [f'{e}_block' for e in ELEMENTS] + CUBES + ['aether_grass', 'storm_soil', 'skyroot_log', 'skyroot_leaves']:
+    item_def(b, plain(f'{M}:block/{b}'))
+
+item_def('lightning_bow', {'model': {
+    'type': 'minecraft:condition',
+    'property': 'minecraft:using_item',
+    'on_false': {'type': 'minecraft:model', 'model': f'{M}:item/lightning_bow'},
+    'on_true': {
+        'type': 'minecraft:range_dispatch',
+        'property': 'minecraft:use_duration',
+        'scale': 0.05,
+        'entries': [
+            {'threshold': 0.65, 'model': {'type': 'minecraft:model', 'model': f'{M}:item/lightning_bow_pulling_1'}},
+            {'threshold': 0.9, 'model': {'type': 'minecraft:model', 'model': f'{M}:item/lightning_bow_pulling_2'}},
+        ],
+        'fallback': {'type': 'minecraft:model', 'model': f'{M}:item/lightning_bow_pulling_0'},
+    },
+}})
+
+
+def needle(target):
+    entries = [{'threshold': 0.0, 'model': {'type': 'minecraft:model', 'model': 'minecraft:item/compass_16'}}]
+    for i in range(1, 33):
+        frame = (16 + i) % 32
+        entries.append({'threshold': i - 0.5, 'model': {'type': 'minecraft:model', 'model': 'minecraft:item/compass_%02d' % frame}})
+    return {'type': 'minecraft:range_dispatch', 'property': 'minecraft:compass', 'scale': 32.0, 'target': target, 'entries': entries}
+
+
+# Points at the temple stored in the lodestone tracker; spins when there is no temple in this dimension.
+item_def('temple_compass', {'model': {
+    'type': 'minecraft:condition',
+    'property': 'minecraft:has_component',
+    'component': 'minecraft:lodestone_tracker',
+    'on_true': needle('lodestone'),
+    'on_false': needle('none'),
+}})
+
+# Spawn eggs use the vanilla egg of the mob each one is based on.
+for mob, vanilla in [('cloud_sheep', 'sheep'), ('sky_glider', 'parrot'), ('storm_wisp', 'blaze'), ('spark', 'silverfish'), ('storm_golem', 'iron_golem'),
+                     ('fire_boss', 'blaze'), ('wind_boss', 'breeze'), ('water_boss', 'elder_guardian'), ('lightning_boss', 'evoker'), ('earth_boss', 'ravager')]:
+    item_def(f'{mob}_spawn_egg', plain(f'minecraft:item/{vanilla}_spawn_egg'))
+
+write(a('equipment', 'earth.json'), {'layers': {
+    'humanoid': [{'texture': f'{M}:earth'}],
+    'humanoid_leggings': [{'texture': f'{M}:earth'}],
+}})
+tag(f'{M}/tags/item/repairs_earth_armor', [f'{M}:earth_ore'])
 
 # ------------------------------------------------------------------ language
 lang = {

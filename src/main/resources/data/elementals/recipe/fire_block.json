@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "elementals:fire_ore"
-    }
+    "#": "elementals:fire_ore"
   },
   "result": {
     "id": "elementals:fire_block",

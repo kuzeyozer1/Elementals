@@ -10,7 +10,8 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.RavagerEntity;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.particle.BlockStateParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -34,18 +35,17 @@ public class EarthBossEntity extends RavagerEntity implements ElementBoss {
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
 		return RavagerEntity.createRavagerAttributes()
-			.add(EntityAttributes.GENERIC_MAX_HEALTH, BossSupport.MAX_HEALTH)
-			.add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 20.0)
-			.add(EntityAttributes.GENERIC_ARMOR, 18.0)
-			.add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0)
-			.add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0)
-			.add(EntityAttributes.GENERIC_SCALE, 1.5);
+			.add(EntityAttributes.MAX_HEALTH, BossSupport.MAX_HEALTH)
+			.add(EntityAttributes.ATTACK_DAMAGE, 20.0)
+			.add(EntityAttributes.ARMOR, 18.0)
+			.add(EntityAttributes.KNOCKBACK_RESISTANCE, 1.0)
+			.add(EntityAttributes.FOLLOW_RANGE, 48.0)
+			.add(EntityAttributes.SCALE, 1.5);
 	}
 
 	@Override
-	protected void mobTick() {
-		super.mobTick();
-		ServerWorld world = (ServerWorld) this.getWorld();
+	protected void mobTick(ServerWorld world) {
+		super.mobTick(world);
 		if (support.tick()) {
 			support.summon(EntityType.SILVERFISH, 4);
 			this.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, -1, 0));
@@ -58,10 +58,10 @@ public class EarthBossEntity extends RavagerEntity implements ElementBoss {
 				this.getX(), this.getY() + 0.2, this.getZ(), 300, 6.0, 0.2, 6.0, 0.2);
 			for (ServerPlayerEntity player : support.playersNear(10.0)) {
 				if (player.isOnGround()) {
-					player.damage(this.getDamageSources().mobAttack(this), 8.0F);
+					player.damage(world, this.getDamageSources().mobAttack(this), 8.0F);
 					player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 1));
 					player.setVelocity(player.getVelocity().x, 0.6, player.getVelocity().z);
-					player.velocityModified = true;
+					player.knockedBack = true;
 				}
 			}
 		}
@@ -73,9 +73,9 @@ public class EarthBossEntity extends RavagerEntity implements ElementBoss {
 		LivingEntity target = this.getTarget();
 		if (support.due(100, 50) && target != null && this.squaredDistanceTo(target) > 16.0) {
 			// Charge at the target.
-			Vec3d dir = target.getPos().subtract(this.getPos()).multiply(1.0, 0.0, 1.0).normalize().multiply(1.6);
+			Vec3d dir = target.getEntityPos().subtract(this.getEntityPos()).multiply(1.0, 0.0, 1.0).normalize().multiply(1.6);
 			this.setVelocity(dir.x, 0.3, dir.z);
-			this.velocityModified = true;
+			this.knockedBack = true;
 			chargeTicks = 15;
 			chargeHit = false;
 			this.playSound(SoundEvents.ENTITY_RAVAGER_STEP, 3.0F, 0.5F);
@@ -85,17 +85,17 @@ public class EarthBossEntity extends RavagerEntity implements ElementBoss {
 			if (!chargeHit) {
 				for (ServerPlayerEntity player : support.playersNear(2.5 * this.getScale())) {
 					chargeHit = true;
-					player.damage(this.getDamageSources().mobAttack(this), 14.0F);
-					Vec3d push = player.getPos().subtract(this.getPos()).normalize().multiply(2.0);
+					player.damage(world, this.getDamageSources().mobAttack(this), 14.0F);
+					Vec3d push = player.getEntityPos().subtract(this.getEntityPos()).normalize().multiply(2.0);
 					player.setVelocity(push.x, 0.6, push.z);
-					player.velocityModified = true;
+					player.knockedBack = true;
 				}
 			}
 		}
 		if (support.due(160, 80)) {
 			// Stone Spikes: cracks appear under every player, then spikes burst out a second later.
 			for (ServerPlayerEntity player : support.playersNear(16.0)) {
-				Vec3d spot = player.getPos();
+				Vec3d spot = player.getEntityPos();
 				world.spawnParticles(new BlockStateParticleEffect(ParticleTypes.BLOCK, Blocks.STONE.getDefaultState()),
 					spot.x, spot.y + 0.1, spot.z, 40, 0.6, 0.0, 0.6, 0.0);
 				support.schedule(20, () -> {
@@ -104,9 +104,9 @@ public class EarthBossEntity extends RavagerEntity implements ElementBoss {
 					world.playSound(null, spot.x, spot.y, spot.z, SoundEvents.BLOCK_POINTED_DRIPSTONE_LAND, this.getSoundCategory(), 2.0F, 0.6F);
 					for (ServerPlayerEntity hit : support.playersNear(40.0)) {
 						if (hit.squaredDistanceTo(spot) <= 1.5 * 1.5) {
-							hit.damage(this.getDamageSources().mobAttack(this), 10.0F);
+							hit.damage(world, this.getDamageSources().mobAttack(this), 10.0F);
 							hit.setVelocity(hit.getVelocity().x, 1.0, hit.getVelocity().z);
-							hit.velocityModified = true;
+							hit.knockedBack = true;
 						}
 					}
 				});
@@ -138,15 +138,15 @@ public class EarthBossEntity extends RavagerEntity implements ElementBoss {
 	}
 
 	@Override
-	public void writeCustomDataToNbt(NbtCompound nbt) {
-		super.writeCustomDataToNbt(nbt);
-		support.write(nbt);
+	protected void writeCustomData(WriteView view) {
+		super.writeCustomData(view);
+		support.write(view);
 	}
 
 	@Override
-	public void readCustomDataFromNbt(NbtCompound nbt) {
-		super.readCustomDataFromNbt(nbt);
-		support.read(nbt);
+	protected void readCustomData(ReadView view) {
+		super.readCustomData(view);
+		support.read(view);
 	}
 
 	@Override

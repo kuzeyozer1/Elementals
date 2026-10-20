@@ -25,6 +25,8 @@ import net.minecraft.entity.passive.ParrotEntity;
 import net.minecraft.entity.passive.SheepEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
@@ -38,22 +40,22 @@ public final class ModEntities {
 	public static final EntityType<SkyGliderEntity> SKY_GLIDER = register("sky_glider",
 		EntityType.Builder.create(SkyGliderEntity::new, SpawnGroup.CREATURE).dimensions(0.5F, 0.9F).eyeHeight(0.54F).maxTrackingRange(8));
 	public static final EntityType<StormWispEntity> STORM_WISP = register("storm_wisp",
-		EntityType.Builder.create(StormWispEntity::new, SpawnGroup.MONSTER).makeFireImmune().dimensions(0.6F, 1.8F).maxTrackingRange(8));
+		EntityType.Builder.create(StormWispEntity::new, SpawnGroup.MONSTER).makeFireImmune().dimensions(0.6F, 1.8F).maxTrackingRange(8).notAllowedInPeaceful());
 	public static final EntityType<SparkEntity> SPARK = register("spark",
-		EntityType.Builder.create(SparkEntity::new, SpawnGroup.MONSTER).dimensions(0.4F, 0.3F).eyeHeight(0.13F).maxTrackingRange(8));
+		EntityType.Builder.create(SparkEntity::new, SpawnGroup.MONSTER).dimensions(0.4F, 0.3F).eyeHeight(0.13F).maxTrackingRange(8).notAllowedInPeaceful());
 	public static final EntityType<StormGolemEntity> STORM_GOLEM = register("storm_golem",
-		EntityType.Builder.create(StormGolemEntity::new, SpawnGroup.MONSTER).dimensions(1.4F, 2.7F).maxTrackingRange(10));
+		EntityType.Builder.create(StormGolemEntity::new, SpawnGroup.MONSTER).dimensions(1.4F, 2.7F).maxTrackingRange(10).notAllowedInPeaceful());
 
 	public static final EntityType<FireBossEntity> FIRE_BOSS = register("fire_boss",
-		EntityType.Builder.create(FireBossEntity::new, SpawnGroup.MONSTER).makeFireImmune().dimensions(0.6F, 1.8F).maxTrackingRange(10));
+		EntityType.Builder.create(FireBossEntity::new, SpawnGroup.MONSTER).makeFireImmune().dimensions(0.6F, 1.8F).maxTrackingRange(10).notAllowedInPeaceful());
 	public static final EntityType<WindBossEntity> WIND_BOSS = register("wind_boss",
-		EntityType.Builder.create(WindBossEntity::new, SpawnGroup.MONSTER).dimensions(0.6F, 1.77F).eyeHeight(1.3452F).maxTrackingRange(10));
+		EntityType.Builder.create(WindBossEntity::new, SpawnGroup.MONSTER).dimensions(0.6F, 1.77F).eyeHeight(1.3452F).maxTrackingRange(10).notAllowedInPeaceful());
 	public static final EntityType<WaterBossEntity> WATER_BOSS = register("water_boss",
-		EntityType.Builder.create(WaterBossEntity::new, SpawnGroup.MONSTER).dimensions(1.9975F, 1.9975F).eyeHeight(0.99875F).maxTrackingRange(10));
+		EntityType.Builder.create(WaterBossEntity::new, SpawnGroup.MONSTER).dimensions(1.9975F, 1.9975F).eyeHeight(0.99875F).maxTrackingRange(10).notAllowedInPeaceful());
 	public static final EntityType<LightningBossEntity> LIGHTNING_BOSS = register("lightning_boss",
-		EntityType.Builder.create(LightningBossEntity::new, SpawnGroup.MONSTER).dimensions(0.6F, 1.95F).maxTrackingRange(10));
+		EntityType.Builder.create(LightningBossEntity::new, SpawnGroup.MONSTER).dimensions(0.6F, 1.95F).maxTrackingRange(10).notAllowedInPeaceful());
 	public static final EntityType<EarthBossEntity> EARTH_BOSS = register("earth_boss",
-		EntityType.Builder.create(EarthBossEntity::new, SpawnGroup.MONSTER).dimensions(1.95F, 2.2F).maxTrackingRange(10));
+		EntityType.Builder.create(EarthBossEntity::new, SpawnGroup.MONSTER).dimensions(1.95F, 2.2F).maxTrackingRange(10).notAllowedInPeaceful());
 
 	private ModEntities() {
 	}
@@ -69,7 +71,8 @@ public final class ModEntities {
 	}
 
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
-		return Registry.register(Registries.ENTITY_TYPE, Elementals.id(name), builder.build(name));
+		RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, Elementals.id(name));
+		return Registry.register(Registries.ENTITY_TYPE, key, builder.build(key));
 	}
 
 	private static <T extends MobEntity> boolean canHostileSpawn(EntityType<T> type, ServerWorldAccess world, SpawnReason reason, BlockPos pos, Random random) {

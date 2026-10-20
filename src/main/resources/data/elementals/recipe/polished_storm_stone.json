@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "elementals:storm_stone"
-    }
+    "#": "elementals:storm_stone"
   },
   "result": {
     "id": "elementals:polished_storm_stone",

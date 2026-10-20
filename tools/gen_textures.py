@@ -464,9 +464,6 @@ def entities():
     save(noise_fill(64, 32, [(60, 110, 220), (110, 170, 255), (240, 230, 90)], 13, 12), 'entity', 'storm_wisp.png')
     save(noise_fill(64, 32, [(250, 230, 60), (255, 250, 190), (200, 160, 20)], 14, 10), 'entity', 'spark.png')
     save(noise_fill(128, 128, [(55, 60, 72), (70, 76, 90), (45, 48, 58), (240, 210, 60)], 15, 8), 'entity', 'storm_golem.png')
-    earth = [(80, 60, 35), (95, 135, 55), (70, 110, 45), (110, 85, 50)]
-    save(noise_fill(64, 32, earth, 16, 10), 'models', 'armor', 'earth_layer_1.png')
-    save(noise_fill(64, 32, earth, 17, 10), 'models', 'armor', 'earth_layer_2.png')
 
 
 def icon():

@@ -1,6 +1,8 @@
 package com.kuzey.elementals.item;
 
 import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.component.type.TooltipDisplayComponent;
 import java.util.Optional;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -17,6 +19,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.collection.WeightedPool;
 import net.minecraft.world.World;
 import net.minecraft.world.explosion.AdvancedExplosionBehavior;
 
@@ -42,19 +45,18 @@ public class WindMaceItem extends MaceItem {
 	}
 
 	@Override
-	public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+	public void postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
 		boolean smash = shouldDealAdditionalDamage(attacker);
-		boolean result = super.postHit(stack, target, attacker);
+		super.postHit(stack, target, attacker);
 		if (smash && attacker instanceof ServerPlayerEntity player) {
-			windBurst(player.getServerWorld(), player);
+			windBurst(player.getEntityWorld(), player);
 		}
-		return result;
 	}
 
 	/** Same explosion as the vanilla Wind Burst enchantment: knocks the attacker back up into the air. */
 	private static void windBurst(ServerWorld world, ServerPlayerEntity player) {
-		Optional<RegistryEntryList<net.minecraft.block.Block>> immune = world.getRegistryManager().get(RegistryKeys.BLOCK)
-			.getEntryList(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(list -> list);
+		Optional<RegistryEntryList<net.minecraft.block.Block>> immune = world.getRegistryManager().getOrThrow(RegistryKeys.BLOCK)
+			.getOptional(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(list -> list);
 		// No source entity: the explosion skips its source, and the whole point is to knock the attacker back up.
 		world.createExplosion(
 			null,
@@ -68,15 +70,16 @@ public class WindMaceItem extends MaceItem {
 			World.ExplosionSourceType.TRIGGER,
 			ParticleTypes.GUST_EMITTER_SMALL,
 			ParticleTypes.GUST_EMITTER_LARGE,
+			WeightedPool.empty(),
 			SoundEvents.ENTITY_WIND_CHARGE_WIND_BURST
 		);
 	}
 
 	@Override
-	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-		tooltip.add(Text.literal("Passive: Density V and Wind Burst II").formatted(Formatting.AQUA));
-		tooltip.add(Text.literal("/elementals ability weapon1: launch 25 blocks, no fall damage").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/elementals ability weapon2: highlight players by hit outcome").formatted(Formatting.GRAY));
-		tooltip.add(Text.literal("/elementals ability weaponpotion: launch 30, highlight, +3 damage").formatted(Formatting.WHITE));
+	public void appendTooltip(ItemStack stack, TooltipContext context, TooltipDisplayComponent displayComponent, Consumer<Text> tooltip, TooltipType type) {
+		tooltip.accept(Text.literal("Passive: Density V and Wind Burst II").formatted(Formatting.AQUA));
+		tooltip.accept(Text.literal("/elementals ability weapon1: launch 25 blocks, no fall damage").formatted(Formatting.GRAY));
+		tooltip.accept(Text.literal("/elementals ability weapon2: highlight players by hit outcome").formatted(Formatting.GRAY));
+		tooltip.accept(Text.literal("/elementals ability weaponpotion: launch 30, highlight, +3 damage").formatted(Formatting.WHITE));
 	}
 }

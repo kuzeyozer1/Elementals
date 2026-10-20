@@ -29,7 +29,7 @@ public final class PortalPlacer {
 	}
 
 	public static BlockPos findOrCreatePortal(ServerWorld world, BlockPos near, ElementPortalBlock portal, Direction.Axis axis) {
-		BlockPos center = world.getWorldBorder().clamp(near.getX(), near.getY(), near.getZ());
+		BlockPos center = BlockPos.ofFloored(world.getWorldBorder().clamp(near.getX(), near.getY(), near.getZ()));
 		RegistryKey<PointOfInterestType> poiKey = portal == ModBlocks.AETHER_PORTAL ? AETHER_POI : LIGHTNING_POI;
 
 		PointOfInterestStorage storage = world.getPointOfInterestStorage();
@@ -65,7 +65,7 @@ public final class PortalPlacer {
 			// Nothing below (for example the Aether's void): build on a platform in the sky.
 			y = 100;
 		}
-		y = MathHelper.clamp(y, world.getBottomY() + 2, world.getTopY() - 8);
+		y = MathHelper.clamp(y, world.getBottomY() + 2, world.getTopYInclusive() - 8);
 		BlockPos base = new BlockPos(center.getX(), y, center.getZ());
 
 		Direction along = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;

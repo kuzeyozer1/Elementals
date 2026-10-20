@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "elementals:wind_ore"
-    }
+    "#": "elementals:wind_ore"
   },
   "result": {
     "id": "elementals:wind_block",

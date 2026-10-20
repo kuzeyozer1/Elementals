@@ -7,12 +7,8 @@
     "LLL"
   ],
   "key": {
-    "L": {
-      "item": "elementals:lightning_ore"
-    },
-    "S": {
-      "item": "elementals:elemental_stick"
-    }
+    "L": "elementals:lightning_ore",
+    "S": "elementals:elemental_stick"
   },
   "result": {
     "id": "elementals:lightning_bow",

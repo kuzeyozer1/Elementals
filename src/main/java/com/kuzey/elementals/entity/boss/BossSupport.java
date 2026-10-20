@@ -13,12 +13,12 @@ import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtHelper;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -79,7 +79,7 @@ public class BossSupport {
 	public boolean tick() {
 		ticks++;
 		bossBar.setPercent(boss.getHealth() / boss.getMaxHealth());
-		if (!(boss.getWorld() instanceof ServerWorld world)) {
+		if (!(boss.getEntityWorld() instanceof ServerWorld world)) {
 			return false;
 		}
 
@@ -116,12 +116,12 @@ public class BossSupport {
 
 	/** Spawns helper mobs around the boss, aimed at its target. */
 	public void summon(EntityType<? extends MobEntity> type, int count) {
-		if (!(boss.getWorld() instanceof ServerWorld world)) {
+		if (!(boss.getEntityWorld() instanceof ServerWorld world)) {
 			return;
 		}
 		LivingEntity target = boss.getTarget();
 		for (int i = 0; i < count; i++) {
-			MobEntity mob = type.create(world);
+			MobEntity mob = type.create(world, SpawnReason.MOB_SUMMONED);
 			if (mob == null) {
 				continue;
 			}
@@ -148,27 +148,25 @@ public class BossSupport {
 		bossBar.removePlayer(player);
 	}
 
-	public void write(NbtCompound nbt) {
-		if (temple != null) {
-			nbt.put("Temple", NbtHelper.fromBlockPos(temple));
-		}
-		nbt.putBoolean("PhaseTwo", phaseTwo);
+	public void write(WriteView view) {
+		view.putNullable("Temple", BlockPos.CODEC, temple);
+		view.putBoolean("PhaseTwo", phaseTwo);
 	}
 
-	public void read(NbtCompound nbt) {
-		NbtHelper.toBlockPos(nbt, "Temple").ifPresent(pos -> temple = pos);
-		phaseTwo = nbt.getBoolean("PhaseTwo");
+	public void read(ReadView view) {
+		view.read("Temple", BlockPos.CODEC).ifPresent(pos -> temple = pos);
+		phaseTwo = view.getBoolean("PhaseTwo", false);
 		bossBar.setDarkenSky(phaseTwo);
 		bossBar.setName(boss.getDisplayName());
 	}
 
 	/** Drops the element block(s) and marks the temple as cleared. */
 	public void onDeath() {
-		if (!(boss.getWorld() instanceof ServerWorld world)) {
+		if (!(boss.getEntityWorld() instanceof ServerWorld world)) {
 			return;
 		}
 		int count = element == Element.EARTH ? 3 : 1;
-		ItemEntity drop = boss.dropStack(new ItemStack(ModBlocks.elementBlock(element), count));
+		ItemEntity drop = boss.dropStack(world, new ItemStack(ModBlocks.elementBlock(element), count));
 		if (drop != null) {
 			drop.setNeverDespawn();
 			drop.setInvulnerable(true);
@@ -181,7 +179,7 @@ public class BossSupport {
 
 	/** Survival players near the boss that its area attacks can hit. */
 	public List<ServerPlayerEntity> playersNear(double range) {
-		if (!(boss.getWorld() instanceof ServerWorld world)) {
+		if (!(boss.getEntityWorld() instanceof ServerWorld world)) {
 			return List.of();
 		}
 		return world.getPlayers(p -> p.isAlive() && !p.isSpectator() && !p.isCreative() && p.squaredDistanceTo(boss) <= range * range);

@@ -21,7 +21,7 @@ public class SpireFeature extends Feature<DefaultFeatureConfig> {
 		StructureWorldAccess world = context.getWorld();
 		Random random = context.getRandom();
 		BlockPos origin = context.getOrigin();
-		if (!world.getBlockState(origin.down()).isOpaqueFullCube(world, origin.down())) {
+		if (!world.getBlockState(origin.down()).isOpaqueFullCube()) {
 			return false;
 		}
 		int height = 6 + random.nextInt(10);

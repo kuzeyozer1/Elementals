@@ -47,6 +47,6 @@ public class TempleCoreBlock extends BlockWithEntity {
 
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-		return world.isClient ? null : validateTicker(type, ModBlocks.TEMPLE_CORE_ENTITY, TempleCoreBlockEntity::serverTick);
+		return world.isClient() ? null : validateTicker(type, ModBlocks.TEMPLE_CORE_ENTITY, TempleCoreBlockEntity::serverTick);
 	}
 }

@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "elementals:earth_ore"
-    }
+    "#": "elementals:earth_ore"
   },
   "result": {
     "id": "elementals:earth_block",

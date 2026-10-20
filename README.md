@@ -1,8 +1,10 @@
 # Elementals
 
-A Fabric mod for Minecraft **1.21.1** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
+A Fabric mod for Minecraft **1.21.11** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
 
-Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-2.0.0.jar`.
+Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 21, Gradle 9.2 through the wrapper); the jar is written to `build/libs/elementals-2.0.0.jar`.
+
+The Minecraft 1.21.1 version of the mod is on the `claude/elementals-mod` branch.
 
 ## Elements and the element slot
 
@@ -70,4 +72,4 @@ Your own lightning never hurts you.
 ## Development
 
 `tools/gen_data.py` generates the JSON data and models, and `tools/gen_textures.py` draws the placeholder textures.
-`gen_data.py` takes the paths of the vanilla `assets/minecraft/models/item` and `data/minecraft/worldgen/noise_settings` folders, because it copies the bow and compass model overrides and the floating-islands terrain shape.
+`gen_data.py` takes the paths of the vanilla 1.21.11 `assets/minecraft/models/item` and `data/minecraft/worldgen/noise_settings` folders, because it copies the floating-islands and overworld terrain shapes. `gen_gear_textures.py` draws the weapons, armor icons and worn armor.

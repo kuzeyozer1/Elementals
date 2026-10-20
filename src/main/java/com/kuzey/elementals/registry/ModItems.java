@@ -10,100 +10,102 @@ import com.kuzey.elementals.item.TempleCompassItem;
 import com.kuzey.elementals.item.WaterTridentItem;
 import com.kuzey.elementals.item.WindMaceItem;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.ConsumableComponents;
+import net.minecraft.component.type.WeaponComponent;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.item.ArmorItem;
-import net.minecraft.item.ArmorMaterial;
 import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 import net.minecraft.item.MaceItem;
 import net.minecraft.item.SpawnEggItem;
-import net.minecraft.item.SwordItem;
-import net.minecraft.item.ToolMaterials;
+import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.TridentItem;
-import net.minecraft.recipe.Ingredient;
+import net.minecraft.item.equipment.ArmorMaterial;
+import net.minecraft.item.equipment.EquipmentAsset;
+import net.minecraft.item.equipment.EquipmentAssetKeys;
+import net.minecraft.item.equipment.EquipmentType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Rarity;
 
 public final class ModItems {
-	public static final Item FIRE_ORE = register("fire_ore", new Item(new Item.Settings().fireproof()));
-	public static final Item WIND_ORE = register("wind_ore", new Item(new Item.Settings()));
-	public static final Item WATER_ORE = register("water_ore", new Item(new Item.Settings()));
-	public static final Item LIGHTNING_ORE = register("lightning_ore", new Item(new Item.Settings()));
-	public static final Item EARTH_ORE = register("earth_ore", new Item(new Item.Settings()));
-	public static final Item ELEMENTAL_STICK = register("elemental_stick", new Item(new Item.Settings()));
+	public static final TagKey<Item> REPAIRS_EARTH_ARMOR = TagKey.of(RegistryKeys.ITEM, Elementals.id("repairs_earth_armor"));
+	public static final RegistryKey<EquipmentAsset> EARTH_EQUIPMENT = RegistryKey.of(EquipmentAssetKeys.REGISTRY_KEY, Elementals.id("earth"));
 
-	public static final Item FIRE_POTION = register("fire_potion", new ElementPotionItem(Element.FIRE, new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
-	public static final Item WIND_POTION = register("wind_potion", new ElementPotionItem(Element.WIND, new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
-	public static final Item WATER_POTION = register("water_potion", new ElementPotionItem(Element.WATER, new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
-	public static final Item LIGHTNING_POTION = register("lightning_potion", new ElementPotionItem(Element.LIGHTNING, new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
-	public static final Item EARTH_POTION = register("earth_potion", new ElementPotionItem(Element.EARTH, new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
-
-	// 1 (player base) + 4 (netherite) + 7 = 12 attack damage.
-	public static final Item FIRE_SWORD = register("fire_sword", new FireSwordItem(
-		ToolMaterials.NETHERITE,
-		new Item.Settings().fireproof().rarity(Rarity.EPIC).attributeModifiers(SwordItem.createAttributeModifiers(ToolMaterials.NETHERITE, 7, -2.4F))
-	));
-	public static final Item WIND_MACE = register("wind_mace", new WindMaceItem(
-		new Item.Settings()
-			.rarity(Rarity.EPIC)
-			.maxDamage(1000)
-			.component(DataComponentTypes.TOOL, MaceItem.createToolComponent())
-			.attributeModifiers(MaceItem.createAttributeModifiers())
-	));
-	public static final Item WATER_TRIDENT = register("water_trident", new WaterTridentItem(
-		new Item.Settings()
-			.rarity(Rarity.EPIC)
-			.maxDamage(1000)
-			.attributeModifiers(TridentItem.createAttributeModifiers())
-			.component(DataComponentTypes.TOOL, TridentItem.createToolComponent())
-	));
-	public static final Item LIGHTNING_BOW = register("lightning_bow", new LightningBowItem(new Item.Settings().rarity(Rarity.EPIC).maxDamage(1000)));
-
-	public static final RegistryEntry<ArmorMaterial> EARTH_ARMOR_MATERIAL = Registry.registerReference(
-		Registries.ARMOR_MATERIAL,
-		Elementals.id("earth"),
-		new ArmorMaterial(
-			new EnumMap<>(Map.of(
-				ArmorItem.Type.HELMET, 5,
-				ArmorItem.Type.CHESTPLATE, 10,
-				ArmorItem.Type.LEGGINGS, 8,
-				ArmorItem.Type.BOOTS, 5,
-				ArmorItem.Type.BODY, 13
-			)),
-			15,
-			SoundEvents.ITEM_ARMOR_EQUIP_NETHERITE,
-			() -> Ingredient.ofItems(EARTH_ORE),
-			List.of(new ArmorMaterial.Layer(Elementals.id("earth"))),
-			3.0F,
-			0.1F
-		)
+	/** 5/10/8/5 armor (2 more per piece than netherite), with netherite toughness and knockback resistance. */
+	public static final ArmorMaterial EARTH_ARMOR_MATERIAL = new ArmorMaterial(
+		37,
+		new EnumMap<>(Map.of(
+			EquipmentType.BOOTS, 5,
+			EquipmentType.LEGGINGS, 8,
+			EquipmentType.CHESTPLATE, 10,
+			EquipmentType.HELMET, 5,
+			EquipmentType.BODY, 13
+		)),
+		15,
+		SoundEvents.ITEM_ARMOR_EQUIP_NETHERITE,
+		3.0F,
+		0.1F,
+		REPAIRS_EARTH_ARMOR,
+		EARTH_EQUIPMENT
 	);
 
-	public static final Item EARTH_HELMET = register("earth_helmet", earthArmor(ArmorItem.Type.HELMET));
-	public static final Item EARTH_CHESTPLATE = register("earth_chestplate", earthArmor(ArmorItem.Type.CHESTPLATE));
-	public static final Item EARTH_LEGGINGS = register("earth_leggings", earthArmor(ArmorItem.Type.LEGGINGS));
-	public static final Item EARTH_BOOTS = register("earth_boots", earthArmor(ArmorItem.Type.BOOTS));
+	public static final Item FIRE_ORE = register("fire_ore", Item::new, new Item.Settings().fireproof());
+	public static final Item WIND_ORE = register("wind_ore", Item::new, new Item.Settings());
+	public static final Item WATER_ORE = register("water_ore", Item::new, new Item.Settings());
+	public static final Item LIGHTNING_ORE = register("lightning_ore", Item::new, new Item.Settings());
+	public static final Item EARTH_ORE = register("earth_ore", Item::new, new Item.Settings());
+	public static final Item ELEMENTAL_STICK = register("elemental_stick", Item::new, new Item.Settings());
 
-	public static final Item FLINT_AND_COPPER = register("flint_and_copper", new FlintAndCopperItem(new Item.Settings().maxDamage(64)));
+	public static final Item FIRE_POTION = potion("fire_potion", Element.FIRE);
+	public static final Item WIND_POTION = potion("wind_potion", Element.WIND);
+	public static final Item WATER_POTION = potion("water_potion", Element.WATER);
+	public static final Item LIGHTNING_POTION = potion("lightning_potion", Element.LIGHTNING);
+	public static final Item EARTH_POTION = potion("earth_potion", Element.EARTH);
 
-	public static final Item TEMPLE_COMPASS = register("temple_compass", new TempleCompassItem(new Item.Settings().maxCount(1)));
+	// 1 (player base) + 4 (netherite) + 7 = 12 attack damage.
+	public static final Item FIRE_SWORD = register("fire_sword", FireSwordItem::new,
+		new Item.Settings().sword(ToolMaterial.NETHERITE, 7.0F, -2.4F).fireproof().rarity(Rarity.EPIC));
+	public static final Item WIND_MACE = register("wind_mace", WindMaceItem::new, new Item.Settings()
+		.rarity(Rarity.EPIC)
+		.maxDamage(1000)
+		.component(DataComponentTypes.TOOL, MaceItem.createToolComponent())
+		.attributeModifiers(MaceItem.createAttributeModifiers())
+		.enchantable(15)
+		.component(DataComponentTypes.WEAPON, new WeaponComponent(1)));
+	public static final Item WATER_TRIDENT = register("water_trident", WaterTridentItem::new, new Item.Settings()
+		.rarity(Rarity.EPIC)
+		.maxDamage(1000)
+		.attributeModifiers(TridentItem.createAttributeModifiers())
+		.component(DataComponentTypes.TOOL, TridentItem.createToolComponent())
+		.enchantable(1)
+		.component(DataComponentTypes.WEAPON, new WeaponComponent(1)));
+	public static final Item LIGHTNING_BOW = register("lightning_bow", LightningBowItem::new, new Item.Settings().rarity(Rarity.EPIC).maxDamage(1000).enchantable(1));
 
-	public static final Item CLOUD_SHEEP_SPAWN_EGG = spawnEgg("cloud_sheep", ModEntities.CLOUD_SHEEP, 0xF4F8FF, 0xBFD8FF);
-	public static final Item SKY_GLIDER_SPAWN_EGG = spawnEgg("sky_glider", ModEntities.SKY_GLIDER, 0x8FD3FF, 0xFFFFFF);
-	public static final Item STORM_WISP_SPAWN_EGG = spawnEgg("storm_wisp", ModEntities.STORM_WISP, 0x3A6FD8, 0xE7F25C);
-	public static final Item SPARK_SPAWN_EGG = spawnEgg("spark", ModEntities.SPARK, 0xFFE83B, 0xFFFFFF);
-	public static final Item STORM_GOLEM_SPAWN_EGG = spawnEgg("storm_golem", ModEntities.STORM_GOLEM, 0x3B3F4A, 0xF2D33A);
-	public static final Item FIRE_BOSS_SPAWN_EGG = spawnEgg("fire_boss", ModEntities.FIRE_BOSS, 0x8E1B0F, 0xFFAA22);
-	public static final Item WIND_BOSS_SPAWN_EGG = spawnEgg("wind_boss", ModEntities.WIND_BOSS, 0xDDEEFF, 0x6FA8DC);
-	public static final Item WATER_BOSS_SPAWN_EGG = spawnEgg("water_boss", ModEntities.WATER_BOSS, 0x1A4C9E, 0x5FE0D0);
-	public static final Item LIGHTNING_BOSS_SPAWN_EGG = spawnEgg("lightning_boss", ModEntities.LIGHTNING_BOSS, 0x2B2B3A, 0xFFE83B);
-	public static final Item EARTH_BOSS_SPAWN_EGG = spawnEgg("earth_boss", ModEntities.EARTH_BOSS, 0x4E3B24, 0x5DA33A);
+	public static final Item EARTH_HELMET = earthArmor("earth_helmet", EquipmentType.HELMET);
+	public static final Item EARTH_CHESTPLATE = earthArmor("earth_chestplate", EquipmentType.CHESTPLATE);
+	public static final Item EARTH_LEGGINGS = earthArmor("earth_leggings", EquipmentType.LEGGINGS);
+	public static final Item EARTH_BOOTS = earthArmor("earth_boots", EquipmentType.BOOTS);
+
+	public static final Item FLINT_AND_COPPER = register("flint_and_copper", FlintAndCopperItem::new, new Item.Settings().maxDamage(64));
+	public static final Item TEMPLE_COMPASS = register("temple_compass", TempleCompassItem::new, new Item.Settings().maxCount(1));
+
+	public static final Item CLOUD_SHEEP_SPAWN_EGG = spawnEgg("cloud_sheep", ModEntities.CLOUD_SHEEP);
+	public static final Item SKY_GLIDER_SPAWN_EGG = spawnEgg("sky_glider", ModEntities.SKY_GLIDER);
+	public static final Item STORM_WISP_SPAWN_EGG = spawnEgg("storm_wisp", ModEntities.STORM_WISP);
+	public static final Item SPARK_SPAWN_EGG = spawnEgg("spark", ModEntities.SPARK);
+	public static final Item STORM_GOLEM_SPAWN_EGG = spawnEgg("storm_golem", ModEntities.STORM_GOLEM);
+	public static final Item FIRE_BOSS_SPAWN_EGG = spawnEgg("fire_boss", ModEntities.FIRE_BOSS);
+	public static final Item WIND_BOSS_SPAWN_EGG = spawnEgg("wind_boss", ModEntities.WIND_BOSS);
+	public static final Item WATER_BOSS_SPAWN_EGG = spawnEgg("water_boss", ModEntities.WATER_BOSS);
+	public static final Item LIGHTNING_BOSS_SPAWN_EGG = spawnEgg("lightning_boss", ModEntities.LIGHTNING_BOSS);
+	public static final Item EARTH_BOSS_SPAWN_EGG = spawnEgg("earth_boss", ModEntities.EARTH_BOSS);
 
 	private ModItems() {
 	}
@@ -142,16 +144,25 @@ public final class ModItems {
 		};
 	}
 
-	private static Item earthArmor(ArmorItem.Type type) {
-		return new ArmorItem(EARTH_ARMOR_MATERIAL, type, new Item.Settings().rarity(Rarity.EPIC).maxDamage(type.getMaxDamage(37)));
+	private static Item potion(String name, Element element) {
+		return register(name, settings -> new ElementPotionItem(element, settings), new Item.Settings()
+			.maxCount(1)
+			.rarity(Rarity.RARE)
+			.component(DataComponentTypes.CONSUMABLE, ConsumableComponents.DRINK)
+			.useRemainder(Items.GLASS_BOTTLE));
 	}
 
-	private static Item spawnEgg(String name, EntityType<? extends MobEntity> type, int primary, int secondary) {
-		return register(name + "_spawn_egg", new SpawnEggItem(type, primary, secondary, new Item.Settings()));
+	private static Item earthArmor(String name, EquipmentType type) {
+		return register(name, Item::new, new Item.Settings().armor(EARTH_ARMOR_MATERIAL, type).rarity(Rarity.EPIC));
 	}
 
-	private static Item register(String name, Item item) {
-		return Registry.register(Registries.ITEM, Elementals.id(name), item);
+	private static Item spawnEgg(String name, EntityType<?> type) {
+		return register(name + "_spawn_egg", SpawnEggItem::new, new Item.Settings().spawnEgg(type));
+	}
+
+	private static Item register(String name, Function<Item.Settings, Item> factory, Item.Settings settings) {
+		RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, Elementals.id(name));
+		return Registry.register(Registries.ITEM, key, factory.apply(settings.registryKey(key)));
 	}
 
 	public static void register() {
