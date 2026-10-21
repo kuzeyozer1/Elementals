@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "elementals:wind_mace"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "B",
+      "S"
+    ],
+    "key": {
+      "B": {
+        "item": "elementals:wind_block"
+      },
+      "S": {
+        "item": "elementals:elemental_stick"
+      }
+    },
+    "result": {
+      "item": "elementals:wind_mace",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "elementals:storm_soil",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1.7999999999999998
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "elementals_storm_soil_side"
+        },
+        "up": {
+          "texture": "elementals_storm_soil_top"
+        },
+        "down": {
+          "texture": "elementals_storm_dirt"
+        }
+      },
+      "minecraft:map_color": "#4a5a6a",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "tag:minecraft:is_shovel_item_destructible": {}
+    }
+  }
+}

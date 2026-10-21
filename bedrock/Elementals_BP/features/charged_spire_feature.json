@@ -1,0 +1,17 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "elementals:charged_spire_feature"
+    },
+    "places_block": "elementals:charged_stone",
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false,
+    "may_attach_to": {
+      "bottom": [
+        "elementals:storm_soil",
+        "elementals:charged_stone"
+      ]
+    }
+  }
+}

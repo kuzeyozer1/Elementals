@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "elementals:temple_compass",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "elementals_temple_compass",
+      "minecraft:display_name": {
+        "value": "item.elementals:temple_compass.name"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

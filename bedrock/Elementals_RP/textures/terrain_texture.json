@@ -1,0 +1,116 @@
+{
+  "resource_pack_name": "elementals",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "elementals_elemental_ore": {
+      "textures": "textures/blocks/elemental_ore"
+    },
+    "elementals_fire_block": {
+      "textures": "textures/blocks/fire_block"
+    },
+    "elementals_temple_core_fire": {
+      "textures": "textures/blocks/temple_core_fire"
+    },
+    "elementals_wind_block": {
+      "textures": "textures/blocks/wind_block"
+    },
+    "elementals_temple_core_wind": {
+      "textures": "textures/blocks/temple_core_wind"
+    },
+    "elementals_water_block": {
+      "textures": "textures/blocks/water_block"
+    },
+    "elementals_temple_core_water": {
+      "textures": "textures/blocks/temple_core_water"
+    },
+    "elementals_lightning_block": {
+      "textures": "textures/blocks/lightning_block"
+    },
+    "elementals_temple_core_lightning": {
+      "textures": "textures/blocks/temple_core_lightning"
+    },
+    "elementals_earth_block": {
+      "textures": "textures/blocks/earth_block"
+    },
+    "elementals_temple_core_earth": {
+      "textures": "textures/blocks/temple_core_earth"
+    },
+    "elementals_aether_grass_top": {
+      "textures": "textures/blocks/aether_grass_top"
+    },
+    "elementals_aether_grass_side": {
+      "textures": "textures/blocks/aether_grass_side"
+    },
+    "elementals_aether_dirt": {
+      "textures": "textures/blocks/aether_dirt"
+    },
+    "elementals_holystone": {
+      "textures": "textures/blocks/holystone"
+    },
+    "elementals_polished_holystone": {
+      "textures": "textures/blocks/polished_holystone"
+    },
+    "elementals_holystone_bricks": {
+      "textures": "textures/blocks/holystone_bricks"
+    },
+    "elementals_storm_stone": {
+      "textures": "textures/blocks/storm_stone"
+    },
+    "elementals_polished_storm_stone": {
+      "textures": "textures/blocks/polished_storm_stone"
+    },
+    "elementals_storm_stone_bricks": {
+      "textures": "textures/blocks/storm_stone_bricks"
+    },
+    "elementals_charged_stone": {
+      "textures": "textures/blocks/charged_stone"
+    },
+    "elementals_sky_crystal": {
+      "textures": "textures/blocks/sky_crystal"
+    },
+    "elementals_skyroot_log": {
+      "textures": "textures/blocks/skyroot_log"
+    },
+    "elementals_skyroot_log_top": {
+      "textures": "textures/blocks/skyroot_log_top"
+    },
+    "elementals_skyroot_planks": {
+      "textures": "textures/blocks/skyroot_planks"
+    },
+    "elementals_skyroot_leaves": {
+      "textures": "textures/blocks/skyroot_leaves"
+    },
+    "elementals_sky_glass": {
+      "textures": "textures/blocks/sky_glass"
+    },
+    "elementals_fulgurite_glass": {
+      "textures": "textures/blocks/fulgurite_glass"
+    },
+    "elementals_storm_soil_top": {
+      "textures": "textures/blocks/storm_soil_top"
+    },
+    "elementals_storm_soil_side": {
+      "textures": "textures/blocks/storm_soil_side"
+    },
+    "elementals_storm_dirt": {
+      "textures": "textures/blocks/storm_dirt"
+    },
+    "elementals_storm_sand": {
+      "textures": "textures/blocks/storm_sand"
+    },
+    "elementals_skybloom": {
+      "textures": "textures/blocks/skybloom"
+    },
+    "elementals_storm_shrub": {
+      "textures": "textures/blocks/storm_shrub"
+    },
+    "elementals_aether_portal": {
+      "textures": "textures/blocks/aether_portal"
+    },
+    "elementals_lightning_portal": {
+      "textures": "textures/blocks/lightning_portal"
+    }
+  }
+}

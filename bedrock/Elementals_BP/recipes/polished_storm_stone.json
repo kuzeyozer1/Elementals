@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "elementals:polished_storm_stone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "##",
+      "##"
+    ],
+    "key": {
+      "#": {
+        "item": "elementals:storm_stone"
+      }
+    },
+    "result": {
+      "item": "elementals:polished_storm_stone",
+      "count": 4
+    }
+  }
+}

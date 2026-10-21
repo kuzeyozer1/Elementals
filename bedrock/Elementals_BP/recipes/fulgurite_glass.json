@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "elementals:fulgurite_glass"
+    },
+    "tags": [
+      "furnace"
+    ],
+    "input": "elementals:storm_sand",
+    "output": "elementals:fulgurite_glass"
+  }
+}

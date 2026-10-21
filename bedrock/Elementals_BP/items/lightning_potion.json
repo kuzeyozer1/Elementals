@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "elementals:lightning_potion",
+      "menu_category": {
+        "category": "items",
+        "group": "minecraft:itemGroup.name.potion"
+      }
+    },
+    "components": {
+      "minecraft:icon": "elementals_lightning_potion",
+      "minecraft:display_name": {
+        "value": "item.elementals:lightning_potion.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:food": {
+        "can_always_eat": true,
+        "nutrition": 0,
+        "saturation_modifier": 0,
+        "using_converts_to": "minecraft:glass_bottle"
+      },
+      "minecraft:use_animation": "drink",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:glint": true
+    }
+  }
+}

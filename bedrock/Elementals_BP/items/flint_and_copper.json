@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "elementals:flint_and_copper",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "elementals_flint_and_copper",
+      "minecraft:display_name": {
+        "value": "item.elementals:flint_and_copper.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 64
+      }
+    }
+  }
+}

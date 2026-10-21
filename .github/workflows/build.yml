@@ -11,20 +11,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: 21
+          node-version: 22
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Check the scripts
+        run: |
+          for f in bedrock/Elementals_BP/scripts/*.js; do
+            node --input-type=module --check < "$f" || { echo "Syntax error in $f"; exit 1; }
+          done
 
-      - name: Build the mod
-        run: ./gradlew build
+      - name: Check the JSON files
+        run: |
+          find bedrock -name '*.json' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
 
-      - name: Upload the mod jar
+      - name: Package the add-on
+        run: |
+          mkdir -p dist
+          cd bedrock
+          zip -r ../dist/Elementals-2.0.mcaddon Elementals_BP Elementals_RP
+
+      - name: Upload the add-on
         uses: actions/upload-artifact@v4
         with:
-          name: Elemantal 2.0 for 1.21.11
-          path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+          name: Elemantal 2.0 for Bedrock
+          path: dist/Elementals-2.0.mcaddon

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "elementals:sky_crystal",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "elementals_sky_crystal",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:map_color": "#9be8ff",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "minecraft:light_emission": 9
+    }
+  }
+}

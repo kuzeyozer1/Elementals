@@ -1,0 +1,69 @@
+{
+  "resource_pack_name": "elementals",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "elementals_elemental_stick": {
+      "textures": "textures/items/elemental_stick"
+    },
+    "elementals_fire_ore": {
+      "textures": "textures/items/fire_ore"
+    },
+    "elementals_fire_potion": {
+      "textures": "textures/items/fire_potion"
+    },
+    "elementals_wind_ore": {
+      "textures": "textures/items/wind_ore"
+    },
+    "elementals_wind_potion": {
+      "textures": "textures/items/wind_potion"
+    },
+    "elementals_water_ore": {
+      "textures": "textures/items/water_ore"
+    },
+    "elementals_water_potion": {
+      "textures": "textures/items/water_potion"
+    },
+    "elementals_lightning_ore": {
+      "textures": "textures/items/lightning_ore"
+    },
+    "elementals_lightning_potion": {
+      "textures": "textures/items/lightning_potion"
+    },
+    "elementals_earth_ore": {
+      "textures": "textures/items/earth_ore"
+    },
+    "elementals_earth_potion": {
+      "textures": "textures/items/earth_potion"
+    },
+    "elementals_fire_sword": {
+      "textures": "textures/items/fire_sword"
+    },
+    "elementals_wind_mace": {
+      "textures": "textures/items/wind_mace"
+    },
+    "elementals_water_trident": {
+      "textures": "textures/items/water_trident"
+    },
+    "elementals_lightning_bow": {
+      "textures": "textures/items/lightning_bow"
+    },
+    "elementals_earth_helmet": {
+      "textures": "textures/items/earth_helmet"
+    },
+    "elementals_earth_chestplate": {
+      "textures": "textures/items/earth_chestplate"
+    },
+    "elementals_earth_leggings": {
+      "textures": "textures/items/earth_leggings"
+    },
+    "elementals_earth_boots": {
+      "textures": "textures/items/earth_boots"
+    },
+    "elementals_flint_and_copper": {
+      "textures": "textures/items/flint_and_copper"
+    },
+    "elementals_temple_compass": {
+      "textures": "textures/items/temple_compass"
+    }
+  }
+}

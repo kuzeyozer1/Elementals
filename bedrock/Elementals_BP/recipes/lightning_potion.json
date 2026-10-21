@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "elementals:lightning_potion"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "OOO",
+      "OBO",
+      "OOO"
+    ],
+    "key": {
+      "O": {
+        "item": "elementals:elemental_ore"
+      },
+      "B": {
+        "item": "elementals:lightning_block"
+      }
+    },
+    "result": {
+      "item": "elementals:lightning_potion",
+      "count": 1
+    }
+  }
+}

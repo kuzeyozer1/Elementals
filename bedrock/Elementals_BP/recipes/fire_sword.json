@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "elementals:fire_sword"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "B",
+      "S"
+    ],
+    "key": {
+      "B": {
+        "item": "elementals:fire_block"
+      },
+      "S": {
+        "item": "elementals:elemental_stick"
+      }
+    },
+    "result": {
+      "item": "elementals:fire_sword",
+      "count": 1
+    }
+  }
+}

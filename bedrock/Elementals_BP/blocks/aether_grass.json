@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "elementals:aether_grass",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1.7999999999999998
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "elementals_aether_grass_side"
+        },
+        "up": {
+          "texture": "elementals_aether_grass_top"
+        },
+        "down": {
+          "texture": "elementals_aether_dirt"
+        }
+      },
+      "minecraft:map_color": "#7fd0a8",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "tag:minecraft:is_shovel_item_destructible": {}
+    }
+  }
+}

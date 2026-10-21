@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "elementals:fire_temple_core",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "elementals_temple_core_fire",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:map_color": "#d0461e",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:light_emission": 12,
+      "minecraft:loot": "loot_tables/empty.json",
+      "minecraft:display_name": "tile.elementals:temple_core.name"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "elementals:earth_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "EEE",
+      "E E",
+      "E E"
+    ],
+    "key": {
+      "E": {
+        "item": "elementals:earth_ore"
+      }
+    },
+    "result": {
+      "item": "elementals:earth_leggings",
+      "count": 1
+    }
+  }
+}

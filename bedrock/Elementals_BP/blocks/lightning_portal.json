@@ -1,0 +1,63 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "elementals:lightning_portal",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "elementals:axis": [
+          "x",
+          "z"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "elementals_lightning_portal",
+          "render_method": "blend"
+        }
+      },
+      "minecraft:map_color": "#b0c0ff",
+      "minecraft:geometry": "geometry.elementals_portal",
+      "minecraft:light_emission": 11,
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/empty.json",
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -2
+        ],
+        "size": [
+          16,
+          16,
+          4
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('elementals:axis') == 'z'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

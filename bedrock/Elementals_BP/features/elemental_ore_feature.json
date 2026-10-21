@@ -1,0 +1,20 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "elementals:elemental_ore_feature"
+    },
+    "count": 4,
+    "replace_rules": [
+      {
+        "places_block": "elementals:elemental_ore",
+        "may_replace": [
+          "minecraft:stone",
+          "minecraft:deepslate",
+          "minecraft:tuff",
+          "elementals:storm_stone"
+        ]
+      }
+    ]
+  }
+}

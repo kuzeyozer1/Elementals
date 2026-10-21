@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "elementals:elemental_stick"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "O",
+      "O"
+    ],
+    "key": {
+      "O": {
+        "item": "elementals:elemental_ore"
+      }
+    },
+    "result": {
+      "item": "elementals:elemental_stick",
+      "count": 1
+    }
+  }
+}

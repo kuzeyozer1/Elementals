@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:biome": {
+    "description": {
+      "identifier": "elementals:storm_plains"
+    },
+    "components": {
+      "minecraft:climate": {
+        "downfall": 0.9,
+        "snow_accumulation": [
+          0.0,
+          0.0
+        ],
+        "temperature": 0.7
+      },
+      "minecraft:surface_builder": {
+        "builder": {
+          "type": "minecraft:overworld",
+          "sea_floor_depth": 7,
+          "sea_floor_material": "elementals:storm_sand",
+          "foundation_material": "elementals:storm_stone",
+          "mid_material": "elementals:storm_dirt",
+          "top_material": "elementals:storm_soil",
+          "sea_material": "minecraft:water"
+        }
+      },
+      "minecraft:replace_biomes": {
+        "replacements": [
+          {
+            "dimension": "minecraft:overworld",
+            "targets": [
+              "minecraft:plains",
+              "minecraft:sunflower_plains",
+              "minecraft:savanna"
+            ],
+            "amount": 0.2,
+            "noise_frequency_scale": 0.5
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "overworld",
+          "storm_plains",
+          "monster",
+          "plains"
+        ]
+      }
+    }
+  }
+}

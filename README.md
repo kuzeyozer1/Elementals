@@ -6,6 +6,8 @@ Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 
 
 The Minecraft 1.21.1 version of the mod is on the `claude/elementals-mod` branch.
 
+**Bedrock Edition:** the add-on version is in [`bedrock/`](bedrock/README.md), on the `claude/elementals-bedrock` branch.
+
 ## Elements and the element slot
 
 Drinking an element potion sets your element. An icon slot above the hotbar shows your current element; it is empty until you drink one and keeps the element until you drink a different potion (also through death).

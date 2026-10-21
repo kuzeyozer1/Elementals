@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "elementals:lightning_ore_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "elementals:lightning_block"
+      }
+    ],
+    "result": {
+      "item": "elementals:lightning_ore",
+      "count": 9
+    }
+  }
+}

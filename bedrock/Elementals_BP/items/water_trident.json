@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "elementals:water_trident",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "elementals_water_trident",
+      "minecraft:display_name": {
+        "value": "item.elementals:water_trident.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 8,
+      "minecraft:durability": {
+        "max_durability": 250
+      },
+      "minecraft:enchantable": {
+        "slot": "spear",
+        "value": 1
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:use_animation": "spear",
+      "minecraft:use_modifiers": {
+        "use_duration": 3600,
+        "movement_modifier": 0.35
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "elementals:elemental_ore": {
+    "sound": "stone"
+  },
+  "elementals:fire_block": {
+    "sound": "metal"
+  },
+  "elementals:fire_temple_core": {
+    "sound": "stone"
+  },
+  "elementals:wind_block": {
+    "sound": "metal"
+  },
+  "elementals:wind_temple_core": {
+    "sound": "stone"
+  },
+  "elementals:water_block": {
+    "sound": "metal"
+  },
+  "elementals:water_temple_core": {
+    "sound": "stone"
+  },
+  "elementals:lightning_block": {
+    "sound": "metal"
+  },
+  "elementals:lightning_temple_core": {
+    "sound": "stone"
+  },
+  "elementals:earth_block": {
+    "sound": "metal"
+  },
+  "elementals:earth_temple_core": {
+    "sound": "stone"
+  },
+  "elementals:aether_grass": {
+    "sound": "grass"
+  },
+  "elementals:aether_dirt": {
+    "sound": "gravel"
+  },
+  "elementals:holystone": {
+    "sound": "stone"
+  },
+  "elementals:polished_holystone": {
+    "sound": "stone"
+  },
+  "elementals:holystone_bricks": {
+    "sound": "stone"
+  },
+  "elementals:storm_stone": {
+    "sound": "stone"
+  },
+  "elementals:polished_storm_stone": {
+    "sound": "stone"
+  },
+  "elementals:storm_stone_bricks": {
+    "sound": "stone"
+  },
+  "elementals:charged_stone": {
+    "sound": "stone"
+  },
+  "elementals:sky_crystal": {
+    "sound": "glass"
+  },
+  "elementals:skyroot_log": {
+    "sound": "wood"
+  },
+  "elementals:skyroot_planks": {
+    "sound": "wood"
+  },
+  "elementals:skyroot_leaves": {
+    "sound": "grass"
+  },
+  "elementals:sky_glass": {
+    "sound": "glass"
+  },
+  "elementals:fulgurite_glass": {
+    "sound": "glass"
+  },
+  "elementals:storm_soil": {
+    "sound": "grass"
+  },
+  "elementals:storm_dirt": {
+    "sound": "gravel"
+  },
+  "elementals:storm_sand": {
+    "sound": "sand"
+  },
+  "elementals:skybloom": {
+    "sound": "grass"
+  },
+  "elementals:storm_shrub": {
+    "sound": "grass"
+  },
+  "elementals:aether_portal": {
+    "sound": "glass"
+  },
+  "elementals:lightning_portal": {
+    "sound": "glass"
+  }
+}
