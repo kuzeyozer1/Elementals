@@ -6,7 +6,11 @@ import com.kuzey.elementals.network.AbilityStatePayload;
 import com.kuzey.elementals.network.ElementSyncPayload;
 import com.kuzey.elementals.registry.ModBlocks;
 import com.kuzey.elementals.registry.ModItems;
+import com.kuzey.elementals.item.ElementalGear;
+import java.util.ArrayList;
+import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -16,6 +20,7 @@ import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LodestoneTrackerComponent;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 public class ElementalsClient implements ClientModInitializer {
@@ -35,13 +40,19 @@ public class ElementalsClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), ModBlocks.SKYBLOOM, ModBlocks.STORM_SHRUB);
 		ModEntityRenderers.register();
 
-		ModelPredicateProviderRegistry.register(ModItems.LIGHTNING_BOW, Identifier.ofVanilla("pull"), (stack, world, entity, seed) ->
-			entity == null || entity.getActiveItem() != stack ? 0.0F : (stack.getMaxUseTime(entity) - entity.getItemUseTimeLeft()) / 20.0F);
-		ModelPredicateProviderRegistry.register(ModItems.LIGHTNING_BOW, Identifier.ofVanilla("pulling"), (stack, world, entity, seed) ->
-			entity != null && entity.isUsingItem() && entity.getActiveItem() == stack ? 1.0F : 0.0F);
 		ModelPredicateProviderRegistry.register(ModItems.TEMPLE_COMPASS, Identifier.ofVanilla("angle"), new CompassAnglePredicateProvider((world, stack, entity) -> {
 			LodestoneTrackerComponent tracker = stack.get(DataComponentTypes.LODESTONE_TRACKER);
 			return tracker == null ? null : tracker.target().orElse(null);
 		}));
+
+		// The elemental gear is made of vanilla items, so its ability lines are added here, under the item name.
+		ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
+			ElementalGear gear = ElementalGear.of(stack);
+			if (gear != null && !lines.isEmpty()) {
+				List<Text> extra = new ArrayList<>();
+				gear.appendTooltip(extra);
+				lines.addAll(1, extra);
+			}
+		});
 	}
 }

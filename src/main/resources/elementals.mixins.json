@@ -3,7 +3,13 @@
 	"package": "com.kuzey.elementals.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"ArmorItemMixin",
+		"ItemStackMixin",
 		"LivingEntityMixin",
+		"MaceItemMixin",
+		"PlayerEntityMixin",
+		"PlayerInventoryMixin",
+		"RangedWeaponItemMixin",
 		"TridentEntityMixin"
 	],
 	"injectors": {

@@ -1,6 +1,7 @@
 package com.kuzey.elementals.command;
 
 import com.kuzey.elementals.Element;
+import com.kuzey.elementals.item.ElementalGear;
 import com.kuzey.elementals.ability.AbilityManager;
 import com.kuzey.elementals.ability.ElementHelper;
 import com.kuzey.elementals.registry.ModItems;
@@ -95,9 +96,8 @@ public final class ElementalsCommand {
 	}
 
 	private static void giveAll(ServerPlayerEntity player) {
-		for (Item item : new Item[]{ModItems.FIRE_SWORD, ModItems.WIND_MACE, ModItems.WATER_TRIDENT, ModItems.LIGHTNING_BOW,
-			ModItems.EARTH_HELMET, ModItems.EARTH_CHESTPLATE, ModItems.EARTH_LEGGINGS, ModItems.EARTH_BOOTS}) {
-			give(player, item);
+		for (ElementalGear gear : ElementalGear.values()) {
+			player.getInventory().offerOrDrop(gear.create());
 		}
 		for (Element element : Element.values()) {
 			give(player, ModItems.potionFor(element));

@@ -2,11 +2,17 @@
 
 A Fabric mod for Minecraft **1.21.1** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
 
-Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-2.0.0.jar`.
+Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-2.1.0.jar`.
 
 ## Elements and the element slot
 
 Drinking an element potion sets your element. An icon slot above the hotbar shows your current element; it is empty until you drink one and keeps the element until you drink a different potion (also through death).
+
+## Weapons and armor are vanilla items
+
+The Fire Sword, Wind Mace, Water Trident, Lightning Bow and Earth Armor are real vanilla items (a netherite sword, a mace, a trident, a bow and netherite armor) with their own name, texture and stats, marked as Elementals gear in their custom data. Other mods (for example PvP bots that pick weapons from their kit) see them as a sword, mace, trident, bow and armor. Plain vanilla items stay plain: crafting a normal mace never gives a Wind Mace.
+
+`/give @s elementals:wind_mace` (and the other gear ids), the recipes and gear from older versions still work: those items turn into the vanilla-based gear as soon as they are in a player's inventory, keeping their durability, enchantments and name.
 
 ## Commands
 

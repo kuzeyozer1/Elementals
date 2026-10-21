@@ -3,8 +3,10 @@
 	"package": "com.kuzey.elementals.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"MinecraftClientMixin",
+		"ArmorFeatureRendererMixin",
 		"EntityMixin",
+		"ItemRendererMixin",
+		"MinecraftClientMixin",
 		"WorldMixin"
 	],
 	"injectors": {
