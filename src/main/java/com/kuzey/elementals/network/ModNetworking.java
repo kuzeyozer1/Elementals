@@ -8,6 +8,6 @@ public final class ModNetworking {
 
 	public static void register() {
 		PayloadTypeRegistry.playS2C().register(ElementSyncPayload.ID, ElementSyncPayload.CODEC);
-		PayloadTypeRegistry.playS2C().register(AbilityStatePayload.ID, AbilityStatePayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(MaceHighlightPayload.ID, MaceHighlightPayload.CODEC);
 	}
 }

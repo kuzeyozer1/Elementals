@@ -3,7 +3,8 @@ package com.kuzey.elementals.client;
 import com.kuzey.elementals.Element;
 import com.kuzey.elementals.Elementals;
 import com.kuzey.elementals.client.render.ModEntityRenderers;
-import com.kuzey.elementals.network.AbilityStatePayload;
+import com.kuzey.elementals.network.MaceHighlightPayload;
+import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import com.kuzey.elementals.network.ElementSyncPayload;
 import com.kuzey.elementals.registry.ModBlocks;
 import com.kuzey.elementals.item.ElementalGear;
@@ -24,9 +25,12 @@ public class ElementalsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ClientPlayNetworking.registerGlobalReceiver(ElementSyncPayload.ID, (payload, context) -> ClientState.element = Element.byOrdinal(payload.element()));
-		ClientPlayNetworking.registerGlobalReceiver(AbilityStatePayload.ID, (payload, context) -> {
-			ClientState.maceHighlight = payload.maceHighlight();
-			ClientState.maceBonus = payload.maceBonus();
+		ClientPlayNetworking.registerGlobalReceiver(MaceHighlightPayload.ID, (payload, context) -> {
+			Int2IntOpenHashMap colors = new Int2IntOpenHashMap();
+			for (int i = 0; i < payload.entityIds().size(); i++) {
+				colors.put((int) payload.entityIds().get(i), (int) payload.colors().get(i));
+			}
+			ClientState.highlightColors = colors;
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientState.reset());
 

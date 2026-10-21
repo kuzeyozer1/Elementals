@@ -15,7 +15,9 @@ public class PlayerAbilityData {
 	int fireArmorStacks;
 
 	// Wind Mace
-	boolean maceHighlight;
+	/** Server tick at which the Wind Mace highlight ends. */
+	long maceHighlightUntil;
+	boolean maceHighlightShown;
 	boolean maceBonus;
 	boolean noFall;
 	boolean leftGround;
