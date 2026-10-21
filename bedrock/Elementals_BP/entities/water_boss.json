@@ -100,8 +100,8 @@
         "max": 48
       },
       "minecraft:health": {
-        "value": 500,
-        "max": 500
+        "value": 300,
+        "max": 300
       },
       "minecraft:home": {
         "restriction_radius": 16,

@@ -15,7 +15,8 @@ export function data(player) {
       fireArmorActive: false,
       fireArmorStacks: 0,
       // Wind Mace
-      maceHighlight: false,
+      maceHighlightUntil: 0,
+      maceHighlightShown: false,
       maceBonus: false,
       noFall: false,
       leftGround: false,

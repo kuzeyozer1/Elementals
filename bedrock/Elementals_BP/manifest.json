@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Elementals 2.0",
+    "name": "Elementals 3.5",
     "description": "Five elements: potions, weapons, temples with bosses, the Aether and the Lightning Dimension.",
     "uuid": "3ce82dac-374f-5b6f-9474-dd0ea6a86074",
     "version": [
-      2,
-      0,
+      3,
+      5,
       0
     ],
     "min_engine_version": [
@@ -20,8 +20,8 @@
       "type": "data",
       "uuid": "67c5288c-ab1d-5062-8d92-c5e99aa95715",
       "version": [
-        2,
-        0,
+        3,
+        5,
         0
       ]
     },
@@ -31,8 +31,8 @@
       "uuid": "33c4e573-d5c7-5a68-bbee-03caa0a1808b",
       "entry": "scripts/main.js",
       "version": [
-        2,
-        0,
+        3,
+        5,
         0
       ]
     }
@@ -45,8 +45,8 @@
     {
       "uuid": "89641749-fd21-51d9-93fc-1b67580baf7c",
       "version": [
-        2,
-        0,
+        3,
+        5,
         0
       ]
     }

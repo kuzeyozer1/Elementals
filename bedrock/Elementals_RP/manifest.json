@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Elementals 2.0 Resources",
+    "name": "Elementals 3.5 Resources",
     "description": "Textures, models and sounds for Elementals.",
     "uuid": "89641749-fd21-51d9-93fc-1b67580baf7c",
     "version": [
-      2,
-      0,
+      3,
+      5,
       0
     ],
     "min_engine_version": [
@@ -20,8 +20,8 @@
       "type": "resources",
       "uuid": "3826800b-9544-516e-9a68-5ac8c18e0803",
       "version": [
-        2,
-        0,
+        3,
+        5,
         0
       ]
     }
@@ -30,8 +30,8 @@
     {
       "uuid": "3ce82dac-374f-5b6f-9474-dd0ea6a86074",
       "version": [
-        2,
-        0,
+        3,
+        5,
         0
       ]
     }

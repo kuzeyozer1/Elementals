@@ -12,6 +12,7 @@ import {
 } from "./constants.js";
 import { cooldownLeft, data, getElement, now, setElement, startCooldown, tell } from "./state.js";
 
+const MACE_HIGHLIGHT_TICKS = 30 * 20;
 const ARMOR_SLOTS = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
 const TRIDENT_PROJECTILE = `${NS}:water_trident_projectile`;
 const BOW_ARROW_FLAG = `${NS}:lightning_bow`;
@@ -100,7 +101,13 @@ function launch(player, blocks) {
 /** A harmless lightning flash on a target. */
 function lightningFlash(target) {
   if (!target.isValid) return;
+  const { x, y, z } = target.location;
   target.dimension.spawnParticle(`${NS}:lightning`, target.location);
+  // Vanilla sparks as well, so the strike always shows.
+  for (let i = 0; i < 12; i++) {
+    target.dimension.spawnParticle("minecraft:electric_spark_particle", { x: x + Math.random() - 0.5, y: y + Math.random() * 2, z: z + Math.random() - 0.5 });
+  }
+  target.dimension.playSound("ambient.weather.thunder", target.location, { volume: 0.8, pitch: 1.4 });
   target.dimension.playSound("ambient.weather.lightning.impact", target.location, { volume: 1.5 });
 }
 
@@ -133,12 +140,6 @@ function fallDistance(player) {
   return d.peakY === undefined ? 0 : Math.max(0, d.peakY - player.location.y);
 }
 
-function syncHighlightOff(player) {
-  const d = data(player);
-  d.maceHighlight = false;
-  d.maceBonus = false;
-}
-
 // ---------------------------------------------------------------- activation (from /elementals ability ...)
 
 function fail(player, text) {
@@ -161,7 +162,7 @@ function checkCooldown(player, key, name) {
 
 const DESCRIPTIONS = {
   fire: ["damage stacking active until you get hit", "armor shredding active until you get hit"],
-  wind: ["launched!", "highlighting players until your next mace hit"],
+  wind: ["launched!", "highlighting players for 30 seconds"],
   water: ["your next 3 thrown hits strike lightning", "15 damage for 5 seconds"],
   lightning: ["+4 damage for 5 seconds", "lightning arrows for 10 seconds"],
   earth: ["armor repaired", "damage heals you for 3 seconds"],
@@ -188,7 +189,7 @@ export function weaponAbility(player, ability) {
     }
   } else if (element === "wind") {
     if (ability === 1) launch(player, 25);
-    else d.maceHighlight = true;
+    else d.maceHighlightUntil = t + MACE_HIGHLIGHT_TICKS;
   } else if (element === "water") {
     if (ability === 1) d.tridentStrikes = 3;
     else d.tridentPowerUntil = t + 5 * 20;
@@ -223,7 +224,7 @@ export function weaponPotionAbility(player) {
     player.addEffect("strength", 60 * 20, { amplifier: 2, showParticles: true });
   } else if (element === "wind") {
     launch(player, 30);
-    d.maceHighlight = true;
+    d.maceHighlightUntil = t + MACE_HIGHLIGHT_TICKS;
     d.maceBonus = true;
   } else if (element === "water") {
     d.tridentStrikes = 3;
@@ -364,8 +365,11 @@ function beforeHurt(event) {
         windBurst(player);
       });
     }
-    if (d.maceBonus) amount += 3;
-    if (d.maceHighlight || d.maceBonus) syncHighlightOff(player);
+    if (d.maceBonus) {
+      // The potion ability's +3 is used up by the next mace hit; the highlight itself lasts 30 seconds.
+      amount += 3;
+      d.maceBonus = false;
+    }
   }
 
   const thrownTrident = projectile?.typeId === TRIDENT_PROJECTILE;
@@ -412,41 +416,71 @@ function armorPoints(entity) {
   return points;
 }
 
-function highlightColor(player, target) {
+/** Health, armor, Protection, Resistance and totems of the target: what would a mace hit from the attacker's current fall do? */
+export function highlightStatus(player, target) {
   const d = data(player);
   const fall = fallDistance(player);
   let raw = 6; // mace damage
   if (fall > 1.5) raw += smashBonus(fall) + 2.5 * fall;
   if (fall > 0 && !player.isOnGround) raw *= 1.5;
   if (d.maceBonus) raw += 3;
-  const afterArmor = raw * (1 - Math.min(20, armorPoints(target)) * 0.04);
+  let taken = raw * (1 - Math.min(20, armorPoints(target)) * 0.04);
+  taken *= 1 - Math.min(0.8, protectionLevels(target) * 0.04);
+  const resistance = target.getEffect("resistance");
+  if (resistance) taken *= Math.max(0, 1 - 0.2 * (resistance.amplifier + 1));
   const health = target.getComponent("minecraft:health");
-  const kills = health && afterArmor >= health.currentValue;
+  const totem = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand].some((slot) => equipment(target, slot)?.typeId === "minecraft:totem_of_undying");
+  const kills = !!health && taken >= health.currentValue && !totem;
 
   const perPiece = Math.max(1, Math.floor(raw / 4));
   let anyArmor = false;
   let breaksAll = true;
   for (const slot of ARMOR_SLOTS) {
-    const durability = equipment(target, slot)?.getComponent("minecraft:durability");
-    if (!durability) continue;
+    const stack = equipment(target, slot);
+    if (!stack) continue;
     anyArmor = true;
-    if (durability.maxDurability - durability.damage > perPiece) breaksAll = false;
+    const durability = stack.getComponent("minecraft:durability");
+    if (!durability || durability.maxDurability - durability.damage > perPiece) breaksAll = false;
   }
   const breaks = anyArmor && breaksAll;
-  if (kills && breaks) return { red: 0.55, green: 0.27, blue: 0.07 }; // brown
-  if (kills) return { red: 1, green: 0.1, blue: 0.1 }; // red
-  if (breaks) return { red: 0.02, green: 0.02, blue: 0.02 }; // black
-  return { red: 0.2, green: 1, blue: 0.2 }; // green
+  if (kills && breaks) return HIGHLIGHTS.both;
+  if (kills) return HIGHLIGHTS.kill;
+  if (breaks) return HIGHLIGHTS.armor;
+  return HIGHLIGHTS.damage;
 }
 
+const HIGHLIGHTS = {
+  both: { color: { red: 0.55, green: 0.27, blue: 0.07 }, text: "§6kill + breaks armor" }, // brown
+  kill: { color: { red: 1, green: 0.1, blue: 0.1 }, text: "§cone-hit kill" }, // red
+  armor: { color: { red: 0.02, green: 0.02, blue: 0.02 }, text: "§8breaks all armor" }, // black
+  damage: { color: { red: 0.2, green: 1, blue: 0.2 }, text: "§adamage only" }, // green
+};
+
+function protectionLevels(entity) {
+  let levels = 0;
+  for (const slot of ARMOR_SLOTS) {
+    try {
+      levels += equipment(entity, slot)?.getComponent("minecraft:enchantable")?.getEnchantment("protection")?.level ?? 0;
+    } catch {
+      // Not enchantable.
+    }
+  }
+  return levels;
+}
+
+/** Colored marks over the other players' heads, only for the mace user, and the nearest ones listed on the action bar. */
 function showHighlights(player) {
+  const lines = [];
   for (const target of player.dimension.getPlayers({ location: player.location, maxDistance: 64 })) {
     if (target.id === player.id) continue;
+    const status = highlightStatus(player, target);
     const molang = new MolangVariableMap();
-    molang.setColorRGB("variable.color", highlightColor(player, target));
+    molang.setColorRGB("variable.color", status.color);
     const head = target.getHeadLocation();
     player.spawnParticle(`${NS}:mark`, { x: head.x, y: head.y + 0.9, z: head.z }, molang);
+    if (lines.length < 3) lines.push(`§f${target.name}: ${status.text}`);
   }
+  if (lines.length) tell(player, lines.join("  "), 6);
 }
 
 // ---------------------------------------------------------------- bow and trident
@@ -556,7 +590,13 @@ function tick() {
       if (!grounded) d.leftGround = true;
       else if (d.leftGround || t - d.launchTick > 20 * 20) d.noFall = false;
     }
-    if ((d.maceHighlight || d.maceBonus) && t % 4 === 0) showHighlights(player);
+    if (t < d.maceHighlightUntil) {
+      d.maceHighlightShown = true;
+      if (t % 4 === 0) showHighlights(player);
+    } else if (d.maceHighlightShown) {
+      d.maceHighlightShown = false;
+      tell(player, "§fWind Mace: highlight ended.");
+    }
   }
 }
 

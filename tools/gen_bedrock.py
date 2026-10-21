@@ -25,7 +25,7 @@ BP = ROOT / "bedrock/Elementals_BP"
 RP = ROOT / "bedrock/Elementals_RP"
 SAMPLES = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 NS = "elementals"
-VERSION = [2, 0, 0]
+VERSION = [3, 5, 0]
 MIN_ENGINE = [1, 21, 100]
 SCRIPT_API = "2.10.0"
 FORMAT_BLOCK = "1.21.100"
@@ -62,7 +62,7 @@ def manifests():
     write(BP / "manifest.json", {
         "format_version": 2,
         "header": {
-            "name": "Elementals 2.0",
+            "name": "Elementals 3.5",
             "description": "Five elements: potions, weapons, temples with bosses, the Aether and the Lightning Dimension.",
             "uuid": uid("bp"),
             "version": VERSION,
@@ -80,7 +80,7 @@ def manifests():
     write(RP / "manifest.json", {
         "format_version": 2,
         "header": {
-            "name": "Elementals 2.0 Resources",
+            "name": "Elementals 3.5 Resources",
             "description": "Textures, models and sounds for Elementals.",
             "uuid": uid("rp"),
             "version": VERSION,
@@ -526,7 +526,7 @@ def entities():
     for element, (base, scale, damage, c1, c2) in BOSSES.items():
         data, e = entity_bp(base, f"{element}_boss")
         c = e["components"]
-        health(c, 500)
+        health(c, 300)
         attack(c, damage)
         c["minecraft:scale"] = {"value": scale}
         c["minecraft:boss"] = {"hud_range": 48, "name": f"entity.{NS}:{element}_boss.name", "should_darken_sky": False}
@@ -715,8 +715,8 @@ def particles():
             "minecraft:emitter_rate_instant": {"num_particles": 1},
             "minecraft:emitter_lifetime_once": {"active_time": 0.05},
             "minecraft:emitter_shape_point": {},
-            "minecraft:particle_lifetime_expression": {"max_lifetime": 0.25},
-            "minecraft:particle_appearance_billboard": {"size": [0.35, 0.35], "facing_camera_mode": "rotate_xyz",
+            "minecraft:particle_lifetime_expression": {"max_lifetime": 0.3},
+            "minecraft:particle_appearance_billboard": {"size": [0.5, 0.5], "facing_camera_mode": "rotate_xyz",
                                                         "uv": {"texture_width": 8, "texture_height": 8, "uv": [0, 0], "uv_size": [8, 8]}},
             "minecraft:particle_appearance_tinting": {"color": ["v.color.r", "v.color.g", "v.color.b", 1]},
         }}})

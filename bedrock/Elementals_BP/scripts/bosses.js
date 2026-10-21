@@ -5,7 +5,7 @@ import { markCleared } from "./temples.js";
 
 /**
  * The five temple bosses. Each temple core summons its boss once, when a player comes close.
- * Bosses have 500 health, a boss bar, stay at their temple, heal while nobody fights them,
+ * Bosses have 300 health, a boss bar, stay at their temple, heal while nobody fights them,
  * and at half health become enraged: attacks come a third faster and helper mobs join.
  */
 const BOSS_FAMILY = "elementals_boss";

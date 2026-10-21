@@ -1,12 +1,12 @@
-# Elementals 2.0 for Bedrock
+# Elementals 3.5 for Bedrock
 
 The Bedrock Edition version of Elementals, as an add-on (behavior pack and resource pack) for Minecraft Bedrock **1.26.50 or newer** on Windows, iPad/Android tablets and every other Bedrock platform.
 
 ## Installing
 
-1. Download `Elementals-2.0.mcaddon` (the "Elemantal 2.0 for Bedrock" artifact of the latest Actions run on this branch, then unzip it).
+1. Download `Elementals-3.5.mcaddon` (the "Elemantals 3.5 for Bedrock" artifact of the latest Actions run on this branch, then unzip it).
 2. Open the `.mcaddon` file. Minecraft imports both packs.
-3. Create a world (or edit one), and under **Behavior Packs** activate **Elementals 2.0**. The resource pack is added with it.
+3. Create a world (or edit one), and under **Behavior Packs** activate **Elementals 3.5**. The resource pack is added with it.
 
 No experiments are needed.
 
@@ -17,7 +17,8 @@ Everything works like the Java version (see the main README for the full ability
 - **The Aether** is a layer of floating islands high in the sky (around y 205–250) above the Overworld, because Bedrock add-ons cannot add dimensions. Going through an Aether portal takes you up to it and builds a return portal there. Falling below y 170 takes you out of it (with Slow Falling).
 - **The Lightning Dimension** is the **Storm Plains** biome of the Overworld: Storm Soil, Storm Stone and Storm Sand under a permanent thunderstorm, with Sparks and Storm Golems. The Lightning portal takes you to the nearest Storm Plains and builds a return portal there.
 - **The element slot** is shown above the hotbar, where the action bar is. Ability messages appear under it.
-- **Wind Mace highlights** are coloured markers over the other players' heads (red, green, black, brown), visible only to you.
+- **Wind Mace highlights** are coloured markers over the other players' heads (red, green, black, brown), visible only to you, with the nearest players' status also written on the action bar. The highlight lasts 30 seconds.
+- **Bosses** have 300 health (150 hearts).
 - **Temples** are built when a player first comes within about 80 blocks of one. Earth, Water and Lightning temples are in the Overworld (on land, on the ocean floor and in Storm Plains), the Fire Temple in the Nether, and the Wind Temple on its own island in the Aether.
 - Cooldowns reset when the world is reloaded.
 
