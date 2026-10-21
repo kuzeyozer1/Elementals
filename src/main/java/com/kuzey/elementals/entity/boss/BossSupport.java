@@ -28,7 +28,7 @@ import net.minecraft.util.math.Vec3d;
  * staying near its temple and healing while nobody fights it.
  */
 public class BossSupport {
-	public static final double MAX_HEALTH = 500.0;
+	public static final double MAX_HEALTH = 300.0;
 	private static final double LEASH_RANGE = 22.0;
 	private static final double COMBAT_RANGE = 32.0;
 

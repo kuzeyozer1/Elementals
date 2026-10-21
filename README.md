@@ -2,7 +2,7 @@
 
 A Fabric mod for Minecraft **1.21.11** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
 
-Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 21, Gradle 9.2 through the wrapper); the jar is written to `build/libs/elementals-2.1.0.jar`.
+Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 21, Gradle 9.2 through the wrapper); the jar is written to `build/libs/elementals-3.0.0.jar`.
 
 The Minecraft 1.21.1 version of the mod is on the `claude/elementals-mod` branch.
 
@@ -45,7 +45,7 @@ Your own lightning never hurts you.
 ## World
 
 - **Elemental Ore**: in the Overworld, the Aether and the Lightning Dimension, as rare as diamond.
-- **Temples** (each boss spawns once, when a player comes near, with a boss bar). Bosses have 500 health, stay at their temple, heal while nobody fights them, and at half health become enraged: faster attacks and helper mobs.
+- **Temples** (each boss spawns once, when a player comes near, with a boss bar). Bosses have 300 health (150 hearts), stay at their temple, heal while nobody fights them, and at half health become enraged: faster attacks and helper mobs.
 
   | Temple | Location | Boss | Drop |
   |---|---|---|---|
