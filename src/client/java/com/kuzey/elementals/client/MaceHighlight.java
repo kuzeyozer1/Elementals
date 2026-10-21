@@ -1,6 +1,6 @@
 package com.kuzey.elementals.client;
 
-import com.kuzey.elementals.item.WindMaceItem;
+import com.kuzey.elementals.item.ElementalGear;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.DamageUtil;
@@ -65,7 +65,7 @@ public final class MaceHighlight {
 			} else {
 				smash = 22.0F + fall - 8.0F;
 			}
-			damage += smash + WindMaceItem.DENSITY_PER_BLOCK * fall;
+			damage += smash + ElementalGear.DENSITY_PER_BLOCK * fall;
 		}
 		if (fall > 0.0F && !self.isOnGround() && !self.isClimbing() && !self.isTouchingWater()) {
 			damage *= 1.5F;

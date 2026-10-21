@@ -1,6 +1,7 @@
 package com.kuzey.elementals.registry;
 
 import com.kuzey.elementals.Elementals;
+import com.kuzey.elementals.item.ElementalGear;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -18,7 +19,11 @@ public final class ModItemGroup {
 			.entries((context, entries) -> Registries.ITEM.getIds().stream()
 				.filter(id -> id.getNamespace().equals(Elementals.MOD_ID))
 				.sorted()
-				.forEach(id -> entries.add(Registries.ITEM.get(id))))
+				.map(Registries.ITEM::get)
+				.forEach(item -> {
+					ItemStack stack = new ItemStack(item);
+					entries.add(ElementalGear.ofLegacy(stack) != null ? ElementalGear.convert(stack) : stack);
+				}))
 			.build()
 	);
 

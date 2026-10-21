@@ -3,12 +3,9 @@ package com.kuzey.elementals.registry;
 import com.kuzey.elementals.Element;
 import com.kuzey.elementals.Elementals;
 import com.kuzey.elementals.item.ElementPotionItem;
-import com.kuzey.elementals.item.FireSwordItem;
+import com.kuzey.elementals.item.ElementalGear;
 import com.kuzey.elementals.item.FlintAndCopperItem;
-import com.kuzey.elementals.item.LightningBowItem;
 import com.kuzey.elementals.item.TempleCompassItem;
-import com.kuzey.elementals.item.WaterTridentItem;
-import com.kuzey.elementals.item.WindMaceItem;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -17,6 +14,7 @@ import net.minecraft.component.type.ConsumableComponents;
 import net.minecraft.component.type.WeaponComponent;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.MaceItem;
 import net.minecraft.item.SpawnEggItem;
@@ -69,24 +67,25 @@ public final class ModItems {
 	public static final Item LIGHTNING_POTION = potion("lightning_potion", Element.LIGHTNING);
 	public static final Item EARTH_POTION = potion("earth_potion", Element.EARTH);
 
+	// The weapons and armor below hold the stats of the elemental gear, which is made from vanilla items (see ElementalGear).
 	// 1 (player base) + 4 (netherite) + 7 = 12 attack damage.
-	public static final Item FIRE_SWORD = register("fire_sword", FireSwordItem::new,
+	public static final Item FIRE_SWORD = register("fire_sword", Item::new,
 		new Item.Settings().sword(ToolMaterial.NETHERITE, 7.0F, -2.4F).fireproof().rarity(Rarity.EPIC));
-	public static final Item WIND_MACE = register("wind_mace", WindMaceItem::new, new Item.Settings()
+	public static final Item WIND_MACE = register("wind_mace", Item::new, new Item.Settings()
 		.rarity(Rarity.EPIC)
 		.maxDamage(1000)
 		.component(DataComponentTypes.TOOL, MaceItem.createToolComponent())
 		.attributeModifiers(MaceItem.createAttributeModifiers())
 		.enchantable(15)
 		.component(DataComponentTypes.WEAPON, new WeaponComponent(1)));
-	public static final Item WATER_TRIDENT = register("water_trident", WaterTridentItem::new, new Item.Settings()
+	public static final Item WATER_TRIDENT = register("water_trident", Item::new, new Item.Settings()
 		.rarity(Rarity.EPIC)
 		.maxDamage(1000)
 		.attributeModifiers(TridentItem.createAttributeModifiers())
 		.component(DataComponentTypes.TOOL, TridentItem.createToolComponent())
 		.enchantable(1)
 		.component(DataComponentTypes.WEAPON, new WeaponComponent(1)));
-	public static final Item LIGHTNING_BOW = register("lightning_bow", LightningBowItem::new, new Item.Settings().rarity(Rarity.EPIC).maxDamage(1000).enchantable(1));
+	public static final Item LIGHTNING_BOW = register("lightning_bow", Item::new, new Item.Settings().rarity(Rarity.EPIC).maxDamage(1000).enchantable(1));
 
 	public static final Item EARTH_HELMET = earthArmor("earth_helmet", EquipmentType.HELMET);
 	public static final Item EARTH_CHESTPLATE = earthArmor("earth_chestplate", EquipmentType.CHESTPLATE);
@@ -111,17 +110,9 @@ public final class ModItems {
 	}
 
 	/** The element a held weapon belongs to, or null if it is not an elemental weapon. */
-	public static Element weaponElement(Item item) {
-		if (item == FIRE_SWORD) {
-			return Element.FIRE;
-		} else if (item == WIND_MACE) {
-			return Element.WIND;
-		} else if (item == WATER_TRIDENT) {
-			return Element.WATER;
-		} else if (item == LIGHTNING_BOW) {
-			return Element.LIGHTNING;
-		}
-		return null;
+	public static Element weaponElement(ItemStack stack) {
+		ElementalGear gear = ElementalGear.of(stack);
+		return gear != null && gear.isWeapon() ? gear.element() : null;
 	}
 
 	public static Item potionFor(Element element) {

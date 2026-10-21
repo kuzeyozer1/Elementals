@@ -1,7 +1,6 @@
 package com.kuzey.elementals.mixin;
 
-import com.kuzey.elementals.item.WaterTridentItem;
-import com.kuzey.elementals.registry.ModItems;
+import com.kuzey.elementals.item.ElementalGear;
 import net.minecraft.entity.projectile.TridentEntity;
 import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class TridentEntityMixin {
 	@Inject(method = "getLoyalty", at = @At("RETURN"), cancellable = true)
 	private void elementals$builtInLoyalty(ItemStack stack, CallbackInfoReturnable<Byte> cir) {
-		if (stack.isOf(ModItems.WATER_TRIDENT) && cir.getReturnValueB() < WaterTridentItem.LOYALTY) {
-			cir.setReturnValue((byte) WaterTridentItem.LOYALTY);
+		if (ElementalGear.WATER_TRIDENT.is(stack) && cir.getReturnValueB() < ElementalGear.LOYALTY) {
+			cir.setReturnValue((byte) ElementalGear.LOYALTY);
 		}
 	}
 }

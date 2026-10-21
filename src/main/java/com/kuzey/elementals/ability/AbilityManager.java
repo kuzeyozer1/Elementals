@@ -2,6 +2,7 @@ package com.kuzey.elementals.ability;
 
 import com.kuzey.elementals.Element;
 import com.kuzey.elementals.Elementals;
+import com.kuzey.elementals.item.ElementalGear;
 import com.kuzey.elementals.network.AbilityStatePayload;
 import com.kuzey.elementals.registry.ModItems;
 import java.util.ArrayList;
@@ -28,7 +29,6 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.entity.projectile.TridentEntity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.MinecraftServer;
@@ -81,7 +81,7 @@ public final class AbilityManager {
 	// ---------------------------------------------------------------- commands
 
 	public static void weaponAbility(ServerPlayerEntity player, int ability) {
-		Element element = ModItems.weaponElement(player.getMainHandStack().getItem());
+		Element element = ModItems.weaponElement(player.getMainHandStack());
 		if (element == null) {
 			fail(player, "Hold the Fire Sword, Wind Mace, Water Trident or Lightning Bow in your main hand.");
 			return;
@@ -133,7 +133,7 @@ public final class AbilityManager {
 	}
 
 	public static void weaponPotionAbility(ServerPlayerEntity player) {
-		Element element = ModItems.weaponElement(player.getMainHandStack().getItem());
+		Element element = ModItems.weaponElement(player.getMainHandStack());
 		if (element == null) {
 			fail(player, "Hold the Fire Sword, Wind Mace, Water Trident or Lightning Bow in your main hand.");
 			return;
@@ -283,10 +283,10 @@ public final class AbilityManager {
 	// ---------------------------------------------------------------- helpers
 
 	public static boolean hasFullEarthArmor(LivingEntity entity) {
-		return entity.getEquippedStack(EquipmentSlot.HEAD).isOf(ModItems.EARTH_HELMET)
-			&& entity.getEquippedStack(EquipmentSlot.CHEST).isOf(ModItems.EARTH_CHESTPLATE)
-			&& entity.getEquippedStack(EquipmentSlot.LEGS).isOf(ModItems.EARTH_LEGGINGS)
-			&& entity.getEquippedStack(EquipmentSlot.FEET).isOf(ModItems.EARTH_BOOTS);
+		return ElementalGear.EARTH_HELMET.is(entity.getEquippedStack(EquipmentSlot.HEAD))
+			&& ElementalGear.EARTH_CHESTPLATE.is(entity.getEquippedStack(EquipmentSlot.CHEST))
+			&& ElementalGear.EARTH_LEGGINGS.is(entity.getEquippedStack(EquipmentSlot.LEGS))
+			&& ElementalGear.EARTH_BOOTS.is(entity.getEquippedStack(EquipmentSlot.FEET));
 	}
 
 	/** Repairs 25% of each armor piece's max durability. */
@@ -378,10 +378,11 @@ public final class AbilityManager {
 
 		PlayerAbilityData data = data(player);
 		long now = now(player);
-		boolean melee = source.isOf(DamageTypes.PLAYER_ATTACK) && source.getSource() == player;
-		Item held = player.getMainHandStack().getItem();
+		// A mace hit while falling is a mace smash, not a plain player attack.
+		boolean melee = (source.isOf(DamageTypes.PLAYER_ATTACK) || source.isOf(DamageTypes.MACE_SMASH)) && source.getSource() == player;
+		ElementalGear held = ElementalGear.of(player.getMainHandStack());
 
-		if (melee && held == ModItems.FIRE_SWORD) {
+		if (melee && held == ElementalGear.FIRE_SWORD) {
 			if (data.fireDamageActive) {
 				data.fireDamageStacks = Math.min(data.fireDamageStacks + 1, 10);
 				amount += data.fireDamageStacks * 2;
@@ -392,7 +393,7 @@ public final class AbilityManager {
 			}
 		}
 
-		if (melee && held == ModItems.WIND_MACE && (data.maceHighlight || data.maceBonus)) {
+		if (melee && held == ElementalGear.WIND_MACE && (data.maceHighlight || data.maceBonus)) {
 			if (data.maceBonus) {
 				amount += 3.0F;
 			}
@@ -401,8 +402,8 @@ public final class AbilityManager {
 			syncState(player);
 		}
 
-		boolean thrownTrident = source.getSource() instanceof TridentEntity trident && trident.getWeaponStack().isOf(ModItems.WATER_TRIDENT);
-		if (thrownTrident || (melee && held == ModItems.WATER_TRIDENT)) {
+		boolean thrownTrident = source.getSource() instanceof TridentEntity trident && ElementalGear.WATER_TRIDENT.is(trident.getWeaponStack());
+		if (thrownTrident || (melee && held == ElementalGear.WATER_TRIDENT)) {
 			if (now < data.tridentPowerUntil) {
 				amount = Math.max(amount, 15.0F);
 			}
@@ -412,7 +413,7 @@ public final class AbilityManager {
 			}
 		} else if (source.getSource() instanceof PersistentProjectileEntity arrow
 			&& arrow.getWeaponStack() != null
-			&& arrow.getWeaponStack().isOf(ModItems.LIGHTNING_BOW)) {
+			&& ElementalGear.LIGHTNING_BOW.is(arrow.getWeaponStack())) {
 			amount += 2.0F;
 			if (now < data.bowDamageUntil) {
 				amount += 4.0F;
