@@ -12,6 +12,11 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class LivingEntityMixin {
 	@ModifyVariable(method = "damage", at = @At("HEAD"), argsOnly = true)
 	private float elementals$modifyDamage(float amount, ServerWorld world, DamageSource source) {
-		return AbilityManager.modifyDamage((LivingEntity) (Object) this, source, amount);
+		return AbilityManager.onDamage((LivingEntity) (Object) this, source, amount);
+	}
+
+	@ModifyVariable(method = "applyDamage", at = @At("HEAD"), argsOnly = true)
+	private float elementals$pendingBonus(float amount, ServerWorld world, DamageSource source) {
+		return AbilityManager.applyPendingBonus((LivingEntity) (Object) this, source, amount);
 	}
 }

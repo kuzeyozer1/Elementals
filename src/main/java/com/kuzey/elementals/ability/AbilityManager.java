@@ -53,6 +53,13 @@ public final class AbilityManager {
 	private record PendingStrike(LivingEntity target, ServerPlayerEntity attacker, float damage) {
 	}
 
+	/** The hit LivingEntityMixin already handled, so allowDamage does not handle it twice. */
+	private static DamageSource handledSource;
+	/** A hit that skipped LivingEntityMixin, waiting for applyDamage to add its bonus. */
+	private static DamageSource pendingSource;
+	private static LivingEntity pendingTarget;
+	private static float pendingBonus;
+
 	private AbilityManager() {
 	}
 
@@ -351,7 +358,33 @@ public final class AbilityManager {
 
 	// ---------------------------------------------------------------- events
 
+	/** Called from LivingEntityMixin at the start of vanilla damage handling. */
+	public static float onDamage(LivingEntity target, DamageSource source, float amount) {
+		handledSource = source;
+		return modifyDamage(target, source, amount);
+	}
+
+	/** Called from the applyDamage mixins: adds the bonus of a hit that skipped vanilla damage handling. */
+	public static float applyPendingBonus(LivingEntity target, DamageSource source, float amount) {
+		if (pendingSource != source || pendingTarget != target) {
+			return amount;
+		}
+		pendingSource = null;
+		pendingTarget = null;
+		// A hit fully blocked by a shield gets no bonus, as in vanilla damage handling.
+		return amount > 0.0F ? Math.max(0.0F, amount + pendingBonus) : amount;
+	}
+
 	private static boolean allowDamage(LivingEntity entity, DamageSource source, float amount) {
+		if (source == handledSource) {
+			handledSource = null;
+		} else {
+			// Some entities run their own copy of the damage code (VexBot's bots, for example), so the
+			// LivingEntityMixin hook never saw this hit: handle it here, and add its bonus in applyDamage.
+			pendingBonus = modifyDamage(entity, source, amount) - amount;
+			pendingSource = source;
+			pendingTarget = entity;
+		}
 		if (!(entity instanceof ServerPlayerEntity player) || source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
 			return true;
 		}
@@ -367,7 +400,7 @@ public final class AbilityManager {
 		return true;
 	}
 
-	/** Called from LivingEntityMixin before any damage is applied, to adjust the amount. */
+	/** Adjusts the damage of a hit before it is applied, and runs the ability effects of the hit. */
 	public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
 		if (target instanceof ServerPlayerEntity hurtPlayer && source.getAttacker() != null && source.getAttacker() != hurtPlayer) {
 			onPlayerHit(hurtPlayer);
