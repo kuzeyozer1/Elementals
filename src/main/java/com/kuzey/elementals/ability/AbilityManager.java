@@ -3,7 +3,7 @@ package com.kuzey.elementals.ability;
 import com.kuzey.elementals.Element;
 import com.kuzey.elementals.Elementals;
 import com.kuzey.elementals.item.ElementalGear;
-import com.kuzey.elementals.network.AbilityStatePayload;
+import com.kuzey.elementals.network.MaceHighlightPayload;
 import com.kuzey.elementals.registry.ModItems;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,6 +41,7 @@ import net.minecraft.util.Identifier;
 
 public final class AbilityManager {
 	public static final int ABILITY_COOLDOWN = 20 * 20;
+	public static final int MACE_HIGHLIGHT_TICKS = 30 * 20;
 	public static final int POTION_COOLDOWN = 40 * 20;
 
 	private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -60,12 +61,9 @@ public final class AbilityManager {
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, s) -> DATA.remove(handler.player.getUuid()));
 		ServerPlayerEvents.JOIN.register(player -> {
 			ElementHelper.sync(player);
-			syncState(player);
+			ServerPlayNetworking.send(player, MaceHighlightPayload.NONE);
 		});
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
-			ElementHelper.sync(newPlayer);
-			syncState(newPlayer);
-		});
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> ElementHelper.sync(newPlayer));
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(AbilityManager::allowDamage);
 	}
 
@@ -106,8 +104,7 @@ public final class AbilityManager {
 				if (ability == 1) {
 					launch(player, 25);
 				} else {
-					data.maceHighlight = true;
-					syncState(player);
+					data.maceHighlightUntil = now + MACE_HIGHLIGHT_TICKS;
 				}
 			}
 			case WATER -> {
@@ -158,9 +155,8 @@ public final class AbilityManager {
 			}
 			case WIND -> {
 				launch(player, 30);
-				data.maceHighlight = true;
+				data.maceHighlightUntil = now + MACE_HIGHLIGHT_TICKS;
 				data.maceBonus = true;
-				syncState(player);
 			}
 			case WATER -> {
 				data.tridentStrikes = 3;
@@ -254,7 +250,7 @@ public final class AbilityManager {
 	private static String describe(Element element, int ability) {
 		return switch (element) {
 			case FIRE -> ability == 1 ? "damage stacking active until you get hit" : "armor shredding active until you get hit";
-			case WIND -> ability == 1 ? "launched!" : "highlighting players until your next mace hit";
+			case WIND -> ability == 1 ? "launched!" : "highlighting players for 30 seconds";
 			case WATER -> ability == 1 ? "your next 3 thrown hits strike lightning" : "15 damage for 5 seconds";
 			case LIGHTNING -> ability == 1 ? "+4 damage for 5 seconds" : "lightning arrows for 10 seconds";
 			case EARTH -> ability == 1 ? "armor repaired" : "damage heals you for 3 seconds";
@@ -334,9 +330,28 @@ public final class AbilityManager {
 		return 10.0;
 	}
 
-	public static void syncState(ServerPlayerEntity player) {
-		PlayerAbilityData data = data(player);
-		ServerPlayNetworking.send(player, new AbilityStatePayload(data.maceHighlight, data.maceBonus));
+	/** Sends the Wind Mace highlight colors while the highlight lasts, and an empty list once when it ends. */
+	private static void updateMaceHighlight(ServerPlayerEntity player, PlayerAbilityData data, long now) {
+		if (now < data.maceHighlightUntil) {
+			if (now % 2 != 0) {
+				return;
+			}
+			List<Integer> ids = new ArrayList<>();
+			List<Integer> colors = new ArrayList<>();
+			for (ServerPlayerEntity target : player.getServerWorld().getPlayers()) {
+				if (target != player && target.isAlive() && !target.isSpectator()
+					&& target.squaredDistanceTo(player) <= MaceHighlightColors.RANGE * MaceHighlightColors.RANGE) {
+					ids.add(target.getId());
+					colors.add(MaceHighlightColors.colorFor(player, target, data.maceBonus));
+				}
+			}
+			ServerPlayNetworking.send(player, new MaceHighlightPayload(ids, colors));
+			data.maceHighlightShown = true;
+		} else if (data.maceHighlightShown) {
+			data.maceHighlightShown = false;
+			ServerPlayNetworking.send(player, MaceHighlightPayload.NONE);
+			player.sendMessage(Text.literal("Wind Mace: highlight ended.").formatted(Formatting.WHITE), true);
+		}
 	}
 
 	private static void strike(ServerWorld world, LivingEntity target) {
@@ -391,13 +406,10 @@ public final class AbilityManager {
 			}
 		}
 
-		if (melee && held == ElementalGear.WIND_MACE && (data.maceHighlight || data.maceBonus)) {
-			if (data.maceBonus) {
-				amount += 3.0F;
-			}
-			data.maceHighlight = false;
+		if (melee && held == ElementalGear.WIND_MACE && data.maceBonus) {
+			// The potion ability's +3 is used up by the next mace hit; the highlight itself lasts 30 seconds.
+			amount += 3.0F;
 			data.maceBonus = false;
-			syncState(player);
 		}
 
 		boolean thrownTrident = source.getSource() instanceof TridentEntity trident && ElementalGear.WATER_TRIDENT.is(trident.getWeaponStack());
@@ -456,6 +468,7 @@ public final class AbilityManager {
 				continue;
 			}
 			long now = now(player);
+			updateMaceHighlight(player, data, now);
 			if (data.noFall) {
 				// The launch only protects the fall that follows it: clear it once the player has been airborne and landed.
 				boolean grounded = player.isOnGround() || player.isTouchingWater() || player.isClimbing();

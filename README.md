@@ -2,7 +2,7 @@
 
 A Fabric mod for Minecraft **1.21.1** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
 
-Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-3.0.0.jar`.
+Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-3.5.0.jar`.
 
 ## Elements and the element slot
 
@@ -33,7 +33,7 @@ The Fire Sword, Wind Mace, Water Trident, Lightning Bow and Earth Armor are real
 Abilities 1 and 2 have a 20 second cooldown and potion abilities 40 seconds, starting when you use them.
 
 - **Fire Sword**: 12 damage, built-in Fire Aspect II. 1: +2 damage per hit (up to +20) until you get hit. 2: +2 armor durability damage per hit (up to +20) until you get hit. Potion: both, plus Strength III for 1 minute.
-- **Wind Mace**: a mace with built-in Density V and Wind Burst II. 1: launch 25 blocks up with no fall damage. 2: outlines other players, only for you, based on a mace hit from your current fall: red = one-hit kill, green = only damage, black = breaks all their armor, brown = both. Ends when you hit someone with the mace. Potion: launch 30 blocks, ability 2, and +3 damage until your next mace hit.
+- **Wind Mace**: a mace with built-in Density V and Wind Burst II. 1: launch 25 blocks up with no fall damage. 2: outlines other players, only for you, based on a mace hit from your current fall: red = one-hit kill, green = only damage, black = breaks all their armor, brown = both (worked out by the server from their exact health, absorption, armor, protection, Resistance and totems). Lasts 30 seconds. Potion: launch 30 blocks, ability 2, and +3 damage until your next mace hit.
 - **Water Trident**: a normal trident with built-in Loyalty III. 1: your next 3 thrown hits strike lightning for 3.5 hearts. 2: 15 damage for 5 seconds (melee and thrown). Potion: both, plus lightning for 4 hearts on every entity within 20 blocks.
 - **Lightning Bow**: needs no arrows, always shoots plain arrows, 2 more damage than a Power V bow. 1: +4 damage for 5 seconds. 2: hits strike lightning for 4 hearts for 10 seconds. Potion: both, plus 5 extra armor durability damage per hit for 7 seconds.
 - **Earth Armor**: 5/10/8/5 armor (28 total, 2 more per piece than netherite), netherite toughness and knockback resistance. 1: repairs 25% of each piece's durability. 2: damage heals you instead for 3 seconds. Potion: full heal, 25% repair and 2 extra hearts for 30 seconds.
