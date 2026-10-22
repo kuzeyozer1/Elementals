@@ -1,11 +1,13 @@
 import { CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, ItemStack, system, world } from "@minecraft/server";
 import { armorAbility, armorPotionAbility, weaponAbility, weaponPotionAbility } from "./abilities.js";
 import { ELEMENT_COLORS, ELEMENT_NAMES, ELEMENTS, ITEMS, NS, potionId } from "./constants.js";
+import { BOOKS, giveBook } from "./books.js";
 import { allCooldownKeys, data, getElement, now, setElement, tell } from "./state.js";
 
 /**
  * /elementals ability weapon1|weapon2|weaponpotion|armor1|armor2|armorpotion [activate]
  * /elementals drain
+ * /elementals book guide|pvp
  * /elementals function resetcooldown|activatecooldown|giveall [player]
  * /elementals function changepotion <element> [player]          (function commands: operators only)
  */
@@ -26,7 +28,7 @@ function give(player, itemId) {
   else player.dimension.spawnItem(stack, player.location);
 }
 
-function drain(player) {
+export function drain(player) {
   const element = getElement(player);
   if (!element) {
     tell(player, "§cYour element slot is already empty.");
@@ -61,6 +63,13 @@ function run(origin, action, option, arg, targets) {
     const ability = ABILITIES[option];
     if (!ability) return { status: CustomCommandStatus.Failure, message: "Use: /elementals ability weapon1|weapon2|weaponpotion|armor1|armor2|armorpotion" };
     system.run(() => ability(senderPlayer));
+    return { status: CustomCommandStatus.Success };
+  }
+
+  if (action === "book") {
+    if (!senderPlayer) return { status: CustomCommandStatus.Failure, message: "Only players can get a book." };
+    if (!BOOKS[option]) return { status: CustomCommandStatus.Failure, message: "Use: /elementals book guide|pvp" };
+    system.run(() => giveBook(senderPlayer, BOOKS[option]));
     return { status: CustomCommandStatus.Success };
   }
 
@@ -109,8 +118,8 @@ function run(origin, action, option, arg, targets) {
 
 export function registerCommands(startup) {
   const registry = startup.customCommandRegistry;
-  registry.registerEnum(`${NS}:action`, ["ability", "drain", "function"]);
-  registry.registerEnum(`${NS}:option`, [...Object.keys(ABILITIES), ...FUNCTIONS]);
+  registry.registerEnum(`${NS}:action`, ["ability", "drain", "book", "function"]);
+  registry.registerEnum(`${NS}:option`, [...Object.keys(ABILITIES), ...FUNCTIONS, ...Object.keys(BOOKS)]);
   registry.registerCommand(
     {
       name: `${NS}:elementals`,

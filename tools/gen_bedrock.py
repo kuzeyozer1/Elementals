@@ -25,9 +25,10 @@ BP = ROOT / "bedrock/Elementals_BP"
 RP = ROOT / "bedrock/Elementals_RP"
 SAMPLES = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 NS = "elementals"
-VERSION = [3, 5, 0]
+VERSION = [3, 6, 0]
 MIN_ENGINE = [1, 21, 100]
 SCRIPT_API = "2.10.0"
+SCRIPT_UI_API = "2.0.0"
 FORMAT_BLOCK = "1.21.100"
 FORMAT_ITEM = "1.21.100"
 ELEMENTS = ["fire", "wind", "water", "lightning", "earth"]
@@ -62,7 +63,7 @@ def manifests():
     write(BP / "manifest.json", {
         "format_version": 2,
         "header": {
-            "name": "Elementals 3.5",
+            "name": "Elementals 3.6",
             "description": "Five elements: potions, weapons, temples with bosses, the Aether and the Lightning Dimension.",
             "uuid": uid("bp"),
             "version": VERSION,
@@ -74,13 +75,14 @@ def manifests():
         ],
         "dependencies": [
             {"module_name": "@minecraft/server", "version": SCRIPT_API},
+            {"module_name": "@minecraft/server-ui", "version": SCRIPT_UI_API},
             {"uuid": uid("rp"), "version": VERSION},
         ],
     })
     write(RP / "manifest.json", {
         "format_version": 2,
         "header": {
-            "name": "Elementals 3.5 Resources",
+            "name": "Elementals 3.6 Resources",
             "description": "Textures, models and sounds for Elementals.",
             "uuid": uid("rp"),
             "version": VERSION,
@@ -378,6 +380,11 @@ def items():
         }, category="equipment", group=f"minecraft:itemGroup.name.{piece}")
     item("flint_and_copper", {"minecraft:max_stack_size": 1, "minecraft:durability": {"max_durability": 64}}, category="equipment")
     item("temple_compass", {"minecraft:max_stack_size": 1}, texture=item_texture("temple_compass", compass_icon()), category="equipment")
+    # The books open as forms when used (scripts/books.js).
+    for book in ["guide_book", "pvp_book"]:
+        item(book, {"minecraft:max_stack_size": 1, "minecraft:glint": True,
+                    "minecraft:use_modifiers": {"use_duration": 0.05, "movement_modifier": 1.0},
+                    "minecraft:cooldown": {"category": f"{NS}:book", "duration": 0.5}}, texture="book_written")
 
     write(RP / "textures/item_texture.json", {"resource_pack_name": "elementals", "texture_name": "atlas.items", "texture_data": item_textures})
 
@@ -629,7 +636,7 @@ def worldgen():
         "description": {"identifier": f"{NS}:elemental_ore_rule", "places_feature": f"{NS}:elemental_ore_feature"},
         "conditions": {"placement_pass": "underground_pass",
                        "minecraft:biome_filter": [{"test": "has_biome_tag", "operator": "==", "value": "overworld"}]},
-        "distribution": {"iterations": 4, "coordinate_eval_order": "zyx",
+        "distribution": {"iterations": 12, "coordinate_eval_order": "zyx",
                          "x": {"distribution": "uniform", "extent": [0, 16]},
                          "y": {"distribution": "triangle", "extent": [-64, 16]},
                          "z": {"distribution": "uniform", "extent": [0, 16]}}}})
