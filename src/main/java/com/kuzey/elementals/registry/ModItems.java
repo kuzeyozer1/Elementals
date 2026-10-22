@@ -94,6 +94,9 @@ public final class ModItems {
 
 	public static final Item FLINT_AND_COPPER = register("flint_and_copper", FlintAndCopperItem::new, new Item.Settings().maxDamage(64));
 	public static final Item TEMPLE_COMPASS = register("temple_compass", TempleCompassItem::new, new Item.Settings().maxCount(1));
+	// Turn into written books in a player's inventory (see GuideBooks).
+	public static final Item GUIDE_BOOK = register("guide_book", Item::new, new Item.Settings().maxCount(16));
+	public static final Item PVP_BOOK = register("pvp_book", Item::new, new Item.Settings().maxCount(16));
 
 	public static final Item CLOUD_SHEEP_SPAWN_EGG = spawnEgg("cloud_sheep", ModEntities.CLOUD_SHEEP);
 	public static final Item SKY_GLIDER_SPAWN_EGG = spawnEgg("sky_glider", ModEntities.SKY_GLIDER);

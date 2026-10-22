@@ -2,7 +2,7 @@
 
 A Fabric mod for Minecraft **1.21.11** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
 
-Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 21, Gradle 9.2 through the wrapper); the jar is written to `build/libs/elementals-3.5.0.jar`.
+Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 21, Gradle 9.2 through the wrapper); the jar is written to `build/libs/elementals-3.6.0.jar`.
 
 The Minecraft 1.21.1 version of the mod is on the `claude/elementals-mod` branch.
 
@@ -16,6 +16,15 @@ The Fire Sword, Wind Mace, Water Trident, Lightning Bow and Earth Armor are real
 
 `/give @s elementals:wind_mace` (and the other gear ids), the recipes and gear from older versions still work: those items turn into the vanilla-based gear as soon as they are in a player's inventory, keeping their durability, enchantments and name.
 
+## Books
+
+Both books are vanilla written books.
+
+- **Guide Book** (interactive): every player gets one on their first join. A clickable table of contents, a link back to it at the top of every page, hover tips on boss names and contents entries, and buttons that run the ability commands.
+- **PvP Book** (plain text): how to fight with each weapon, the Wind Mace outline colors, counters and tips.
+
+Books from older versions are updated to the current text when they are in a player's inventory.
+
 ## Commands
 
 | Command | Who | Effect |
@@ -27,6 +36,7 @@ The Fire Sword, Wind Mace, Water Trident, Lightning Bow and Earth Armor are real
 | `/elementals ability armor2 [activate]` | Everyone | Earth Armor ability 2 |
 | `/elementals ability armorpotion [activate]` | Everyone | Earth Armor potion ability; needs the Earth Potion |
 | `/elementals drain` | Everyone | Empties your element slot and gives the potion back |
+| `/elementals book guide\|pvp` | Everyone | Gives the Guide Book or the PvP Book |
 | `/elementals function resetcooldown [player]` | Operators | Sets every cooldown to 0 |
 | `/elementals function activatecooldown [player]` | Operators | Starts every cooldown |
 | `/elementals function changepotion <element> [player]` | Operators | Sets the element directly |
@@ -44,7 +54,7 @@ Your own lightning never hurts you.
 
 ## World
 
-- **Elemental Ore**: in the Overworld, the Aether and the Lightning Dimension, as rare as diamond.
+- **Elemental Ore**: in the Overworld (y -64 to 16, most common around y -24, about as common as diamond, and it shows on cave walls), the Aether and the Lightning Dimension.
 - **Temples** (each boss spawns once, when a player comes near, with a boss bar). Bosses have 300 health (150 hearts), stay at their temple, heal while nobody fights them, and at half health become enraged: faster attacks and helper mobs.
 
   | Temple | Location | Boss | Drop |
@@ -71,6 +81,8 @@ Your own lightning never hurts you.
 | Element potion | Element block surrounded by 8 Elemental Ore |
 | Element ore ×9 | 1 element block (and 9 ore back into a block) |
 | Temple Compass | 1 Elemental Ore |
+| Guide Book | 1 Book + 1 Stick |
+| PvP Book | 1 Book + 1 Elemental Ore |
 | Flint and Copper (64 uses) | 1 Flint + 1 Copper Ingot |
 | Planks, polished stone, bricks | Skyroot Log → 4 planks; 2×2 Holystone/Storm Stone → polished; 2×2 polished → bricks |
 | Sky Glass / Fulgurite Glass | 8 Glass around a Sky Crystal / smelt Storm Sand |
