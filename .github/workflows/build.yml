@@ -7,6 +7,9 @@ on:
       - "arenas/**"
       - "tools/gen_arenas.py"
       - ".github/workflows/arenas.yml"
+      - "songs/**"
+      - "tools/gen_songs.py"
+      - ".github/workflows/songs.yml"
   pull_request:
   workflow_dispatch:
 
