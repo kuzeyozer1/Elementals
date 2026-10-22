@@ -19,10 +19,11 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "arenas"
 DATA_VERSION = 3955  # Minecraft 1.21.1
 
-R = 22          # radius of the fighting floor
-SIZE = 2 * (R + 6) + 1
+R = 32          # radius of the fighting floor
+SIZE = 2 * (R + 7) + 1
 C = SIZE // 2   # center
-HEIGHT = 16
+HEIGHT = 40
+WALL_TOP = 12
 
 
 def hash01(x, z, salt):
@@ -84,183 +85,240 @@ def pillar_spots(radius, count=8, offset=0.0):
 
 
 def spawn_pads(arena, block, marker):
-    """Two 3x3 spawn pads facing each other, with a marker in the middle."""
-    for sz in (C - R + 3, C + R - 3):
+    """Two 3x3 spawn pads facing each other near the north and south walls, with a marker in the middle."""
+    for sz in (C - R + 4, C + R - 4):
         arena.box(C - 1, 1, sz - 1, C + 1, 1, sz + 1, block)
         arena.set(C, 1, sz, marker)
 
 
-def shell(arena, base, wall, trim, window, wall_top=6):
-    """Foundation, wall ring with windows and a trim band; arena-specific floors go on y=1."""
-    arena.disc(0, R + 5, base)
-    for y in range(1, wall_top + 1):
-        arena.ring(y, R + 1, R + 2, lambda x, z, y=y: window if 3 <= y <= 4 and int((angle(x, z) + math.pi) / (2 * math.pi) * 48) % 4 == 1 else wall)
-    arena.ring(wall_top + 1, R + 1, R + 2, trim)
-    # Two gates, opposite each other, on the east and west sides.
-    for gx in (C - R - 2, C - R - 1, C + R + 1, C + R + 2):
-        arena.box(gx, 1, C - 1, gx, 3, C + 1, "minecraft:air")
+def segment(x, z, count):
+    """Which of `count` equal angular segments around the center (x, z) is in."""
+    return int((angle(x, z) + math.pi) / (2 * math.pi) * count) % count
+
+
+def shell(arena, base, wall, trim, window, tower, tower_top):
+    """Foundation, a 3 thick wall with two rows of windows, a walkway with battlements, eight towers and two gates."""
+    arena.disc(0, R + 6, base)
+    for y in range(1, WALL_TOP):
+        windows = y in (4, 5, 8, 9)
+        arena.ring(y, R + 1, R + 3, lambda x, z, windows=windows: window if windows and segment(x, z, 64) % 4 == 1 else wall)
+    arena.ring(WALL_TOP, R + 1, R + 3, trim)
+    arena.ring(WALL_TOP + 1, R + 3, R + 3, lambda x, z: trim if segment(x, z, 96) % 2 == 0 else "minecraft:air")
+    # Towers: 5x5, four blocks above the walkway, with battlements.
+    for tx, tz in pillar_spots(R + 2, 8, math.pi / 8):
+        arena.box(tx - 2, 1, tz - 2, tx + 2, WALL_TOP + 4, tz + 2, tower)
+        arena.box(tx - 1, WALL_TOP + 1, tz - 1, tx + 1, WALL_TOP + 4, tz + 1, "minecraft:air")
+        arena.box(tx - 1, WALL_TOP + 1, tz - 1, tx + 1, WALL_TOP + 1, tz + 1, trim)
+        for dx, dz in ((-2, -2), (2, -2), (-2, 2), (2, 2), (0, -2), (0, 2), (-2, 0), (2, 0)):
+            arena.set(tx + dx, WALL_TOP + 5, tz + dz, trim)
+        arena.set(tx, WALL_TOP + 2, tz, tower_top)
+    # Gates, 5 wide and 5 tall, on the east and west sides.
+    for gx in list(range(C - R - 3, C - R)) + list(range(C + R + 1, C + R + 4)):
+        arena.box(gx, 1, C - 2, gx, 5, C + 2, "minecraft:air")
+
+
+def blob(arena, cx, cy, cz, rx, ry, rz, block, only_air=False):
+    """An ellipsoid of blocks; `block` may be a function of (x, y, z)."""
+    for x in range(int(cx - rx), int(cx + rx) + 1):
+        for y in range(int(cy - ry), int(cy + ry) + 1):
+            for z in range(int(cz - rz), int(cz + rz) + 1):
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2 <= 1.0:
+                    if only_air and arena.get(x, y, z) != "minecraft:air":
+                        continue
+                    arena.set(x, y, z, block(x, y, z) if callable(block) else block)
 
 
 # ---------------------------------------------------------------- the five arenas
 
 def fire():
-    a = Arena("Fire Arena", "Elementals Fire Arena: blackstone and nether brick, a lava moat behind the walls, shroomlight lights.")
-    shell(a, "minecraft:blackstone", "minecraft:nether_bricks", "minecraft:red_nether_bricks", "minecraft:red_stained_glass")
-    # Floor: blackstone bricks with red nether brick rings and an ember emblem in the middle.
+    a = Arena("Fire Arena", "Elementals Fire Arena: a volcano with a lava crater and smoke, blackstone and nether brick walls, a lava moat outside.")
+    shell(a, "minecraft:blackstone", "minecraft:nether_bricks", "minecraft:red_nether_bricks", "minecraft:red_stained_glass",
+          "minecraft:polished_blackstone_bricks", "minecraft:shroomlight")
     def floor(x, z):
         d = dist(x, z)
-        if d < 3.5:
-            return "minecraft:shroomlight" if d < 1 else "minecraft:red_nether_bricks"
-        if abs(d - 9) < 0.5 or abs(d - 16) < 0.5:
+        if abs(d - 14) < 0.5 or abs(d - 24) < 0.5:
             return "minecraft:red_nether_bricks"
-        if hash01(x, z, 1) < 0.04:
+        if hash01(x, z, 1) < 0.03:
             return "minecraft:shroomlight"
         return "minecraft:polished_blackstone_bricks" if hash01(x, z, 2) < 0.8 else "minecraft:cracked_polished_blackstone_bricks"
     a.disc(1, R, floor)
-    # Lava moat outside the wall, held in by a blackstone rim.
-    a.ring(1, R + 3, R + 4, "minecraft:lava")
-    a.ring(1, R + 5, R + 5, "minecraft:polished_blackstone")
-    a.ring(2, R + 5, R + 5, "minecraft:polished_blackstone_wall")
-    # Bridges over the moat at the gates.
-    for gx in list(range(C - R - 5, C - R - 2)) + list(range(C + R + 3, C + R + 6)):
-        a.box(gx, 1, C - 1, gx, 1, C + 1, "minecraft:polished_blackstone_bricks")
-        a.box(gx, 2, C - 1, gx, 3, C + 1, "minecraft:air")
-    # Basalt pillars with fire on top (on netherrack, so it burns forever).
-    for x, z in pillar_spots(R + 1.5, 8, math.pi / 8):
-        a.column(x, z, 1, 9, "minecraft:basalt[axis=y]")
-        a.set(x, 10, z, "minecraft:netherrack")
-        a.set(x, 11, z, "minecraft:fire[age=0,east=false,north=false,south=false,up=false,west=false]")
-    # Cover: four low blackstone walls around the middle.
-    for dx, dz in ((0, -11), (0, 11), (-11, 0), (11, 0)):
-        horizontal = dz != 0
-        for i in range(-2, 3):
-            x, z = (C + dx + i, C + dz) if horizontal else (C + dx, C + dz + i)
-            a.column(x, z, 2, 3 if abs(i) < 2 else 2, "minecraft:polished_blackstone_bricks")
-        a.set(C + dx, 4, C + dz, "minecraft:lantern[hanging=false,waterlogged=false]")
-    spawn_pads(a, "minecraft:red_nether_bricks", "minecraft:magma_block")
+    # Lava moat outside the wall, held in by a blackstone rim, with bridges at the gates.
+    a.ring(1, R + 4, R + 5, "minecraft:lava")
+    a.ring(1, R + 6, R + 6, "minecraft:polished_blackstone")
+    a.ring(2, R + 6, R + 6, "minecraft:polished_blackstone_wall")
+    for gx in list(range(C - R - 6, C - R - 3)) + list(range(C + R + 4, C + R + 7)):
+        a.box(gx, 1, C - 2, gx, 1, C + 2, "minecraft:polished_blackstone_bricks")
+        a.box(gx, 2, C - 2, gx, 5, C + 2, "minecraft:air")
+    # The volcano: a basalt and blackstone cone, a lava crater on top, smoke from signal fires.
+    peak = 17
+    for x in range(C - 12, C + 13):
+        for z in range(C - 12, C + 13):
+            d = dist(x, z)
+            if d > 11.5:
+                continue
+            top = peak if d < 4.5 else 1 + round((peak - 1) * (1 - ((d - 4.5) / 7) ** 1.2))
+            for y in range(1, top + 1):
+                n = hash01(x * 7 + y, z, 11)
+                block = "minecraft:basalt[axis=y]" if n < 0.45 else "minecraft:blackstone" if n < 0.85 else "minecraft:red_nether_bricks"
+                if y == top and hash01(x, z, 12) < 0.15:
+                    block = "minecraft:shroomlight"
+                a.set(x, y, z, block)
+            if d < 3.2:
+                for y in range(peak - 2, peak + 1):
+                    a.set(x, y, z, "minecraft:air")
+                a.set(x, peak - 3, z, "minecraft:magma_block")
+                a.set(x, peak - 2, z, "minecraft:lava")
+    for dx, dz in ((4, 0), (-4, 0)):
+        a.set(C + dx, peak, C + dz, "minecraft:hay_block[axis=y]")
+        a.set(C + dx, peak + 1, C + dz, "minecraft:campfire[facing=north,lit=true,signal_fire=true,waterlogged=false]")
+    # Cover: basalt columns.
+    for k, (x, z) in enumerate(pillar_spots(20, 6, 0.4)):
+        a.box(x, 2, z, x + 1, 3 + k % 2, z + 1, "minecraft:basalt[axis=y]")
+        a.set(x, 4 + k % 2, z, "minecraft:lantern[hanging=false,waterlogged=false]")
+    spawn_pads(a, "minecraft:red_nether_bricks", "minecraft:shroomlight")
     return a
 
 
 def wind():
-    a = Arena("Wind Arena", "Elementals Wind Arena: quartz and calcite swirl, glass walls, cloud platforms to launch from with the Wind Mace.")
-    shell(a, "minecraft:calcite", "minecraft:white_stained_glass", "minecraft:quartz_bricks", "minecraft:light_blue_stained_glass", wall_top=4)
-    # Floor: a four-armed swirl of light blue on white.
+    a = Arena("Wind Arena", "Elementals Wind Arena: a glass and cloud tornado in the middle, cloud platforms to launch from, quartz and glass walls.")
+    shell(a, "minecraft:calcite", "minecraft:white_stained_glass", "minecraft:quartz_bricks", "minecraft:light_blue_stained_glass",
+          "minecraft:quartz_block", "minecraft:sea_lantern")
     def floor(x, z):
         d = dist(x, z)
-        if d < 2:
-            return "minecraft:sea_lantern"
-        swirl = (angle(x, z) * 2 / math.pi + d / 7) % 1
-        if swirl < 0.22:
+        swirl = (angle(x, z) * 2 / math.pi + d / 9) % 1
+        if swirl < 0.2:
             return "minecraft:light_blue_concrete"
-        if swirl < 0.3:
+        if swirl < 0.27:
             return "minecraft:white_concrete"
         return "minecraft:smooth_quartz" if hash01(x, z, 3) < 0.85 else "minecraft:calcite"
     a.disc(1, R, floor)
-    # Quartz pillars with end rods.
-    for x, z in pillar_spots(R + 1.5, 8):
-        a.column(x, z, 1, 9, "minecraft:quartz_pillar[axis=y]")
-        a.set(x, 10, z, "minecraft:end_rod[facing=up]")
-    # Cloud platforms high above the floor: jump points for mace smashes.
-    for k, (x, z) in enumerate(pillar_spots(12, 4, math.pi / 4)):
-        y = 9 + (k % 2) * 2
-        for dx in range(-2, 3):
-            for dz in range(-2, 3):
-                if abs(dx) + abs(dz) <= 3:
-                    a.set(x + dx, y, z + dz, "minecraft:white_wool")
+    # The tornado: three spiralling bands of cloud and glass, widening as they rise, on a calcite mound.
+    blob(a, C, 1, C, 6, 2, 6, "minecraft:calcite")
+    for y in range(2, 34):
+        radius = 2.2 + y * 0.24
+        for arm in range(3):
+            base_angle = y * 0.32 + arm * 2 * math.pi / 3
+            for step in range(-6, 7):
+                t = base_angle + step * 0.06
+                for thickness in (0, 0.9):
+                    x = round(C + (radius + thickness) * math.cos(t))
+                    z = round(C + (radius + thickness) * math.sin(t))
+                    n = hash01(x, z, y)
+                    block = "minecraft:white_wool" if n < 0.45 else "minecraft:white_stained_glass" if n < 0.8 else "minecraft:light_blue_stained_glass"
+                    a.set(x, y, z, block)
+    a.column(C, C, 2, 6, "minecraft:quartz_pillar[axis=y]")
+    a.set(C, 7, C, "minecraft:end_rod[facing=up]")
+    # Cloud platforms around the tornado to launch from.
+    for k, (x, z) in enumerate(pillar_spots(20, 6, math.pi / 6)):
+        y = 10 + (k % 3) * 3
+        blob(a, x, y, z, 3.2, 1.2, 3.2, "minecraft:white_wool")
         a.set(x, y - 1, z, "minecraft:sea_lantern")
     spawn_pads(a, "minecraft:light_blue_concrete", "minecraft:sea_lantern")
     return a
 
 
 def water():
-    a = Arena("Water Arena", "Elementals Water Arena: prismarine, sea lanterns and shallow water channels crossing the floor.")
-    shell(a, "minecraft:prismarine", "minecraft:dark_prismarine", "minecraft:prismarine_bricks", "minecraft:blue_stained_glass")
+    a = Arena("Water Arena", "Elementals Water Arena: a three-tier fountain in the middle, water channels to the walls, coral, prismarine walls.")
+    shell(a, "minecraft:prismarine", "minecraft:dark_prismarine", "minecraft:prismarine_bricks", "minecraft:blue_stained_glass",
+          "minecraft:prismarine_bricks", "minecraft:sea_lantern")
     def floor(x, z):
         d = dist(x, z)
-        if d < 2.5:
-            return "minecraft:sea_lantern"
-        if (abs(x - C) <= 1 or abs(z - C) <= 1) and 5 < d < R - 4:
+        if (abs(x - C) <= 1 or abs(z - C) <= 1) and 11 < d < R - 5:
             return "minecraft:water[level=0]"
-        if abs(d - 12) < 0.5:
+        if abs(d - 20) < 0.5:
             return "minecraft:dark_prismarine"
-        if hash01(x, z, 4) < 0.05:
+        if hash01(x, z, 4) < 0.04:
             return "minecraft:sea_lantern"
         return "minecraft:prismarine_bricks" if hash01(x, z, 5) < 0.7 else "minecraft:prismarine"
     a.disc(1, R, floor)
-    # Coral beside the channels (it stays alive while it touches water).
-    for (x, z), coral in zip(pillar_spots(9, 8, math.pi / 8), ["tube", "brain", "bubble", "fire", "horn", "tube", "brain", "bubble"]):
-        sx = x + (2 if x > C else -2 if x < C else 0)
-        sz = z + (2 if z > C else -2 if z < C else 0)
-        a.set(sx, 2, sz, f"minecraft:{coral}_coral_block")
-    # Pillars of prismarine with sea lanterns.
-    for x, z in pillar_spots(R + 1.5, 8):
-        a.column(x, z, 1, 8, "minecraft:dark_prismarine")
-        a.set(x, 9, z, "minecraft:sea_lantern")
-        a.set(x, 10, z, "minecraft:prismarine_wall")
-    # Cover: four rounded prismarine blocks.
-    for x, z in pillar_spots(16, 4, math.pi / 4):
-        a.box(x - 1, 2, z - 1, x + 1, 2, z + 1, "minecraft:prismarine_bricks")
-        a.set(x, 3, z, "minecraft:sea_lantern")
+    # The fountain: three bowls on a central column, with water spilling from the top into each one.
+    def bowl(y, radius, rim):
+        for x in range(C - radius - 1, C + radius + 2):
+            for z in range(C - radius - 1, C + radius + 2):
+                d = dist(x, z)
+                if d <= radius + 0.5:
+                    a.set(x, y, z, "minecraft:prismarine_bricks")
+                    if d > radius - 0.5:
+                        for yy in range(y + 1, y + rim + 1):
+                            a.set(x, yy, z, "minecraft:dark_prismarine")
+                    else:
+                        for yy in range(y + 1, y + rim + 1):
+                            a.set(x, yy, z, "minecraft:water[level=0]")
+    bowl(1, 10, 2)
+    a.box(C - 1, 2, C - 1, C + 1, 8, C + 1, "minecraft:prismarine_bricks")
+    bowl(8, 6, 1)
+    a.box(C - 1, 9, C - 1, C + 1, 14, C + 1, "minecraft:prismarine_bricks")
+    bowl(14, 3, 1)
+    a.column(C, C, 15, 19, "minecraft:prismarine_bricks")
+    a.set(C, 20, C, "minecraft:sea_lantern")
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        a.set(C + dx, 20, C + dz, "minecraft:water[level=0]")
+    for x, z in pillar_spots(7.8, 8, math.pi / 8):
+        a.set(x, 4, z, "minecraft:sea_lantern")
+    # Coral reefs beside the channels (coral stays alive while it touches water).
+    corals = ["tube", "brain", "bubble", "fire", "horn"]
+    for k, (x, z) in enumerate(pillar_spots(17, 4, math.pi / 4)):
+        for dx in range(-1, 2):
+            for dz in range(-1, 2):
+                a.set(x + dx, 1, z + dz, "minecraft:water[level=0]")
+        a.set(x, 2, z, f"minecraft:{corals[k % 5]}_coral_block")
+        a.set(x, 1, z, f"minecraft:{corals[(k + 2) % 5]}_coral_block")
     spawn_pads(a, "minecraft:dark_prismarine", "minecraft:sea_lantern")
     return a
 
 
 def lightning():
-    a = Arena("Lightning Arena", "Elementals Lightning Arena: deepslate and waxed copper, lightning rods on every pillar, a yellow bolt in the middle.")
-    shell(a, "minecraft:deepslate_tiles", "minecraft:tuff_bricks", "minecraft:waxed_oxidized_cut_copper", "minecraft:gray_stained_glass")
-    art = [
-        "......####",
-        ".....####.",
-        "....####..",
-        "...####...",
-        "..####....",
-        ".#########",
-        "#########.",
-        "....####..",
-        "...####...",
-        "..####....",
-        ".####.....",
-        "###.......",
-        "##........",
-    ]
-    bolt = {(col - 5, row - 6) for row, line in enumerate(art) for col, ch in enumerate(line) if ch == "#"}
+    a = Arena("Lightning Arena", "Elementals Lightning Arena: a copper tesla tower struck by a giant lightning bolt, deepslate and waxed copper.")
+    shell(a, "minecraft:deepslate_tiles", "minecraft:tuff_bricks", "minecraft:waxed_oxidized_cut_copper", "minecraft:gray_stained_glass",
+          "minecraft:polished_tuff", "minecraft:waxed_copper_bulb[lit=true,powered=false]")
     def floor(x, z):
         d = dist(x, z)
-        if (x - C, z - C) in bolt:
-            return "minecraft:yellow_concrete"
-        if d < 8:
-            return "minecraft:polished_deepslate"
-        ring = int(d) % 6
-        if ring == 0:
+        ring = int(d) % 7
+        if ring == 0 and d > 8:
             return "minecraft:waxed_cut_copper"
-        if ring == 3:
+        if ring == 3 and d > 8:
             return "minecraft:waxed_weathered_cut_copper"
-        if hash01(x, z, 6) < 0.04:
+        if hash01(x, z, 6) < 0.03:
             return "minecraft:waxed_copper_bulb[lit=true,powered=false]"
         return "minecraft:polished_deepslate" if hash01(x, z, 7) < 0.6 else "minecraft:deepslate_bricks"
     a.disc(1, R, floor)
-    # Pillars with lightning rods.
-    for x, z in pillar_spots(R + 1.5, 8, math.pi / 8):
-        a.column(x, z, 1, 9, "minecraft:polished_tuff")
-        a.set(x, 10, z, "minecraft:waxed_copper_bulb[lit=true,powered=false]")
-        a.set(x, 11, z, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
-    # Cover: copper conductor blocks.
-    for x, z in pillar_spots(13, 6):
-        a.column(x, z, 2, 3, "minecraft:waxed_chiseled_copper")
+    # The tesla tower: a copper column with glowing coils, a copper sphere and a lightning rod on top.
+    a.box(C - 3, 1, C - 3, C + 3, 2, C + 3, "minecraft:polished_deepslate")
+    a.box(C - 2, 3, C - 2, C + 2, 3, C + 2, "minecraft:waxed_oxidized_cut_copper")
+    for y in range(4, 21):
+        block = "minecraft:waxed_copper_grate" if y % 4 == 2 else "minecraft:waxed_cut_copper"
+        a.box(C - 1, y, C - 1, C + 1, y, C + 1, block)
+        if y % 4 == 0:
+            for x, z in pillar_spots(2.6, 12):
+                a.set(x, y, z, "minecraft:waxed_copper_bulb[lit=true,powered=false]")
+    blob(a, C, 23, C, 3.3, 3.3, 3.3, lambda x, y, z: "minecraft:waxed_copper_block" if hash01(x, z, y) < 0.7 else "minecraft:waxed_exposed_copper")
+    a.column(C, C, 27, 28, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
+    # A giant lightning bolt striking the tower from above.
+    bolt = [(-1, 39), (5, 35), (1, 34), (7, 30), (3, 29), (4, 28)]
+    for (x1, y1), (x2, y2) in zip(bolt, bolt[1:]):
+        steps = max(abs(x2 - x1), abs(y2 - y1)) * 3
+        for i in range(steps + 1):
+            t = i / steps
+            x = round(C - 4 + x1 + (x2 - x1) * t)
+            y = round(y1 + (y2 - y1) * t)
+            for dz in (-1, 0, 1):
+                a.set(x, y, C + dz, "minecraft:yellow_concrete")
+                a.set(x + 1, y, C + dz, "minecraft:ochre_froglight" if dz == 0 else "minecraft:yellow_concrete")
+    # Cover: copper conductors with lightning rods.
+    for x, z in pillar_spots(19, 6):
+        a.box(x, 2, z, x + 1, 3, z + 1, "minecraft:waxed_chiseled_copper")
         a.set(x, 4, z, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
     spawn_pads(a, "minecraft:waxed_oxidized_cut_copper", "minecraft:waxed_copper_bulb[lit=true,powered=false]")
     return a
 
 
 def earth():
-    a = Arena("Earth Arena", "Elementals Earth Arena: mossy stone, mud and moss, boulders for cover and azalea trees on the pillars.")
-    shell(a, "minecraft:stone", "minecraft:mud_bricks", "minecraft:mossy_stone_bricks", "minecraft:green_stained_glass")
+    a = Arena("Earth Arena", "Elementals Earth Arena: a giant tree with roots and an azalea canopy, boulders for cover, mossy stone and mud.")
+    shell(a, "minecraft:stone", "minecraft:mud_bricks", "minecraft:mossy_stone_bricks", "minecraft:green_stained_glass",
+          "minecraft:mossy_stone_bricks", "minecraft:verdant_froglight")
     def floor(x, z):
-        d = dist(x, z)
-        if d < 2:
-            return "minecraft:verdant_froglight"
         n = hash01(x // 2, z // 2, 8)
-        if hash01(x, z, 9) < 0.035:
+        if hash01(x, z, 9) < 0.03:
             return "minecraft:ochre_froglight"
         if n < 0.3:
             return "minecraft:moss_block"
@@ -272,23 +330,33 @@ def earth():
             return "minecraft:stone_bricks"
         return "minecraft:coarse_dirt"
     a.disc(1, R, floor)
+    log = "minecraft:jungle_log[axis=y]"
     leaves = "minecraft:azalea_leaves[distance=1,persistent=true,waterlogged=false]"
     flowering = "minecraft:flowering_azalea_leaves[distance=1,persistent=true,waterlogged=false]"
-    # Pillars: jungle logs with an azalea canopy.
-    for x, z in pillar_spots(R + 1.5, 8):
-        a.column(x, z, 1, 9, "minecraft:jungle_log[axis=y]")
-        for dx in range(-1, 2):
-            for dz in range(-1, 2):
-                for dy in (9, 10):
-                    if (dx, dz) != (0, 0) or dy == 10:
-                        a.set(x + dx, dy, z + dz, flowering if hash01(x + dx, z + dz, dy) < 0.4 else leaves)
+    # The giant tree: a mossy mound, a wide trunk, roots, branches and a big azalea canopy.
+    blob(a, C, 1, C, 8, 2.5, 8, lambda x, y, z: "minecraft:moss_block" if y >= 2 else "minecraft:rooted_dirt")
+    for x in range(C - 2, C + 3):
+        for z in range(C - 2, C + 3):
+            if dist(x, z) <= 2.3:
+                a.column(x, z, 2, 22, log)
+    for k in range(8):
+        t = k * math.pi / 4 + 0.2
+        for r in range(2, 9):
+            x, z = round(C + r * math.cos(t)), round(C + r * math.sin(t))
+            axis = "x" if abs(math.cos(t)) > abs(math.sin(t)) else "z"
+            a.set(x, 2 if r < 6 else 1, z, f"minecraft:jungle_log[axis={axis}]")
+    for k in range(4):
+        t = k * math.pi / 2 + math.pi / 4
+        for r in range(2, 8):
+            x, z = round(C + r * math.cos(t)), round(C + r * math.sin(t))
+            axis = "x" if abs(math.cos(t)) > abs(math.sin(t)) else "z"
+            a.set(x, 16 + r // 2, z, f"minecraft:jungle_log[axis={axis}]")
+    blob(a, C, 24, C, 11, 6, 11, lambda x, y, z: "minecraft:shroomlight" if hash01(x, z, y) < 0.03 else flowering if hash01(x, y, z) < 0.35 else leaves, only_air=True)
+    blob(a, C, 30, C, 6, 3, 6, lambda x, y, z: flowering if hash01(x, y, z) < 0.35 else leaves, only_air=True)
     # Boulders for cover.
-    for k, (x, z) in enumerate(pillar_spots(12, 5, 0.3)):
-        for dx in range(-1, 2):
-            for dz in range(-1, 2):
-                h = 2 + (1 if abs(dx) + abs(dz) == 0 else 0) + (1 if hash01(x + dx, z + dz, 10) < 0.3 else 0)
-                for y in range(2, h + 1):
-                    a.set(x + dx, y, z + dz, "minecraft:mossy_cobblestone" if hash01(x + dx, y, z + dz + k) < 0.5 else "minecraft:andesite")
+    for k, (x, z) in enumerate(pillar_spots(20, 6, 0.3)):
+        blob(a, x, 2, z, 2.4, 2.2, 2.4, lambda bx, by, bz, k=k: "minecraft:mossy_cobblestone" if hash01(bx, by, bz + k) < 0.5 else "minecraft:andesite")
+        a.set(x, 1, z, "minecraft:andesite")
         a.set(x, 5, z, "minecraft:moss_carpet")
     spawn_pads(a, "minecraft:mossy_stone_bricks", "minecraft:verdant_froglight")
     return a
@@ -376,7 +444,8 @@ def save(arena, path):
 # ---------------------------------------------------------------- previews
 
 COLORS = {
-    "air": None, "lava": (230, 90, 20), "water": (50, 100, 220), "fire": (255, 140, 30),
+    "air": None, "red_stained_glass": (200, 50, 40), "white_stained_glass": (225, 235, 240), "light_blue_stained_glass": (140, 200, 240),
+    "gray_stained_glass": (90, 95, 100), "lava": (230, 90, 20), "water": (50, 100, 220), "fire": (255, 140, 30),
     "shroomlight": (255, 170, 80), "sea_lantern": (200, 235, 230), "froglight": (220, 230, 140), "copper_bulb": (240, 190, 110),
     "red_nether": (110, 20, 25), "nether_bricks": (60, 25, 30), "blackstone": (45, 40, 50), "basalt": (80, 80, 85), "netherrack": (110, 50, 50),
     "magma": (180, 70, 20), "light_blue": (90, 180, 230), "white": (235, 235, 235), "quartz": (232, 228, 220), "calcite": (225, 225, 222),
@@ -385,7 +454,8 @@ COLORS = {
     "deepslate": (70, 70, 75), "lightning_rod": (200, 120, 90), "gray_stained": (100, 100, 100), "moss": (90, 120, 50), "mud": (130, 100, 80),
     "mossy": (100, 120, 90), "stone_bricks": (125, 125, 125), "coarse": (120, 90, 60), "azalea": (100, 140, 50), "jungle_log": (90, 70, 40),
     "andesite": (135, 135, 135), "cobblestone": (110, 110, 110), "green_stained": (80, 150, 60), "stone": (120, 120, 120), "polished": (60, 60, 65),
-    "lantern": (230, 180, 90), "wool": (245, 245, 245),
+    "lantern": (230, 180, 90), "wool": (245, 245, 245), "hay": (200, 170, 40), "campfire": (255, 120, 30), "grate": (180, 110, 80),
+    "rooted_dirt": (130, 95, 70), "leaves": (90, 140, 60), "log": (90, 70, 40),
 }
 
 
@@ -397,7 +467,7 @@ def color_of(state):
     return (150, 150, 150)
 
 
-def preview(arena, path, scale=8):
+def preview(arena, path, scale=6):
     img = Image.new("RGB", (SIZE * scale, SIZE * scale), (30, 30, 36))
     for x in range(SIZE):
         for z in range(SIZE):
