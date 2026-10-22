@@ -1,0 +1,24 @@
+name: Arenas
+run-name: Elemantals Arenas
+
+on:
+  push:
+    paths:
+      - "arenas/**"
+      - ".github/workflows/arenas.yml"
+  workflow_dispatch:
+
+jobs:
+  arenas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload the arenas
+        uses: actions/upload-artifact@v4
+        with:
+          name: Elemantals Arenas
+          path: |
+            arenas/*.litematic
+            arenas/*.png
+            arenas/README.md
