@@ -2,6 +2,7 @@ package com.kuzey.elementals.command;
 
 import com.kuzey.elementals.Element;
 import com.kuzey.elementals.item.ElementalGear;
+import com.kuzey.elementals.item.GuideBooks;
 import com.kuzey.elementals.ability.AbilityManager;
 import com.kuzey.elementals.ability.ElementHelper;
 import com.kuzey.elementals.registry.ModItems;
@@ -23,6 +24,7 @@ import net.minecraft.util.Formatting;
 /**
  * /elementals ability weapon1|weapon2|weaponpotion|armor1|armor2|armorpotion [activate]
  * /elementals drain
+ * /elementals book guide|pvp
  * /elementals function resetcooldown|activatecooldown|changepotion &lt;element&gt;|giveall [player]   (operators only)
  */
 public final class ElementalsCommand {
@@ -48,12 +50,22 @@ public final class ElementalsCommand {
 					.then(ability("armor2", player -> AbilityManager.armorAbility(player, 2)))
 					.then(ability("armorpotion", AbilityManager::armorPotionAbility)))
 				.then(CommandManager.literal("drain").executes(context -> drain(context.getSource().getPlayerOrThrow())))
+				.then(CommandManager.literal("book")
+					.then(book("guide", GuideBooks.GUIDE))
+					.then(book("pvp", GuideBooks.PVP)))
 				.then(CommandManager.literal("function")
 					.requires(source -> source.hasPermissionLevel(2))
 					.then(adminTarget("resetcooldown", AbilityManager::resetCooldowns, "reset all cooldowns of", ""))
 					.then(adminTarget("activatecooldown", AbilityManager::activateCooldowns, "started all cooldowns of", ""))
 					.then(changePotion)
 					.then(adminTarget("giveall", ElementalsCommand::giveAll, "gave every elemental weapon, armor and potion to", ""))));
+		});
+	}
+
+	private static LiteralArgumentBuilder<ServerCommandSource> book(String name, GuideBooks book) {
+		return CommandManager.literal(name).executes(context -> {
+			context.getSource().getPlayerOrThrow().getInventory().offerOrDrop(book.create());
+			return 1;
 		});
 	}
 

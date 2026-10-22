@@ -2,6 +2,7 @@ package com.kuzey.elementals.registry;
 
 import com.kuzey.elementals.Elementals;
 import com.kuzey.elementals.item.ElementalGear;
+import com.kuzey.elementals.item.GuideBooks;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -22,7 +23,8 @@ public final class ModItemGroup {
 				.map(Registries.ITEM::get)
 				.forEach(item -> {
 					ItemStack stack = new ItemStack(item);
-					entries.add(ElementalGear.ofLegacy(stack) != null ? ElementalGear.convert(stack) : stack);
+					ItemStack book = GuideBooks.update(stack);
+					entries.add(ElementalGear.ofLegacy(stack) != null ? ElementalGear.convert(stack) : book != null ? book : stack);
 				}))
 			.build()
 	);

@@ -63,6 +63,8 @@ for e in ELEMENTS:
     shaped(f'{e}_block', ['###', '###', '###'], {'#': f'{M}:{e}_ore'}, f'{M}:{e}_block', category='building')
     shapeless(f'{e}_ore_from_block', [f'{M}:{e}_block'], f'{M}:{e}_ore', count=9)
 shapeless('temple_compass', [ORE], f'{M}:temple_compass', category='equipment')
+shapeless('guide_book', ['minecraft:book', 'minecraft:stick'], f'{M}:guide_book')
+shapeless('pvp_book', ['minecraft:book', ORE], f'{M}:pvp_book')
 
 # ------------------------------------------------------------------ loot tables
 def self_drop(block):
@@ -144,20 +146,21 @@ tag(f'{M}/tags/worldgen/biome/has_structure/earth_temple', [
 write(d(M, 'worldgen', 'configured_feature', 'ore_elemental.json'), {
     'type': 'minecraft:ore',
     'config': {
-        'discard_chance_on_air_exposure': 0.5,
+        'discard_chance_on_air_exposure': 0.0,
         'size': 4,
         'targets': [
             {'state': {'Name': ORE}, 'target': {'predicate_type': 'minecraft:tag_match', 'tag': f'{M}:elemental_ore_replaceables'}},
         ],
     },
 })
-# Same spread as vanilla diamond ore.
+# From the bottom of the world to 80 blocks above it (y -64 to 16 in the Overworld), most common in the middle. Unlike diamond
+# ore none of it is aimed below the world or removed where it touches air, so caves show it.
 write(d(M, 'worldgen', 'placed_feature', 'ore_elemental.json'), {
     'feature': f'{M}:ore_elemental',
     'placement': [
-        {'type': 'minecraft:count', 'count': 7},
+        {'type': 'minecraft:count', 'count': 12},
         {'type': 'minecraft:in_square'},
-        {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:trapezoid', 'min_inclusive': {'above_bottom': -80}, 'max_inclusive': {'above_bottom': 80}}},
+        {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:trapezoid', 'min_inclusive': {'above_bottom': 0}, 'max_inclusive': {'above_bottom': 80}}},
         {'type': 'minecraft:biome'},
     ],
 })
@@ -441,6 +444,8 @@ for e in ELEMENTS:
 
 for name in [f'{e}_ore' for e in ELEMENTS] + [f'{e}_potion' for e in ELEMENTS] + ['elemental_stick', 'earth_helmet', 'earth_chestplate', 'earth_leggings', 'earth_boots']:
     item_model(name)
+item_model('guide_book', texture='minecraft:item/written_book')
+item_model('pvp_book', texture='minecraft:item/written_book')
 item_model('fire_sword', parent='minecraft:item/handheld')
 item_model('wind_mace', parent='minecraft:item/handheld_mace')
 item_model('water_trident', parent='minecraft:item/handheld')
@@ -556,6 +561,8 @@ lang = {
     'item.elementals.earth_leggings': 'Earth Leggings',
     'item.elementals.earth_boots': 'Earth Boots',
     'item.elementals.temple_compass': 'Temple Compass',
+    'item.elementals.guide_book': 'Elementals Guide',
+    'item.elementals.pvp_book': 'Elementals PvP Book',
     'entity.elementals.cloud_sheep': 'Cloud Sheep',
     'entity.elementals.sky_glider': 'Sky Glider',
     'entity.elementals.storm_wisp': 'Storm Wisp',

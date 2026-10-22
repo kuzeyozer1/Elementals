@@ -3,7 +3,9 @@ package com.kuzey.elementals.ability;
 import com.kuzey.elementals.Element;
 import com.kuzey.elementals.Elementals;
 import com.kuzey.elementals.item.ElementalGear;
+import com.kuzey.elementals.item.GuideBooks;
 import com.kuzey.elementals.network.MaceHighlightPayload;
+import com.kuzey.elementals.registry.ModAttachments;
 import com.kuzey.elementals.registry.ModItems;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -62,6 +64,10 @@ public final class AbilityManager {
 		ServerPlayerEvents.JOIN.register(player -> {
 			ElementHelper.sync(player);
 			ServerPlayNetworking.send(player, MaceHighlightPayload.NONE);
+			if (!player.getAttachedOrElse(ModAttachments.GOT_GUIDE, false)) {
+				player.setAttached(ModAttachments.GOT_GUIDE, true);
+				player.getInventory().offerOrDrop(GuideBooks.GUIDE.create());
+			}
 		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> ElementHelper.sync(newPlayer));
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(AbilityManager::allowDamage);

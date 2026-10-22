@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "elementals:elemental_ore"
+    }
+  ],
+  "result": {
+    "id": "elementals:pvp_book",
+    "count": 1
+  }
+}
