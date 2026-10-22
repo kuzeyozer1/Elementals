@@ -3,6 +3,10 @@ run-name: Elemantals 3.5 for 1.21.11
 
 on:
   push:
+    paths-ignore:
+      - "arenas/**"
+      - "tools/gen_arenas.py"
+      - ".github/workflows/arenas.yml"
   pull_request:
   workflow_dispatch:
 
