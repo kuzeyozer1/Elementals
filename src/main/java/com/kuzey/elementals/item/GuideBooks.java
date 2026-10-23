@@ -2,6 +2,7 @@ package com.kuzey.elementals.item;
 
 import com.kuzey.elementals.Elementals;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -138,21 +139,21 @@ public enum GuideBooks {
 		b.command("[Drain my element]", "/elementals drain", false,
 			"Empties your element slot and gives you the potion back.");
 
-		b.chapter("ore", "Ore and Crafting", Formatting.DARK_AQUA, "Elemental Ore and every recipe.");
+		b.chapter("ore", "Ore and Crafting", Formatting.DARK_AQUA, "Where to find ore and element blocks.");
 		b.para("Elemental Ore is found below y 16 in stone and deepslate, most often around y -24, about as common as diamonds.");
 		b.para("It is much more common on the Aether's islands.");
-		b.recipe("Elemental Stick", "2 Elemental Ore, one on top of the other.");
-		b.recipe("Temple Compass", "1 Elemental Ore.");
-		b.recipe("Element potion", "An element block surrounded by 8 Elemental Ore.");
-		b.recipe("Fire Sword", "Block of Fire above an Elemental Stick.");
-		b.recipe("Wind Mace", "Block of Wind above an Elemental Stick.");
-		b.recipe("Water Trident", "Water Bucket surrounded by 8 Water Ore.");
-		b.recipe("Lightning Bow", "Elemental Stick surrounded by 8 Lightning Ore.");
-		b.recipe("Earth Armor", "The vanilla armor shapes made with Earth Ore.");
-		b.recipe("Element ore", "1 element block gives 9 ore, and 9 ore make a block.");
-		b.recipe("Flint and Copper", "1 Flint and 1 Copper Ingot (64 uses).");
-		b.recipe("PvP Book", "A Book and an Elemental Ore.");
-		b.recipe("Guide Book", "A Book and a Stick.");
+		b.para("Element blocks (Block of Fire, Wind, Water, Lightning and Earth) drop from the temple bosses. One block crafts into 9 of its element ore, like Fire Ore, and 9 ore craft back into a block.");
+		b.jump("All recipes ->", "recipes", "Every recipe with its crafting grid");
+
+		b.chapter("recipes", "Recipes", Formatting.DARK_GREEN, "Every recipe with its crafting grid.");
+		b.hint("Click a recipe to see its grid.");
+		for (Recipe recipe : RECIPES) {
+			b.jump("> " + recipe.name(), recipe.id(), "See the " + recipe.name() + " recipe");
+		}
+		b.recipesStart();
+		for (Recipe recipe : RECIPES) {
+			b.recipe(recipe);
+		}
 
 		b.chapter("weapons", "Weapons", Formatting.RED, "The four elemental weapons and their abilities.");
 		b.para("Abilities 1 and 2 recharge in 20 s, potion abilities in 40 s.");
@@ -227,6 +228,51 @@ public enum GuideBooks {
 		b.ability("Potion", potion, "/elementals ability weaponpotion");
 	}
 
+	/**
+	 * A recipe as the book shows it: a 3x3 grid of letters ('-' is an empty slot) and what each letter is.
+	 * A shapeless recipe can have its items anywhere in the grid; a null grid means a furnace recipe.
+	 */
+	private record Recipe(String id, String name, Formatting color, String makes, String[] grid, boolean shapeless, String... key) {
+	}
+
+	private static final String ORE = "Elemental Ore (the ore you mine)";
+	private static final List<Recipe> RECIPES = List.of(
+		new Recipe("r_stick", "Elemental Stick", Formatting.DARK_AQUA, "Makes 1", new String[] {"-O-", "-O-", "---"}, false, "O", ORE),
+		new Recipe("r_compass", "Temple Compass", Formatting.GOLD, "Makes 1", new String[] {"---", "-O-", "---"}, true, "O", ORE),
+		potion("fire", "Fire", Formatting.GOLD),
+		potion("wind", "Wind", Formatting.DARK_AQUA),
+		potion("water", "Water", Formatting.BLUE),
+		potion("lightning", "Lightning", Formatting.GOLD),
+		potion("earth", "Earth", Formatting.DARK_GREEN),
+		new Recipe("r_sword", "Fire Sword", Formatting.GOLD, "Makes 1", new String[] {"-B-", "-S-", "---"}, false, "B", "Block of Fire", "S", "Elemental Stick"),
+		new Recipe("r_mace", "Wind Mace", Formatting.DARK_AQUA, "Makes 1", new String[] {"-B-", "-S-", "---"}, false, "B", "Block of Wind", "S", "Elemental Stick"),
+		new Recipe("r_trident", "Water Trident", Formatting.BLUE, "Makes 1", new String[] {"WWW", "WBW", "WWW"}, false, "W", "Water Ore", "B", "Water Bucket"),
+		new Recipe("r_bow", "Lightning Bow", Formatting.GOLD, "Makes 1", new String[] {"LLL", "LSL", "LLL"}, false, "L", "Lightning Ore", "S", "Elemental Stick"),
+		new Recipe("r_helmet", "Earth Helmet", Formatting.DARK_GREEN, "Makes 1", new String[] {"EEE", "E-E", "---"}, false, "E", "Earth Ore"),
+		new Recipe("r_chestplate", "Earth Chestplate", Formatting.DARK_GREEN, "Makes 1", new String[] {"E-E", "EEE", "EEE"}, false, "E", "Earth Ore"),
+		new Recipe("r_leggings", "Earth Leggings", Formatting.DARK_GREEN, "Makes 1", new String[] {"EEE", "E-E", "E-E"}, false, "E", "Earth Ore"),
+		new Recipe("r_boots", "Earth Boots", Formatting.DARK_GREEN, "Makes 1", new String[] {"---", "E-E", "E-E"}, false, "E", "Earth Ore"),
+		new Recipe("r_block", "Element Block", Formatting.DARK_PURPLE, "Makes 1 block of that element", new String[] {"OOO", "OOO", "OOO"}, false,
+			"O", "9 of one element ore, like Fire Ore"),
+		new Recipe("r_element_ore", "Element Ore", Formatting.DARK_PURPLE, "Makes 9 ore of that element", new String[] {"---", "-B-", "---"}, true,
+			"B", "1 element block, like Block of Fire"),
+		new Recipe("r_flint", "Flint and Copper", Formatting.GOLD, "Makes 1 (64 uses)", new String[] {"---", "FC-", "---"}, true, "F", "Flint", "C", "Copper Ingot"),
+		new Recipe("r_guide", "Guide Book", Formatting.DARK_PURPLE, "Makes 1", new String[] {"---", "BS-", "---"}, true, "B", "Book", "S", "Stick"),
+		new Recipe("r_pvp", "PvP Book", Formatting.DARK_RED, "Makes 1", new String[] {"---", "BO-", "---"}, true, "B", "Book", "O", ORE),
+		new Recipe("r_planks", "Skyroot Planks", Formatting.DARK_AQUA, "Makes 4", new String[] {"---", "-L-", "---"}, true, "L", "Skyroot Log"),
+		new Recipe("r_polished_holy", "Polished Holystone", Formatting.DARK_AQUA, "Makes 4", new String[] {"HH-", "HH-", "---"}, false, "H", "Holystone"),
+		new Recipe("r_holy_bricks", "Holystone Bricks", Formatting.DARK_AQUA, "Makes 4", new String[] {"PP-", "PP-", "---"}, false, "P", "Polished Holystone"),
+		new Recipe("r_polished_storm", "Polished Storm Stone", Formatting.DARK_GRAY, "Makes 4", new String[] {"SS-", "SS-", "---"}, false, "S", "Storm Stone"),
+		new Recipe("r_storm_bricks", "Storm Stone Bricks", Formatting.DARK_GRAY, "Makes 4", new String[] {"PP-", "PP-", "---"}, false, "P", "Polished Storm Stone"),
+		new Recipe("r_sky_glass", "Sky Glass", Formatting.DARK_AQUA, "Makes 8", new String[] {"GGG", "GCG", "GGG"}, false, "G", "Glass", "C", "Sky Crystal"),
+		new Recipe("r_fulgurite", "Fulgurite Glass", Formatting.DARK_GRAY, "Smelt Storm Sand in a furnace", null, false)
+	);
+
+	private static Recipe potion(String id, String element, Formatting color) {
+		return new Recipe("r_" + id + "_potion", element + " Potion", color, "Makes 1", new String[] {"OOO", "OBO", "OOO"}, false,
+			"O", "8 " + ORE, "B", "Block of " + element);
+	}
+
 	// ---------------------------------------------------------------- the PvP Book
 
 	private static void writePvp(Book b) {
@@ -292,6 +338,8 @@ public enum GuideBooks {
 		private MutableText page;
 		private int lines;
 		private int contentsPage = -1;
+		/** First page of the recipe list; recipe pages link back to it. */
+		private int recipesPage = -1;
 
 		Book(boolean interactive, Book layout) {
 			this.interactive = interactive;
@@ -319,7 +367,11 @@ public enum GuideBooks {
 			flush();
 			page = Text.empty();
 			if (interactive && contentsPage > 0) {
-				add(Text.literal("« Contents").setStyle(link(contentsPage, "Back to the table of contents").withColor(Formatting.DARK_GRAY)));
+				MutableText back = Text.empty().append(Text.literal("« Contents").setStyle(link(contentsPage, "Back to the table of contents").withColor(Formatting.DARK_GRAY)));
+				if (recipesPage > 0) {
+					back.append("  ").append(Text.literal("« Recipes").setStyle(link(recipesPage, "Back to the list of recipes").withColor(Formatting.DARK_GRAY)));
+				}
+				add(back);
 			}
 		}
 
@@ -355,15 +407,60 @@ public enum GuideBooks {
 			if (layout != null) {
 				for (Map.Entry<String, String[]> entry : layout.chapters.entrySet()) {
 					String[] chapter = entry.getValue();
+					if (chapter[1] == null) {
+						continue;
+					}
 					add(Text.literal("> " + chapter[0]).setStyle(link(target(entry.getKey()), chapter[1]).withColor(Formatting.DARK_BLUE)));
 				}
 			}
 		}
 
 		void chapter(String id, String name, Formatting color, String summary) {
+			recipesPage = -1;
 			page();
 			chapters.put(id, new String[] {name, summary, String.valueOf(pages.size() + 1)});
 			heading(name, color);
+		}
+
+		/** The recipe pages start here: every page from now on also links back to the recipe list. */
+		void recipesStart() {
+			recipesPage = target("recipes");
+			page();
+		}
+
+		void recipe(Recipe recipe) {
+			List<Text> parts = new ArrayList<>();
+			parts.add(Text.literal(recipe.name()).formatted(Formatting.BOLD, recipe.color()));
+			if (recipe.grid() != null) {
+				Map<Character, String> names = new HashMap<>();
+				for (int i = 0; i < recipe.key().length; i += 2) {
+					names.put(recipe.key()[i].charAt(0), recipe.key()[i + 1]);
+				}
+				MutableText grid = Text.empty();
+				for (int row = 0; row < 3; row++) {
+					grid.append(row == 0 ? "  " : "\n  ");
+					for (int col = 0; col < 3; col++) {
+						char c = recipe.grid()[row].charAt(col);
+						grid.append(col == 0 ? "" : " ");
+						grid.append(c == '-'
+							? Text.literal("-").formatted(Formatting.GRAY)
+							: Text.literal(String.valueOf(c)).setStyle(hover(names.get(c)).withColor(recipe.color()).withBold(true)));
+					}
+				}
+				parts.add(grid);
+				for (int i = 0; i < recipe.key().length; i += 2) {
+					parts.add(Text.empty().append(Text.literal(recipe.key()[i]).formatted(Formatting.BOLD, recipe.color())).append(" = " + recipe.key()[i + 1]));
+				}
+			}
+			parts.add(Text.literal(recipe.makes() + (recipe.shapeless() ? ", items anywhere in the grid" : ""))
+				.formatted(Formatting.DARK_GRAY, Formatting.ITALIC));
+			// A recipe never splits over two pages, so its link always shows all of it.
+			int needed = parts.stream().mapToInt(GuideBooks::measure).sum();
+			if (page == null || lines + needed > PAGE_LINES) {
+				page();
+			}
+			chapters.put(recipe.id(), new String[] {recipe.name(), null, String.valueOf(pages.size() + 1)});
+			parts.forEach(this::add);
 		}
 
 		void heading(String text, Formatting color) {
@@ -388,10 +485,6 @@ public enum GuideBooks {
 
 		void jump(String label, String chapter, String hover) {
 			add(Text.literal(label).setStyle(link(target(chapter), hover).withColor(Formatting.DARK_BLUE)));
-		}
-
-		void recipe(String name, String recipe) {
-			add(Text.empty().append(Text.literal(name + ": ").formatted(Formatting.BOLD, Formatting.DARK_GREEN)).append(recipe));
 		}
 
 		void boss(String name, Formatting color, String where, String drop) {

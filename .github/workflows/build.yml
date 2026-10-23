@@ -1,5 +1,5 @@
 name: Build
-run-name: Elemantals 3.6 for 1.21.11
+run-name: Elemantals 3.7 for 1.21.11
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
       - name: Upload the mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: Elemantals 3.6 for 1.21.11
+          name: Elemantals 3.7 for 1.21.11
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
