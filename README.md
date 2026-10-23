@@ -2,7 +2,7 @@
 
 A Fabric mod for Minecraft **1.21.1** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
 
-Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-3.6.0.jar`.
+Requires Fabric Loader 0.16+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/elementals-3.7.0.jar`.
 
 ## Elements and the element slot
 
@@ -18,7 +18,7 @@ The Fire Sword, Wind Mace, Water Trident, Lightning Bow and Earth Armor are real
 
 Both books are vanilla written books.
 
-- **Guide Book** (interactive): every player gets one on their first join. A clickable table of contents, a link back to it at the top of every page, hover tips on boss names and contents entries, and buttons that run the ability commands.
+- **Guide Book** (interactive): every player gets one on their first join. A clickable table of contents, a clickable list of every recipe with its 3x3 crafting grid and what each slot holds (hover a letter to see it), a link back to it at the top of every page, hover tips on boss names and contents entries, and buttons that run the ability commands.
 - **PvP Book** (plain text): how to fight with each weapon, the Wind Mace outline colors, counters and tips.
 
 Books from older versions are updated to the current text when they are in a player's inventory.
