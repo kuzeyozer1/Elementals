@@ -105,13 +105,11 @@ function openGuide(player) {
     ["Elements", ICONS.potion, () => page(player, "Elements",
       `${elementLine(player)}\n\n§cFire§r: Fire Sword\n§fWind§r: Wind Mace\n§9Water§r: Water Trident\n§eLightning§r: Lightning Bow\n§aEarth§r: Earth Armor\n\nDrinking an element potion sets your element; the slot above your hotbar shows it. It stays through death until you drink another potion. Each weapon's potion ability only works while you have its element.`,
       getElement(player) ? [["Drain my element", () => drain(player), ICONS.potion]] : [], contents)],
-    ["Ore and Crafting", ICONS.stick, () => page(player, "Ore and Crafting",
+    ["Ore and Crafting", "textures/items/fire_ore", () => page(player, "Ore and Crafting",
       "§bElemental Ore§r is found below y 16 in stone and deepslate, most often around y -24, about as common as diamonds. Even more of it is in the Aether.\n\n" +
-      "§2Elemental Stick§r: 2 Elemental Ore, one on top of the other.\n§2Temple Compass§r: 1 Elemental Ore.\n§2Element potion§r: an element block surrounded by 8 Elemental Ore.\n" +
-      "§2Fire Sword / Wind Mace§r: Block of Fire / Wind above an Elemental Stick.\n§2Water Trident§r: Water Bucket surrounded by 8 Water Ore.\n§2Lightning Bow§r: Elemental Stick surrounded by 8 Lightning Ore.\n" +
-      "§2Earth Armor§r: the vanilla armor shapes made with Earth Ore.\n§2Element ore§r: 1 element block gives 9 ore, 9 ore make a block.\n§2Flint and Copper§r: 1 Flint and 1 Copper Ingot.\n" +
-      "§2Guide Book§r: a Book and a Stick.\n§2PvP Book§r: a Book and an Elemental Ore.",
-      [], contents)],
+      "Element blocks (Block of Fire, Wind, Water, Lightning and Earth) drop from the temple bosses. One block crafts into 9 of its element ore, like Fire Ore, and 9 ore craft back into a block.",
+      [["All recipes", () => openRecipes(player), ICONS.commands]], contents)],
+    ["Recipes", ICONS.stick, () => openRecipes(player)],
     ["Weapons", ICONS.sword, () => openWeapons(player)],
     ["Earth Armor", ICONS.armor, () => openArmor(player)],
     ["Temples and Bosses", ICONS.compass, () => page(player, "Temples and Bosses",
@@ -137,6 +135,67 @@ function openGuide(player) {
   const form = new ActionFormData().title("Elementals Guide").body(`${elementLine(player)}\n${templeLine(player)}\n\nPick a chapter:`);
   for (const [label, icon] of chapters) form.button(label, icon);
   show(player, form, (selection) => chapters[selection][2]());
+}
+
+// ---------------------------------------------------------------- recipes
+
+/**
+ * A recipe as the book shows it: a 3x3 grid of letters ("-" is an empty slot) and what each letter is.
+ * A shapeless recipe can have its items anywhere in the grid; no grid means a furnace recipe.
+ */
+const ORE = "Elemental Ore (the ore you mine)";
+const T = (path) => `textures/${path}`;
+const potionRecipe = (id, name, color) => ({
+  name: `${name} Potion`, color, icon: T(`items/${id}_potion`), makes: "Makes 1", grid: ["OOO", "OBO", "OOO"], key: { O: `8 ${ORE}`, B: `Block of ${name}` },
+});
+const RECIPES = [
+  { name: "Elemental Stick", color: "§b", icon: T("items/elemental_stick"), makes: "Makes 1", grid: ["-O-", "-O-", "---"], key: { O: ORE } },
+  { name: "Temple Compass", color: "§6", icon: T("items/temple_compass"), makes: "Makes 1", grid: ["---", "-O-", "---"], shapeless: true, key: { O: ORE } },
+  potionRecipe("fire", "Fire", "§c"),
+  potionRecipe("wind", "Wind", "§f"),
+  potionRecipe("water", "Water", "§9"),
+  potionRecipe("lightning", "Lightning", "§e"),
+  potionRecipe("earth", "Earth", "§a"),
+  { name: "Fire Sword", color: "§c", icon: T("items/fire_sword"), makes: "Makes 1", grid: ["-B-", "-S-", "---"], key: { B: "Block of Fire", S: "Elemental Stick" } },
+  { name: "Wind Mace", color: "§f", icon: T("items/wind_mace"), makes: "Makes 1", grid: ["-B-", "-S-", "---"], key: { B: "Block of Wind", S: "Elemental Stick" } },
+  { name: "Water Trident", color: "§9", icon: T("items/water_trident"), makes: "Makes 1", grid: ["WWW", "WBW", "WWW"], key: { W: "Water Ore", B: "Water Bucket" } },
+  { name: "Lightning Bow", color: "§e", icon: T("items/lightning_bow"), makes: "Makes 1", grid: ["LLL", "LSL", "LLL"], key: { L: "Lightning Ore", S: "Elemental Stick" } },
+  { name: "Earth Helmet", color: "§a", icon: T("items/earth_helmet"), makes: "Makes 1", grid: ["EEE", "E-E", "---"], key: { E: "Earth Ore" } },
+  { name: "Earth Chestplate", color: "§a", icon: T("items/earth_chestplate"), makes: "Makes 1", grid: ["E-E", "EEE", "EEE"], key: { E: "Earth Ore" } },
+  { name: "Earth Leggings", color: "§a", icon: T("items/earth_leggings"), makes: "Makes 1", grid: ["EEE", "E-E", "E-E"], key: { E: "Earth Ore" } },
+  { name: "Earth Boots", color: "§a", icon: T("items/earth_boots"), makes: "Makes 1", grid: ["---", "E-E", "E-E"], key: { E: "Earth Ore" } },
+  { name: "Element Block", color: "§d", icon: T("blocks/fire_block"), makes: "Makes 1 block of that element", grid: ["OOO", "OOO", "OOO"], key: { O: "9 of one element ore, like Fire Ore" } },
+  { name: "Element Ore", color: "§d", icon: T("items/fire_ore"), makes: "Makes 9 ore of that element", grid: ["---", "-B-", "---"], shapeless: true, key: { B: "1 element block, like Block of Fire" } },
+  { name: "Flint and Copper", color: "§6", icon: T("items/flint_and_copper"), makes: "Makes 1 (64 uses)", grid: ["---", "FC-", "---"], shapeless: true, key: { F: "Flint", C: "Copper Ingot" } },
+  { name: "Guide Book", color: "§d", icon: ICONS.book, makes: "Makes 1", grid: ["---", "BS-", "---"], shapeless: true, key: { B: "Book", S: "Stick" } },
+  { name: "PvP Book", color: "§4", icon: ICONS.book, makes: "Makes 1", grid: ["---", "BO-", "---"], shapeless: true, key: { B: "Book", O: ORE } },
+  { name: "Skyroot Planks", color: "§b", icon: T("blocks/skyroot_planks"), makes: "Makes 4", grid: ["---", "-L-", "---"], shapeless: true, key: { L: "Skyroot Log" } },
+  { name: "Polished Holystone", color: "§b", icon: T("blocks/polished_holystone"), makes: "Makes 4", grid: ["HH-", "HH-", "---"], key: { H: "Holystone" } },
+  { name: "Holystone Bricks", color: "§b", icon: T("blocks/holystone_bricks"), makes: "Makes 4", grid: ["PP-", "PP-", "---"], key: { P: "Polished Holystone" } },
+  { name: "Polished Storm Stone", color: "§7", icon: T("blocks/polished_storm_stone"), makes: "Makes 4", grid: ["SS-", "SS-", "---"], key: { S: "Storm Stone" } },
+  { name: "Storm Stone Bricks", color: "§7", icon: T("blocks/storm_stone_bricks"), makes: "Makes 4", grid: ["PP-", "PP-", "---"], key: { P: "Polished Storm Stone" } },
+  { name: "Sky Glass", color: "§b", icon: T("blocks/sky_glass"), makes: "Makes 8", grid: ["GGG", "GCG", "GGG"], key: { G: "Glass", C: "Sky Crystal" } },
+  { name: "Fulgurite Glass", color: "§7", icon: T("blocks/fulgurite_glass"), makes: "Smelt Storm Sand in a furnace" },
+];
+
+function openRecipes(player) {
+  const form = new ActionFormData().title("Recipes").body("Pick a recipe to see its crafting grid:");
+  for (const recipe of RECIPES) form.button(recipe.name, recipe.icon);
+  form.button("< Back", ICONS.back);
+  show(player, form, (selection) => {
+    if (selection >= RECIPES.length) return openGuide(player);
+    const recipe = RECIPES[selection];
+    let body = "";
+    if (recipe.grid) {
+      // Letters and "-" are the same width, so the columns line up.
+      const cell = (c) => (c === "-" ? "§8[-]§r" : `§8[§r${recipe.color}${c}§8]§r`);
+      body += recipe.grid.map((row) => "   " + [...row].map(cell).join(" ")).join("\n") + "\n\n";
+      for (const [letter, item] of Object.entries(recipe.key)) body += `${recipe.color}§l${letter}§r = ${item}\n`;
+      body += "\n";
+    }
+    body += `§7${recipe.makes}${recipe.shapeless ? ", items anywhere in the grid" : ""}§r`;
+    page(player, `${recipe.color}${recipe.name}`, body, [], () => openRecipes(player));
+  });
 }
 
 const WEAPONS = [

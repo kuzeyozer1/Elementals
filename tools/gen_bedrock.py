@@ -25,7 +25,7 @@ BP = ROOT / "bedrock/Elementals_BP"
 RP = ROOT / "bedrock/Elementals_RP"
 SAMPLES = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 NS = "elementals"
-VERSION = [3, 6, 0]
+VERSION = [3, 7, 0]
 MIN_ENGINE = [1, 21, 100]
 SCRIPT_API = "2.10.0"
 SCRIPT_UI_API = "2.0.0"
@@ -63,7 +63,7 @@ def manifests():
     write(BP / "manifest.json", {
         "format_version": 2,
         "header": {
-            "name": "Elementals 3.6",
+            "name": "Elementals 3.7",
             "description": "Five elements: potions, weapons, temples with bosses, the Aether and the Lightning Dimension.",
             "uuid": uid("bp"),
             "version": VERSION,
@@ -82,7 +82,7 @@ def manifests():
     write(RP / "manifest.json", {
         "format_version": 2,
         "header": {
-            "name": "Elementals 3.6 Resources",
+            "name": "Elementals 3.7 Resources",
             "description": "Textures, models and sounds for Elementals.",
             "uuid": uid("rp"),
             "version": VERSION,

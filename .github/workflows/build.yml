@@ -1,5 +1,5 @@
 name: Build
-run-name: Elemantals 3.6 for Bedrock
+run-name: Elemantals 3.7 for Bedrock
 
 on:
   push:
@@ -30,10 +30,10 @@ jobs:
         run: |
           mkdir -p dist
           cd bedrock
-          zip -r ../dist/Elementals-3.6.mcaddon Elementals_BP Elementals_RP
+          zip -r ../dist/Elementals-3.7.mcaddon Elementals_BP Elementals_RP
 
       - name: Upload the add-on
         uses: actions/upload-artifact@v4
         with:
-          name: Elemantals 3.6 for Bedrock
-          path: dist/Elementals-3.6.mcaddon
+          name: Elemantals 3.7 for Bedrock
+          path: dist/Elementals-3.7.mcaddon
