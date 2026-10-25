@@ -10,6 +10,9 @@ on:
       - "songs/**"
       - "tools/gen_songs.py"
       - ".github/workflows/songs.yml"
+      - "kits/**"
+      - "tools/gen_kits.py"
+      - ".github/workflows/kits.yml"
   pull_request:
   workflow_dispatch:
 
