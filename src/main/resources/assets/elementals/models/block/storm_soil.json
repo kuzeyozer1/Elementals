@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "elementals:block/storm_soil_top",
-    "side": "elementals:block/storm_soil_side",
-    "bottom": "elementals:block/storm_dirt"
-  }
-}

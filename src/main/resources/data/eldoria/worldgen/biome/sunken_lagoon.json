@@ -1,0 +1,93 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.8,
+  "downfall": 0.6,
+  "attributes": {
+    "minecraft:visual/sky_color": "#6fe0ff",
+    "minecraft:visual/fog_color": "#9fe0ea",
+    "minecraft:visual/water_fog_color": "#0f6a70",
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "eldoria:music.dawn",
+        "min_delay": 3000,
+        "max_delay": 9000
+      }
+    }
+  },
+  "effects": {
+    "water_color": "#29e0c8",
+    "grass_color": "#3fb8a0",
+    "foliage_color": "#3fb8a0"
+  },
+  "spawners": {
+    "water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:dolphin",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "water_ambient": [
+      {
+        "type": "minecraft:tropical_fish",
+        "weight": 25,
+        "minCount": 8,
+        "maxCount": 8
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_medium",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "eldoria:ore_mana_crystal",
+      "eldoria:ore_mana_crystal_extra",
+      "eldoria:ore_mithril",
+      "eldoria:ore_sunstone"
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [],
+    []
+  ]
+}

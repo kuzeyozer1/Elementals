@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "elementals:skyroot_planks"
+    "eldoria:silverwood_planks",
+    "eldoria:duskwood_planks",
+    "eldoria:sunwood_planks"
   ]
 }

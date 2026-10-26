@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "elementals:skybloom"
+    "eldoria:starbloom",
+    "eldoria:moonpetal",
+    "eldoria:emberlily",
+    "eldoria:frostbell",
+    "eldoria:mana_blossom"
   ]
 }

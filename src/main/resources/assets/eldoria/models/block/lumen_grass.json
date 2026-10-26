@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "eldoria:block/lumen_grass_top",
+    "side": "eldoria:block/lumen_grass_side",
+    "bottom": "eldoria:block/dusk_soil"
+  }
+}

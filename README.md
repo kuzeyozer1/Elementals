@@ -1,93 +1,88 @@
-# Elementals
+# Eldoria
 
-A Fabric mod for Minecraft **1.21.11** with five elements (Fire, Wind, Water, Lightning and Earth): element potions, elemental weapons and armor with abilities, five temples with bosses, the Aether and the Lightning Dimension.
+A Fabric mod for Minecraft **1.21.11** that turns the game into a fantasy world. Every new world is an Eldoria world: new terrain with floating sky islands, eleven magical biomes, a violet sky with a big moon and pink clouds, mana and spells, new ores and gear, new creatures, wizard towers and Malakar the Archmage. The title screen, menu background, music and splash texts are new too.
 
-Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 21, Gradle 9.2 through the wrapper); the jar is written to `build/libs/elementals-3.7.0.jar`.
+Requires Fabric Loader 0.17+ and Fabric API. Build with `./gradlew build` (Java 21); the jar is written to `build/libs/eldoria-1.0.0.jar`.
 
-The Minecraft 1.21.1 version of the mod is on the `claude/elementals-mod` branch.
+## The world
 
-## Elements and the element slot
+Eldoria replaces the default world type (it shows as **World Type: Eldoria** when you create a world). When you create the world, Minecraft warns that it uses experimental settings, as it does for every world with custom world generation: press **Yes**. Stone is replaced by purple **Duskstone**, deepslate by **Abyssal Slate**, and floating **Sky Isles** drift between y 150 and 250 above everything.
 
-Drinking an element potion sets your element. An icon slot above the hotbar shows your current element; it is empty until you drink one and keeps the element until you drink a different potion (also through death).
-
-## Weapons and armor are vanilla items
-
-The Fire Sword, Wind Mace, Water Trident, Lightning Bow and Earth Armor are real vanilla items (a netherite sword, a mace, a trident, a bow and netherite armor) with their own name, texture and stats, marked as Elementals gear in their custom data. Other mods (for example PvP bots that pick weapons from their kit) see them as a sword, mace, trident, bow and armor. Plain vanilla items stay plain: crafting a normal mace never gives a Wind Mace.
-
-`/give @s elementals:wind_mace` (and the other gear ids), the recipes and gear from older versions still work: those items turn into the vanilla-based gear as soon as they are in a player's inventory, keeping their durability, enchantments and name.
-
-## Books
-
-Both books are vanilla written books.
-
-- **Guide Book** (interactive): every player gets one on their first join. A clickable table of contents, a clickable list of every recipe with its 3x3 crafting grid and what each slot holds (hover a letter to see it), a link back to it at the top of every page, hover tips on boss names and contents entries, and buttons that run the ability commands.
-- **PvP Book** (plain text): how to fight with each weapon, the Wind Mace outline colors, counters and tips.
-
-Books from older versions are updated to the current text when they are in a player's inventory.
-
-## Commands
-
-| Command | Who | Effect |
+| Biome | What it looks like | Creatures |
 |---|---|---|
-| `/elementals ability weapon1 [activate]` | Everyone | Ability 1 of the held weapon |
-| `/elementals ability weapon2 [activate]` | Everyone | Ability 2 of the held weapon |
-| `/elementals ability weaponpotion [activate]` | Everyone | Potion ability; needs that element's potion drunk |
-| `/elementals ability armor1 [activate]` | Everyone | Earth Armor ability 1 |
-| `/elementals ability armor2 [activate]` | Everyone | Earth Armor ability 2 |
-| `/elementals ability armorpotion [activate]` | Everyone | Earth Armor potion ability; needs the Earth Potion |
-| `/elementals drain` | Everyone | Empties your element slot and gives the potion back |
-| `/elementals book guide\|pvp` | Everyone | Gives the Guide Book or the PvP Book |
-| `/elementals function resetcooldown [player]` | Operators | Sets every cooldown to 0 |
-| `/elementals function activatecooldown [player]` | Operators | Starts every cooldown |
-| `/elementals function changepotion <element> [player]` | Operators | Sets the element directly |
-| `/elementals function giveall [player]` | Operators | Gives every elemental weapon, the Earth Armor and all potions |
+| Starfall Plains | Glowing teal Lumen Grass, silverwood trees, Starblooms and Moonpetals, fireflies | Mossbacks, Shades at night |
+| Crystal Forest | Tall silverwood trees, giant mana crystal spikes, glowing flowers | Crystal Golems, Mossbacks |
+| Glowshroom Jungle | Giant blue and pink glowing mushrooms up to 26 blocks tall, Twilight Moss, spores in the air | Mossbacks |
+| Whispering Woods | A dark duskwood forest under a violet sky, drifting ash | Many Shades |
+| Amber Savanna | Orange sunwood trees on amber sand and Lumen Grass, a golden sky | Mossbacks |
+| Ashen Wastes | Ash and glowing Ember Rock, a red sky full of falling ash, orange water | Ember Imps |
+| Frostfire Peaks | Rimestone mountains, snow and towering frost crystal spikes | Frost Wraiths |
+| Sky Isles | Floating islands with great silverwood trees and mana spikes | Crystal Golems, Mossbacks |
+| Sunken Lagoon | Teal water over pearl sand | Glow squid, dolphins, tropical fish |
+| Abyssal Sea | Deep dark blue ocean over abyssal slate | Glow squid |
+| Glimmer Caverns | Caves lit by glowing mushrooms and mana crystal veins | Axolotls, Shades |
 
-Abilities 1 and 2 have a 20 second cooldown and potion abilities 40 seconds, starting when you use them.
+The sky is violet by day and deep purple at night with brighter stars, sunrises and sunsets glow pink, clouds are pink and higher, and the sun and the moon are new (the moon is big and lavender). Each biome has its own sky, fog and water colors, floating particles and music.
 
-- **Fire Sword**: 12 damage, built-in Fire Aspect II. 1: +2 damage per hit (up to +20) until you get hit. 2: +2 armor durability damage per hit (up to +20) until you get hit. Potion: both, plus Strength III for 1 minute.
-- **Wind Mace**: a mace with built-in Density V and Wind Burst II. 1: launch 25 blocks up with no fall damage. 2: outlines other players, only for you, based on a mace hit from your current fall: red = one-hit kill, green = only damage, black = breaks all their armor, brown = both (worked out by the server from their exact health, absorption, armor, protection, Resistance and totems). Lasts 30 seconds. Potion: launch 30 blocks, ability 2, and +3 damage until your next mace hit.
-- **Water Trident**: a normal trident with built-in Loyalty III. 1: your next 3 thrown hits strike lightning for 3.5 hearts. 2: 15 damage for 5 seconds (melee and thrown). Potion: both, plus lightning for 4 hearts on every entity within 20 blocks.
-- **Lightning Bow**: needs no arrows, always shoots plain arrows, 2 more damage than a Power V bow. 1: +4 damage for 5 seconds. 2: hits strike lightning for 4 hearts for 10 seconds. Potion: both, plus 5 extra armor durability damage per hit for 7 seconds.
-- **Earth Armor**: 5/10/8/5 armor (28 total, 2 more per piece than netherite), netherite toughness and knockback resistance. 1: repairs 25% of each piece's durability. 2: damage heals you instead for 3 seconds. Potion: full heal, 25% repair and 2 extra hearts for 30 seconds.
+## Magic
 
-Your own lightning never hurts you.
+You have **mana** (100, regenerating 2 per second), shown as a blue bar above the hunger bar while you hold a staff or your mana is not full.
 
-## World
+- **Apprentice Staff** (crafted: a Mana Shard on a diagonal of two sticks): the first four spells.
+- **Archmage Staff** (dropped by Malakar, or crafted from an Apprentice Staff, the Heart of the Archmage and 2 Mithril Ingots): all eight spells.
+- **Use** to cast the selected spell, **sneak + use** to switch spells. The selected spell shows above the mana bar.
+- **Mana Potion**: restores 50 mana (Glass Bottle + 2 Arcane Dust + Moonberries).
 
-- **Elemental Ore**: in the Overworld (y -64 to 16, most common around y -24, about as common as diamond, and it shows on cave walls), the Aether and the Lightning Dimension.
-- **Temples** (each boss spawns once, when a player comes near, with a boss bar). Bosses have 300 health (150 hearts), stay at their temple, heal while nobody fights them, and at half health become enraged: faster attacks and helper mobs.
+| Spell | Mana | Cooldown | Effect |
+|---|---|---|---|
+| Arcane Bolt | 6 | 0.4 s | A fast bolt: 6 damage |
+| Fireball | 15 | 1.5 s | Explodes in flames: 8 damage around it, sets targets on fire |
+| Frost Nova | 20 | 3 s | 5 damage, Slowness III and freezing to everything within 6 blocks |
+| Blink | 25 | 2 s | Teleports you up to 18 blocks where you look |
+| Mending Light | 30 | 10 s | Heals 8 health and gives Regeneration |
+| Chain Lightning | 35 | 4 s | Arcs between up to 5 enemies: 7 damage each |
+| Featherwind | 15 | 3 s | Lifts you into the air and lets you float down |
+| Spirit Wolves | 50 | 30 s | Summons 3 glowing spirit wolves for 40 seconds |
 
-  | Temple | Location | Boss | Drop |
-  |---|---|---|---|
-  | Fire | Nether | Inferno Lord | 1 Block of Fire |
-  | Wind | Aether (on its own floating island) | Tempest | 1 Block of Wind |
-  | Water | Deep oceans | Leviathan | 1 Block of Water |
-  | Lightning | Lightning Dimension | Storm Caller | 1 Block of Lightning |
-  | Earth | Overworld land | Behemoth | 3 Blocks of Earth |
+## Materials and gear
 
-- **Temple Compass**: points to the nearest temple in your dimension whose boss is still alive.
-- **The Aether**: floating islands of Aether Grass, Aether Dirt and Holystone with skyroot trees, Skyblooms and Sky Crystal (Floating Meadows, Sky Forest, Crystal Peaks), with Cloud Sheep, Sky Gliders and Storm Wisps. Portal: a glowstone frame (like a Nether portal), lit by using a water bucket on it.
-- **The Lightning Dimension**: a permanent thunderstorm (the lightning is only for looks) of Storm Soil, Storm Stone, Storm Sand, Fulgurite Glass and Charged Stone spires (Storm Plains, Charged Spires, Glass Fields), with Sparks and Storm Golems. Portal: a Nether portal frame (lit or not) lit with Flint and Copper, or struck by lightning on its top obsidian.
+| Ore | Where | Drops |
+|---|---|---|
+| Mana Crystal Ore | Everywhere underground, glowing | 1-3 Mana Shards |
+| Mithril Ore | Deep (below y 40) | Raw Mithril, smelted into Mithril Ingots |
+| Sunstone Ore | Up to y 160, glowing | Sunstone Shards (make torches and Chiseled Duskstone) |
 
-## Recipes
+Vanilla ores (coal, iron, gold, redstone, lapis, diamond, copper) also generate, inside duskstone.
 
-| Result | Recipe |
-|---|---|
-| Elemental Stick | 2 Elemental Ore, stacked vertically |
-| Fire Sword / Wind Mace | Block of Fire / Wind above an Elemental Stick |
-| Lightning Bow | Elemental Stick surrounded by 8 Lightning Ore |
-| Water Trident | Water Bucket surrounded by 8 Water Ore |
-| Earth Armor | Vanilla armor shapes with Earth Ore |
-| Element potion | Element block surrounded by 8 Elemental Ore |
-| Element ore ×9 | 1 element block (and 9 ore back into a block) |
-| Temple Compass | 1 Elemental Ore |
-| Guide Book | 1 Book + 1 Stick |
-| PvP Book | 1 Book + 1 Elemental Ore |
-| Flint and Copper (64 uses) | 1 Flint + 1 Copper Ingot |
-| Planks, polished stone, bricks | Skyroot Log → 4 planks; 2×2 Holystone/Storm Stone → polished; 2×2 polished → bricks |
-| Sky Glass / Fulgurite Glass | 8 Glass around a Sky Crystal / smelt Storm Sand |
+- **Mithril tools and armor**: between diamond and netherite (tools: 1800 durability, speed 10; armor: 3/8/6/3 with 2.5 toughness).
+- **Woods**: Silverwood, Duskwood and Sunwood (logs, planks, leaves, saplings). Their planks also make crafting tables, sticks, chests and wooden tools, and duskstone makes stone tools and furnaces.
+- **Food**: Starfruit (from sunwood leaves), Moonberries (from silverwood leaves) and Glowcap Stew.
+- **Plants**: Starbloom, Moonpetal, Emberlily, Frostbell, Mana Blossom, Glowcap and Whisperfern, most of them glowing.
+- **Blocks**: Duskstone, Polished Duskstone, Duskstone Bricks, Chiseled Duskstone, Abyssal Slate (Bricks), Lumen Grass, Dusk Soil, Twilight Moss, Amber Sand, Pearl Sand, Ash, Ember Rock, Rimestone, Frost Crystal, Mana Crystal Block, Mithril Block and the glowcap blocks.
+
+## Creatures
+
+| Creature | Where | Behavior | Drops |
+|---|---|---|---|
+| Crystal Golem | Crystal Forest, Sky Isles | Peaceful guardian, fights back hard | Mana Shards |
+| Shade | Everywhere at night, Whispering Woods | A tall shadow that teleports; its hits bring Darkness | Arcane Dust, ender pearls |
+| Mossback | Grassy biomes | A mossy grazer: milk it, breed it with wheat or Moonberries | Leather, beef, Twilight Moss |
+| Ember Imp | Ashen Wastes | A small fire spirit that throws fireballs | Blaze powder, Sunstone |
+| Frost Wraith | Frostfire Peaks | An icy archer whose arrows slow; does not burn in the sun | Bones, arrows, Frost Crystal |
+
+## Wizard towers and Malakar the Archmage
+
+Round duskstone towers stand in the land biomes. Inside: a library, an enchanting room, an alchemy room and a treasury with loot chests, joined by a scaffolding shaft (jump to climb, sneak to go down). On the roof is the **Arcane Core**: step near it and **Malakar the Archmage** appears, once per tower.
+
+Malakar has 320 health and a boss bar. He throws shadow bolts and fireballs, summons vexes and evoker fangs, blinks around his roof and freezes anyone who gets close. At half health he calls Shades, attacks faster and arcs chain lightning through everyone nearby. He drops the **Archmage Staff**, the **Heart of the Archmage**, 6 Mithril Ingots and 4 Mana Potions.
 
 ## Development
 
-`tools/gen_data.py` generates the JSON data and models, and `tools/gen_textures.py` draws the placeholder textures.
-`gen_data.py` takes the paths of the vanilla 1.21.11 `assets/minecraft/models/item` and `data/minecraft/worldgen/noise_settings` folders, because it copies the floating-islands and overworld terrain shapes. `gen_gear_textures.py` draws the weapons, armor icons and worn armor.
+The data and assets are generated by scripts in `tools/`:
+
+- `gen_data.py <vanilla data/minecraft>`: blockstates, models, item definitions, names, loot tables, recipes, tags, all world generation (biomes, terrain, features, structures, world preset), the sky and light changes, and sounds.
+- `gen_textures.py <vanilla assets/minecraft/textures>`: block, item, mob, armor and spawn egg textures.
+- `gen_look.py`: the sun, the moon phases, the clouds, the title logo and the splash texts.
+- `gen_music.py`: the four music tracks (dawn, dusk, embers, deep).
+
+The menu panorama (`assets/minecraft/textures/gui/title/background`) is six 90° screenshots of an Eldoria world.

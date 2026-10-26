@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eldoria:silverwood_log"
+  ],
+  "result": {
+    "id": "eldoria:silverwood_planks",
+    "count": 4
+  }
+}

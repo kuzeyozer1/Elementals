@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eldoria:duskstone_bricks",
+    "eldoria:duskstone_bricks",
+    "eldoria:sunstone_shard"
+  ],
+  "result": {
+    "id": "eldoria:chiseled_duskstone",
+    "count": 2
+  }
+}

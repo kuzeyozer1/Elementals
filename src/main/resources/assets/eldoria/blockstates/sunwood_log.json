@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "eldoria:block/sunwood_log"
+    },
+    "axis=z": {
+      "model": "eldoria:block/sunwood_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "eldoria:block/sunwood_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

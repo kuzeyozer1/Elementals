@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eldoria:item/frost_wraith_spawn_egg"
+  }
+}

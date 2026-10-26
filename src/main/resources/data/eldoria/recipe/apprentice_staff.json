@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "C": "eldoria:mana_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eldoria:apprentice_staff",
+    "count": 1
+  }
+}

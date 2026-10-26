@@ -1,0 +1,98 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.4,
+  "downfall": 0.8,
+  "attributes": {
+    "minecraft:visual/sky_color": "#4b2f6e",
+    "minecraft:visual/fog_color": "#2a1a40",
+    "minecraft:visual/water_fog_color": "#1a0f2e",
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "eldoria:music.dusk",
+        "min_delay": 3000,
+        "max_delay": 9000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.02
+      },
+      {
+        "particle": {
+          "type": "minecraft:soul"
+        },
+        "probability": 0.0008
+      }
+    ]
+  },
+  "effects": {
+    "water_color": "#5a3a8a",
+    "grass_color": "#3fb8a0",
+    "foliage_color": "#3fb8a0"
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "eldoria:shade",
+        "weight": 120,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_medium",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "eldoria:ore_mana_crystal",
+      "eldoria:ore_mana_crystal_extra",
+      "eldoria:ore_mithril",
+      "eldoria:ore_sunstone"
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "eldoria:whispering_woods_trees",
+      "eldoria:giant_glowcaps_rare",
+      "eldoria:whisperferns",
+      "eldoria:glowcap_patches"
+    ],
+    []
+  ]
+}

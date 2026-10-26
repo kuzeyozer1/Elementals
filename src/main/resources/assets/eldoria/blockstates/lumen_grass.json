@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "eldoria:block/lumen_grass",
+        "y": 0
+      },
+      {
+        "model": "eldoria:block/lumen_grass",
+        "y": 90
+      },
+      {
+        "model": "eldoria:block/lumen_grass",
+        "y": 180
+      },
+      {
+        "model": "eldoria:block/lumen_grass",
+        "y": 270
+      }
+    ]
+  }
+}

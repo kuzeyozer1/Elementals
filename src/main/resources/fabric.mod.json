@@ -1,21 +1,21 @@
 {
 	"schemaVersion": 1,
-	"id": "elementals",
+	"id": "eldoria",
 	"version": "${version}",
-	"name": "Elementals",
-	"description": "Five elements - Fire, Wind, Water, Lightning and Earth - with potions, weapons, abilities, temples, bosses, the Aether and the Lightning Dimension.",
+	"name": "Eldoria",
+	"description": "Turns Minecraft into a fantasy world: new terrain with floating islands, ten magical biomes, glowing forests and giant mushrooms, a new sky, mana and spells, new ores, gear, creatures, wizard towers and the Archmage.",
 	"authors": [
 		"Kuzey"
 	],
 	"license": "All-Rights-Reserved",
-	"icon": "assets/elementals/icon.png",
+	"icon": "assets/eldoria/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.kuzey.elementals.Elementals"
+			"com.kuzey.eldoria.Eldoria"
 		],
 		"client": [
-			"com.kuzey.elementals.client.ElementalsClient"
+			"com.kuzey.eldoria.client.EldoriaClient"
 		]
 	},
 	"depends": {
@@ -23,12 +23,5 @@
 		"minecraft": "~1.21.11",
 		"java": ">=21",
 		"fabric-api": "*"
-	},
-	"mixins": [
-		"elementals.mixins.json",
-		{
-			"config": "elementals.client.mixins.json",
-			"environment": "client"
-		}
-	]
+	}
 }

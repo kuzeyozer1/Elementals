@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eldoria:sunwood_log"
+  ],
+  "result": {
+    "id": "eldoria:sunwood_planks",
+    "count": 4
+  }
+}

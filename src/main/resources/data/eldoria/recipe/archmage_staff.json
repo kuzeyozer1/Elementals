@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MHM",
+    " S "
+  ],
+  "key": {
+    "H": "eldoria:archmage_heart",
+    "M": "eldoria:mithril_ingot",
+    "S": "eldoria:apprentice_staff"
+  },
+  "result": {
+    "id": "eldoria:archmage_staff",
+    "count": 1
+  }
+}

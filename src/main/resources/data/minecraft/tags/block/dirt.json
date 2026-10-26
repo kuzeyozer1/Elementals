@@ -1,9 +1,11 @@
 {
   "replace": false,
   "values": [
-    "elementals:aether_grass",
-    "elementals:aether_dirt",
-    "elementals:storm_soil",
-    "elementals:storm_dirt"
+    "eldoria:lumen_grass",
+    "eldoria:dusk_soil",
+    "eldoria:twilight_moss",
+    "eldoria:amber_sand",
+    "eldoria:pearl_sand",
+    "eldoria:ash_block"
   ]
 }

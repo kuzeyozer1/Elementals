@@ -1,0 +1,87 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.5,
+  "downfall": 0.6,
+  "attributes": {
+    "minecraft:visual/sky_color": "#3a3a8f",
+    "minecraft:visual/fog_color": "#20204a",
+    "minecraft:visual/water_fog_color": "#0a0a2a",
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "eldoria:music.deep",
+        "min_delay": 3000,
+        "max_delay": 9000
+      }
+    }
+  },
+  "effects": {
+    "water_color": "#2a2a9f",
+    "grass_color": "#3fb8a0",
+    "foliage_color": "#3fb8a0"
+  },
+  "spawners": {
+    "water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 4
+      }
+    ],
+    "monster": [
+      {
+        "type": "minecraft:drowned",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_medium",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "eldoria:ore_mana_crystal",
+      "eldoria:ore_mana_crystal_extra",
+      "eldoria:ore_mithril",
+      "eldoria:ore_sunstone"
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [],
+    []
+  ]
+}

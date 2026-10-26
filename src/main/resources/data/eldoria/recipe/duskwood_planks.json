@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eldoria:duskwood_log"
+  ],
+  "result": {
+    "id": "eldoria:duskwood_planks",
+    "count": 4
+  }
+}

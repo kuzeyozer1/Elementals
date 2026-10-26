@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "eldoria:arcane_dust",
+    "eldoria:arcane_dust",
+    "eldoria:moonberries"
+  ],
+  "result": {
+    "id": "eldoria:mana_potion",
+    "count": 1
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "music.dawn": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "eldoria:music/dawn",
+        "stream": true
+      }
+    ]
+  },
+  "music.dusk": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "eldoria:music/dusk",
+        "stream": true
+      }
+    ]
+  },
+  "music.embers": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "eldoria:music/embers",
+        "stream": true
+      }
+    ]
+  },
+  "music.deep": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "eldoria:music/deep",
+        "stream": true
+      }
+    ]
+  }
+}

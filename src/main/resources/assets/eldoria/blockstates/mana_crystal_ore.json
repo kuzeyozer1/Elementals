@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "eldoria:block/mana_crystal_ore"
+    }
+  }
+}

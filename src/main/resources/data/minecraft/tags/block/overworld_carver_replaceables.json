@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "eldoria:duskstone",
+    "eldoria:abyssal_slate",
+    "eldoria:rimestone",
+    "eldoria:ember_rock",
+    "eldoria:lumen_grass",
+    "eldoria:dusk_soil",
+    "eldoria:twilight_moss",
+    "eldoria:amber_sand",
+    "eldoria:pearl_sand",
+    "eldoria:ash_block"
+  ]
+}

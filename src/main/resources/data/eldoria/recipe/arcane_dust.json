@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "eldoria:mana_shard"
+  ],
+  "result": {
+    "id": "eldoria:arcane_dust",
+    "count": 2
+  }
+}

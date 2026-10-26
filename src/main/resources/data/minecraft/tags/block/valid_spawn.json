@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "eldoria:lumen_grass",
+    "eldoria:twilight_moss",
+    "eldoria:amber_sand",
+    "eldoria:pearl_sand",
+    "eldoria:ash_block",
+    "eldoria:rimestone"
+  ]
+}

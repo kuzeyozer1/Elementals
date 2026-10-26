@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "eldoria:block/silverwood_log",
+    "end": "eldoria:block/silverwood_log_top"
+  }
+}

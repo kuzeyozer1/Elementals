@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "eldoria:mithril_block"
+  ],
+  "result": {
+    "id": "eldoria:mithril_ingot",
+    "count": 9
+  }
+}

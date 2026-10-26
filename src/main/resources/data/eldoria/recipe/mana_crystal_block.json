@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "eldoria:mana_shard"
+  },
+  "result": {
+    "id": "eldoria:mana_crystal_block",
+    "count": 1
+  }
+}

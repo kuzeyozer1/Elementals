@@ -1,18 +1,8 @@
 name: Build
-run-name: Elemantals 3.7 for 1.21.11
+run-name: Eldoria 1.0 for 1.21.11
 
 on:
   push:
-    paths-ignore:
-      - "arenas/**"
-      - "tools/gen_arenas.py"
-      - ".github/workflows/arenas.yml"
-      - "songs/**"
-      - "tools/gen_songs.py"
-      - ".github/workflows/songs.yml"
-      - "kits/**"
-      - "tools/gen_kits.py"
-      - ".github/workflows/kits.yml"
   pull_request:
   workflow_dispatch:
 
@@ -29,13 +19,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build the mod
+      - name: Build
         run: ./gradlew build
 
-      - name: Upload the mod jar
+      - name: Upload the mod
         uses: actions/upload-artifact@v4
         with:
-          name: Elemantals 3.7 for 1.21.11
+          name: Eldoria 1.0 for 1.21.11
           path: |
-            build/libs/*.jar
+            build/libs/eldoria-*.jar
             !build/libs/*-sources.jar

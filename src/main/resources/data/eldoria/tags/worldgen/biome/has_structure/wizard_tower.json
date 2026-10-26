@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "eldoria:starfall_plains",
+    "eldoria:crystal_forest",
+    "eldoria:glowshroom_jungle",
+    "eldoria:whispering_woods",
+    "eldoria:amber_savanna",
+    "eldoria:ashen_wastes",
+    "eldoria:frostfire_peaks"
+  ]
+}

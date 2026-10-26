@@ -1,0 +1,7 @@
+{
+  "type": "eldoria:wizard_tower",
+  "biomes": "#eldoria:has_structure/wizard_tower",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

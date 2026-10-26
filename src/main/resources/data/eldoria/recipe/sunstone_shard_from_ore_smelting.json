@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "eldoria:sunstone_ore",
+  "result": {
+    "id": "eldoria:sunstone_shard"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

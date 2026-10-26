@@ -1,9 +1,0 @@
-{
-  "type": "elementals:element_temple",
-  "biomes": "#elementals:has_structure/earth_temple",
-  "step": "surface_structures",
-  "terrain_adaptation": "none",
-  "spawn_overrides": {},
-  "element": "earth",
-  "placement": "surface"
-}

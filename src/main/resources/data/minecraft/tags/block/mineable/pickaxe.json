@@ -1,19 +1,19 @@
 {
   "replace": false,
   "values": [
-    "elementals:elemental_ore",
-    "elementals:fire_block",
-    "elementals:wind_block",
-    "elementals:water_block",
-    "elementals:lightning_block",
-    "elementals:earth_block",
-    "elementals:holystone",
-    "elementals:polished_holystone",
-    "elementals:holystone_bricks",
-    "elementals:sky_crystal",
-    "elementals:storm_stone",
-    "elementals:polished_storm_stone",
-    "elementals:storm_stone_bricks",
-    "elementals:charged_stone"
+    "eldoria:duskstone",
+    "eldoria:polished_duskstone",
+    "eldoria:duskstone_bricks",
+    "eldoria:chiseled_duskstone",
+    "eldoria:abyssal_slate",
+    "eldoria:abyssal_slate_bricks",
+    "eldoria:ember_rock",
+    "eldoria:rimestone",
+    "eldoria:frost_crystal",
+    "eldoria:mana_crystal_block",
+    "eldoria:mana_crystal_ore",
+    "eldoria:mithril_ore",
+    "eldoria:sunstone_ore",
+    "eldoria:mithril_block"
   ]
 }

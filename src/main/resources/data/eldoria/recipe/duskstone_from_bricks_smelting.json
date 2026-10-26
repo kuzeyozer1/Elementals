@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "eldoria:duskstone_bricks",
+  "result": {
+    "id": "eldoria:duskstone"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

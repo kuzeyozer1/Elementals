@@ -1,0 +1,108 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.5,
+  "downfall": 0.6,
+  "attributes": {
+    "minecraft:visual/sky_color": "#7fc8ff",
+    "minecraft:visual/fog_color": "#a6d4ea",
+    "minecraft:visual/water_fog_color": "#2a7a8a",
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "eldoria:music.dawn",
+        "min_delay": 3000,
+        "max_delay": 9000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.004
+      }
+    ]
+  },
+  "effects": {
+    "water_color": "#7df9ff",
+    "grass_color": "#3fb8a0",
+    "foliage_color": "#3fb8a0"
+  },
+  "spawners": {
+    "creature": [
+      {
+        "type": "eldoria:crystal_golem",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "eldoria:mossback",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "monster": [
+      {
+        "type": "eldoria:shade",
+        "weight": 80,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [
+      "eldoria:crystal_forest_spikes"
+    ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_medium",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "eldoria:ore_mana_crystal",
+      "eldoria:ore_mana_crystal_extra",
+      "eldoria:ore_mithril",
+      "eldoria:ore_sunstone"
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "eldoria:crystal_forest_trees",
+      "eldoria:crystal_forest_great_trees",
+      "eldoria:crystal_flowers",
+      "eldoria:whisperferns_sparse"
+    ],
+    []
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "eldoria:mithril_ingot"
+  },
+  "result": {
+    "id": "eldoria:mithril_block",
+    "count": 1
+  }
+}

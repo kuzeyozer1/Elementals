@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "# #",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "eldoria:mithril_ingot"
+  },
+  "result": {
+    "id": "eldoria:mithril_chestplate",
+    "count": 1
+  }
+}

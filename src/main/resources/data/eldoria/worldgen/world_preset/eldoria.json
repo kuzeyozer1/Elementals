@@ -1,0 +1,667 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "eldoria:eldoria",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "biomes": [
+            {
+              "biome": "eldoria:abyssal_sea",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  -0.45
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:abyssal_sea",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  0.3
+                ],
+                "continentalness": [
+                  -2.0,
+                  -0.45
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:sunken_lagoon",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.45,
+                  -0.16
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:sunken_lagoon",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  0.3
+                ],
+                "continentalness": [
+                  -0.45,
+                  -0.16
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:frostfire_peaks",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  -0.4
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:frostfire_peaks",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  -0.4
+                ],
+                "humidity": [
+                  -2.0,
+                  0.3
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:ashen_wastes",
+              "parameters": {
+                "temperature": [
+                  0.5,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  -0.1
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:ashen_wastes",
+              "parameters": {
+                "temperature": [
+                  0.5,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  -0.1
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:amber_savanna",
+              "parameters": {
+                "temperature": [
+                  0.5,
+                  2.0
+                ],
+                "humidity": [
+                  -0.1,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:amber_savanna",
+              "parameters": {
+                "temperature": [
+                  0.5,
+                  2.0
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:starfall_plains",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  -2.0,
+                  -0.2
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:starfall_plains",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  -2.0,
+                  -0.2
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:crystal_forest",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  -0.2,
+                  0.25
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:crystal_forest",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  -0.2,
+                  0.25
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:glowshroom_jungle",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  0.25,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  0.0,
+                  2.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:glowshroom_jungle",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  0.25,
+                  0.3
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  0.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:whispering_woods",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  0.25,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  0.0
+                ],
+                "depth": [
+                  -0.55,
+                  0.3
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:whispering_woods",
+              "parameters": {
+                "temperature": [
+                  -0.4,
+                  0.5
+                ],
+                "humidity": [
+                  0.25,
+                  0.3
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  0.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:glimmer_caverns",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  0.3,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.16,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:abyssal_sea",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  0.3,
+                  2.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  -0.16
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  0.3,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "eldoria:sky_isles",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  -0.55
+                ],
+                "offset": 0.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        },
+        "settings": "minecraft:end"
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        },
+        "settings": "minecraft:nether"
+      }
+    }
+  }
+}

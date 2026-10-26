@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "elementals:temple_core",
-    "elementals:aether_portal",
-    "elementals:lightning_portal"
+    "eldoria:arcane_core"
   ]
 }

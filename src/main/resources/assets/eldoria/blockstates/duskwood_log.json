@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "eldoria:block/duskwood_log"
+    },
+    "axis=z": {
+      "model": "eldoria:block/duskwood_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "eldoria:block/duskwood_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

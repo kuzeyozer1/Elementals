@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "elementals:skyroot_leaves"
+    "eldoria:silverwood_leaves",
+    "eldoria:duskwood_leaves",
+    "eldoria:sunwood_leaves"
   ]
 }

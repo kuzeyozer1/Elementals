@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "eldoria:silverwood_sapling",
+    "eldoria:duskwood_sapling",
+    "eldoria:sunwood_sapling"
+  ]
+}

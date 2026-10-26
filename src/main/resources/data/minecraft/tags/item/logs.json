@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "elementals:skyroot_log"
+    "eldoria:silverwood_log",
+    "eldoria:duskwood_log",
+    "eldoria:sunwood_log"
   ]
 }

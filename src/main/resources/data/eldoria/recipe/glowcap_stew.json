@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "eldoria:glowcap",
+    "eldoria:glowcap",
+    "eldoria:glowcap"
+  ],
+  "result": {
+    "id": "eldoria:glowcap_stew",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eldoria:mithril"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eldoria:mithril"
+      }
+    ]
+  }
+}

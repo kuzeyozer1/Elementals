@@ -1,7 +1,14 @@
 {
   "replace": false,
   "values": [
-    "elementals:skyroot_log",
-    "elementals:skyroot_planks"
+    "eldoria:silverwood_log",
+    "eldoria:duskwood_log",
+    "eldoria:sunwood_log",
+    "eldoria:silverwood_planks",
+    "eldoria:duskwood_planks",
+    "eldoria:sunwood_planks",
+    "eldoria:glowcap_stem",
+    "eldoria:blue_glowcap",
+    "eldoria:pink_glowcap"
   ]
 }
